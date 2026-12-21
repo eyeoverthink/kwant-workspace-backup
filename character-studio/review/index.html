@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi Portrait Studio · Design review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17181a;color:#f7f6f2;font:16px/1.6 'Segoe UI',sans-serif}main{max-width:1150px;margin:auto;padding:34px 4% 80px}small{font:12px Consolas,monospace;color:#ffa16d;letter-spacing:2px}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.5px;margin:8px 0 12px}h2{margin:32px 0 8px}p{color:#d0d0cc;max-width:780px;margin:8px 0 18px}a{color:#ffbf90;text-decoration:none}a.cta{background:#ffa16d;color:#211914;display:inline-block;border-radius:8px;padding:10px 18px;font-weight:600;margin-bottom:24px}img{width:100%;display:block;border-radius:8px}button{background:transparent;color:#e9e5e2;border:1px solid #48484a;border-radius:7px;padding:11px 15px;cursor:pointer}button[aria-pressed=true]{background:#523524;border-color:#e6a26e}nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}section{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:start;padding:18px 0}aside img{max-height:340px;object-fit:contain;background:#d1d1d1}aside h2{margin-top:4px}#plan{max-height:780px;object-fit:contain;background:white}footer{margin-top:28px;border-top:1px solid #454548;padding-top:20px}figure{margin:0}figcaption{margin-top:8px;color:#c3bebb;font-size:14px}
+@media(max-width:710px){section{display:block}aside{margin-top:28px}}
+</style></head>
+<body><main>
+<small>PI &nbsp; / &nbsp; DESIGN REVIEW</small><h1>Portrait Studio</h1>
+<p>Try a portrait in the room, then inspect the layout, light stand and entry. The stage holds a front-facing image that follows the camera. The halo is a light on the rear wall.</p>
+<a class="cta" href="../Pi%20Portrait%20Studio.html">Open the interactive studio ↗</a>
+<nav id="views"><button aria-pressed="true">Studio</button><button>Side view</button><button>Portrait</button><button>Cutout</button></nav>
+<img id="shot" alt="Studio with Pi framed by a luminous ring and paired softboxes" src="renders/studio.png">
+<h2>Blender scene</h2>
+<p>Choose a view to inspect the saved scene. The main portrait and smiling close-up use two of the ten images packed with the model. <a href="../Pi%20Portrait%20Studio.blend">Open the Blender file ↗</a></p>
+<nav id="blend"><button aria-pressed="true">Studio</button><button>Three quarter</button><button>Smiling</button><button>Entry</button><button>Wide</button><button>Overhead</button><button>Stage detail</button><button>Floor</button><button>SW</button><button>SE</button><button>NW</button><button>NE</button><button>Ceiling</button><button>Ceiling A</button><button>Ceiling B</button></nav>
+<a id="large" href="renders/blender/studio.png"><img id="blender" src="renders/blender/studio.png" alt="Studio from the Blender production camera"></a>
+<h2>Room layout</h2>
+<p>The room is 8 × 8 m with a 4.2 m ceiling. Follow the twin brass strips from the south entry to the portrait stage. Two mirrored light stands leave the center open.</p>
+<section>
+<div>
+<nav id="layers"><button aria-pressed="true">Floor</button><button>Ceiling</button><button>North</button><button>South</button><button>East</button><button>West</button></nav>
+<figure><a id="full" href="plans/lower.png"><img id="plan" alt="Floor plan" src="plans/lower.png"></a><figcaption id="desc">The lower plan shows the entry below, tripod footprints and stage above. Select any drawing to enlarge it.</figcaption></figure>
+</div>
+<aside><h2>Light stand</h2>
+<p>One octagonal softbox design serves as both the left key and right fill. The three braced legs and black hood frame the stage.</p>
+<a href="images/softbox.png"><img src="images/softbox.png" alt="Isolated softbox reference"></a>
+<h2>South entrance</h2><p>The 2.8 × 3.1 m opening is flush with the landing. The white area marks the proposed opening.</p>
+<a href="masks/opening-sheet.png"><img src="masks/opening-sheet.png" alt="S01 opening mask"></a>
+</aside>
+</section>
+<footer><small>REVIEW STATUS</small><p id="decision">The layout, softbox reference and entrance were approved for local modeling. The Blender model passed the <a href="blender-audit.json">geometry and camera checks</a>. Formal sign-off on the finished model remains open. No assets were sent to Meshy and no credits were used.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+function select(id,cb){const buttons=Array.from($(id).children);buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((k,j)=>k.setAttribute('aria-pressed',j===i));cb(i,b)})}
+select('views',(i,b)=>{$('shot').src='renders/'+['studio','angle','portrait','cutout'][i]+'.png';$('shot').alt=b.textContent+' preview'})
+select('blend',(i,b)=>{$('large').href=$('blender').src='renders/blender/'+['studio','oblique','smiling','arrival','wide','overhead','contact','floor','corner-sw','corner-se','corner-nw','corner-ne','ceiling-up','ceiling-a','ceiling-b'][i]+'.png';$('blender').alt=b.textContent+' Blender render'})
+const notes=[$('desc').textContent,'The center disc and two strips sit flush with the ceiling.','The north view includes the halo, stage and paired lamps.','The exterior view shows the entry sign and threshold.','The east wall has recessed acoustic panels.','The west wall mirrors the east wall.']
+select('layers',(i,b)=>{$('full').href=$('plan').src='plans/'+['lower','ceiling','north','south','east','west'][i]+'.png';$('plan').alt=b.textContent+' drawing';$('desc').textContent=notes[i]})
+</script>
+</body></html>

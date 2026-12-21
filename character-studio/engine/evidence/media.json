@@ -1,0 +1,132 @@
+{
+  "Agent-reply.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 640,
+        "duration": "2.733333",
+        "nb_frames": "82"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "duration": "2.733917",
+        "nb_frames": "130"
+      }
+    ],
+    "format": {
+      "duration": "2.733917"
+    }
+  },
+  "Talking.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 640,
+        "duration": "7.474133",
+        "nb_frames": "224"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "duration": "7.478625",
+        "nb_frames": "352"
+      }
+    ],
+    "format": {
+      "duration": "7.478625"
+    }
+  },
+  "Muse-voice.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 640,
+        "duration": "8.666667",
+        "nb_frames": "260"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "duration": "8.653417",
+        "nb_frames": "407"
+      }
+    ],
+    "format": {
+      "duration": "8.666667"
+    }
+  },
+  "Muse.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 640,
+        "duration": "5.000000",
+        "nb_frames": "120"
+      }
+    ],
+    "format": {
+      "duration": "5.000000"
+    }
+  },
+  "Welcome.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 640,
+        "duration": "4.416667",
+        "nb_frames": "106"
+      }
+    ],
+    "format": {
+      "duration": "4.416667"
+    }
+  },
+  "Sol.gif": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "gif",
+        "width": 352,
+        "height": 352,
+        "duration": "1.650000",
+        "nb_frames": "25"
+      }
+    ],
+    "format": {
+      "duration": "1.650000"
+    }
+  },
+  "Flipbook.gif": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "gif",
+        "width": 352,
+        "height": 352,
+        "duration": "2.770000",
+        "nb_frames": "12"
+      }
+    ],
+    "format": {
+      "duration": "2.770000"
+    }
+  }
+}

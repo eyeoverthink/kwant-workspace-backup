@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.blend binary
+# Keep the standalone build byte-identical to its recorded SHA-256.
+Pi[[:space:]]Portrait[[:space:]]Studio.html -text

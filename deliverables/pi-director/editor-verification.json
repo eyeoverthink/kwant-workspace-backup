@@ -1,0 +1,10 @@
+{
+  "project": "juniper-rail-001-r3",
+  "realViewportFrameChanges": true,
+  "audioClockDriftMs": 19,
+  "finalTitleVisibleAfterSeek": true,
+  "portableImport": true,
+  "nativeApiFrames": 120,
+  "groundTruthRows": 120,
+  "uncaughtErrors": []
+}

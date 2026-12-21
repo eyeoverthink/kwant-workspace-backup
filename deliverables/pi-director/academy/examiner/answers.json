@@ -1,0 +1,2636 @@
+{
+  "source": {
+    "schema": "opencinema/renderer-truth-1",
+    "project_id": "juniper-rail-001-r3",
+    "width": 1280,
+    "height": 720,
+    "fps": 25,
+    "frames": 401,
+    "bbox": "left, top, right-exclusive, bottom-exclusive",
+    "visibility": "Painter-order ownership. Sprites count alpha >= 128. Excludes titles and bars."
+  },
+  "answers": [
+    {
+      "image": "still-01.png",
+      "frame": 47,
+      "scene_id": "S01",
+      "time_s": 1.88,
+      "camera": {
+        "t": 1.88,
+        "frame": 47,
+        "pos": [
+          -0.16,
+          1.72,
+          3.85
+        ],
+        "target": [
+          -0.16,
+          1.6,
+          -1.55
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lens_mm": 31.0,
+        "fov_deg": 36.175,
+        "roll_deg": 0.0
+      },
+      "lighting": {
+        "style": "warm window key",
+        "color": "deep_blue",
+        "key_intensity": 6.2,
+        "fill_intensity": 1.6,
+        "rim_intensity": 3.8,
+        "ambient_intensity": 1.4,
+        "kelvin": 6200,
+        "key_pos": [
+          2.1,
+          5.1,
+          5.2
+        ],
+        "fill_pos": [
+          -4.5,
+          3.0,
+          3.2
+        ],
+        "rim_pos": [
+          -1.2,
+          4.2,
+          -3.8
+        ]
+      },
+      "entities": [
+        {
+          "id": "wall",
+          "kind": "object",
+          "position_m": [
+            -0.16,
+            1.6,
+            -1.55
+          ],
+          "scale_m": [
+            12.0,
+            5.3,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 252391,
+          "bbox_px": [
+            551,
+            47,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "plinth",
+          "kind": "object",
+          "position_m": [
+            1.0,
+            0.28,
+            0.4
+          ],
+          "scale_m": [
+            1.8,
+            0.78,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 10853,
+          "bbox_px": [
+            712,
+            626,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "box-dark",
+          "kind": "object",
+          "position_m": [
+            1.61,
+            1.0,
+            0.31
+          ],
+          "scale_m": [
+            0.34,
+            0.66,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 13156,
+          "bbox_px": [
+            1121,
+            450,
+            1266,
+            674
+          ]
+        },
+        {
+          "id": "box-gold",
+          "kind": "object",
+          "position_m": [
+            0.89,
+            0.9,
+            0.73
+          ],
+          "scale_m": [
+            0.36,
+            0.58,
+            0.23
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 17982,
+          "bbox_px": [
+            932,
+            514,
+            1091,
+            674
+          ]
+        },
+        {
+          "id": "box-copper",
+          "kind": "object",
+          "position_m": [
+            1.31,
+            0.94,
+            0.52
+          ],
+          "scale_m": [
+            0.35,
+            0.62,
+            0.28
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 15230,
+          "bbox_px": [
+            1051,
+            484,
+            1206,
+            674
+          ]
+        },
+        {
+          "id": "band-dark",
+          "kind": "object",
+          "position_m": [
+            1.58,
+            0.96,
+            0.467
+          ],
+          "scale_m": [
+            0.25,
+            0.19,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 2856,
+          "bbox_px": [
+            1205,
+            551,
+            1250,
+            616
+          ]
+        },
+        {
+          "id": "band-gold",
+          "kind": "object",
+          "position_m": [
+            0.901,
+            0.88,
+            0.858
+          ],
+          "scale_m": [
+            0.254,
+            0.22,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 6794,
+          "bbox_px": [
+            981,
+            601,
+            1076,
+            674
+          ]
+        },
+        {
+          "id": "band-copper",
+          "kind": "object",
+          "position_m": [
+            1.303,
+            0.94,
+            0.668
+          ],
+          "scale_m": [
+            0.26,
+            0.23,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 7772,
+          "bbox_px": [
+            1096,
+            563,
+            1193,
+            646
+          ]
+        },
+        {
+          "id": "slat-0",
+          "kind": "object",
+          "position_m": [
+            -1.74,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-1",
+          "kind": "object",
+          "position_m": [
+            -1.2,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-2",
+          "kind": "object",
+          "position_m": [
+            -0.66,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-3",
+          "kind": "object",
+          "position_m": [
+            -0.12,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 6897,
+          "bbox_px": [
+            643,
+            47,
+            654,
+            674
+          ]
+        },
+        {
+          "id": "slat-4",
+          "kind": "object",
+          "position_m": [
+            0.42,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 6129,
+          "bbox_px": [
+            756,
+            47,
+            769,
+            626
+          ]
+        },
+        {
+          "id": "slat-5",
+          "kind": "object",
+          "position_m": [
+            0.96,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 2130,
+          "bbox_px": [
+            868,
+            47,
+            885,
+            626
+          ]
+        },
+        {
+          "id": "pack-shot-aim",
+          "kind": "object",
+          "position_m": [
+            -0.19,
+            1.02,
+            -1.67
+          ],
+          "scale_m": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "pi",
+          "kind": "expression_atlas",
+          "position_m": [
+            0.85,
+            1.614,
+            0.1
+          ],
+          "expression": "D2",
+          "visible_pixels": 114893,
+          "bbox_px": [
+            708,
+            139,
+            1166,
+            584
+          ]
+        }
+      ]
+    },
+    {
+      "image": "still-02.png",
+      "frame": 120,
+      "scene_id": "S01",
+      "time_s": 4.8,
+      "camera": {
+        "t": 4.8,
+        "frame": 120,
+        "pos": [
+          -0.16,
+          1.72,
+          3.85
+        ],
+        "target": [
+          -0.16,
+          1.6,
+          -1.55
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lens_mm": 31.0,
+        "fov_deg": 36.175,
+        "roll_deg": 0.0
+      },
+      "lighting": {
+        "style": "warm window key",
+        "color": "deep_blue",
+        "key_intensity": 6.2,
+        "fill_intensity": 1.6,
+        "rim_intensity": 3.8,
+        "ambient_intensity": 1.4,
+        "kelvin": 6200,
+        "key_pos": [
+          2.1,
+          5.1,
+          5.2
+        ],
+        "fill_pos": [
+          -4.5,
+          3.0,
+          3.2
+        ],
+        "rim_pos": [
+          -1.2,
+          4.2,
+          -3.8
+        ]
+      },
+      "entities": [
+        {
+          "id": "wall",
+          "kind": "object",
+          "position_m": [
+            -0.16,
+            1.6,
+            -1.55
+          ],
+          "scale_m": [
+            12.0,
+            5.3,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 250599,
+          "bbox_px": [
+            551,
+            47,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "plinth",
+          "kind": "object",
+          "position_m": [
+            1.0,
+            0.28,
+            0.4
+          ],
+          "scale_m": [
+            1.8,
+            0.78,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 10853,
+          "bbox_px": [
+            712,
+            626,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "box-dark",
+          "kind": "object",
+          "position_m": [
+            1.61,
+            1.0,
+            0.31
+          ],
+          "scale_m": [
+            0.34,
+            0.66,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 13156,
+          "bbox_px": [
+            1121,
+            450,
+            1266,
+            674
+          ]
+        },
+        {
+          "id": "box-gold",
+          "kind": "object",
+          "position_m": [
+            0.89,
+            0.9,
+            0.73
+          ],
+          "scale_m": [
+            0.36,
+            0.58,
+            0.23
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 17982,
+          "bbox_px": [
+            932,
+            514,
+            1091,
+            674
+          ]
+        },
+        {
+          "id": "box-copper",
+          "kind": "object",
+          "position_m": [
+            1.31,
+            0.94,
+            0.52
+          ],
+          "scale_m": [
+            0.35,
+            0.62,
+            0.28
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 15230,
+          "bbox_px": [
+            1051,
+            484,
+            1206,
+            674
+          ]
+        },
+        {
+          "id": "band-dark",
+          "kind": "object",
+          "position_m": [
+            1.58,
+            0.96,
+            0.467
+          ],
+          "scale_m": [
+            0.25,
+            0.19,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 2856,
+          "bbox_px": [
+            1205,
+            551,
+            1250,
+            616
+          ]
+        },
+        {
+          "id": "band-gold",
+          "kind": "object",
+          "position_m": [
+            0.901,
+            0.88,
+            0.858
+          ],
+          "scale_m": [
+            0.254,
+            0.22,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 6794,
+          "bbox_px": [
+            981,
+            601,
+            1076,
+            674
+          ]
+        },
+        {
+          "id": "band-copper",
+          "kind": "object",
+          "position_m": [
+            1.303,
+            0.94,
+            0.668
+          ],
+          "scale_m": [
+            0.26,
+            0.23,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 7772,
+          "bbox_px": [
+            1096,
+            563,
+            1193,
+            646
+          ]
+        },
+        {
+          "id": "slat-0",
+          "kind": "object",
+          "position_m": [
+            -1.74,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-1",
+          "kind": "object",
+          "position_m": [
+            -1.2,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-2",
+          "kind": "object",
+          "position_m": [
+            -0.66,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-3",
+          "kind": "object",
+          "position_m": [
+            -0.12,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 6897,
+          "bbox_px": [
+            643,
+            47,
+            654,
+            674
+          ]
+        },
+        {
+          "id": "slat-4",
+          "kind": "object",
+          "position_m": [
+            0.42,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 6047,
+          "bbox_px": [
+            756,
+            47,
+            769,
+            626
+          ]
+        },
+        {
+          "id": "slat-5",
+          "kind": "object",
+          "position_m": [
+            0.96,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 2141,
+          "bbox_px": [
+            868,
+            47,
+            885,
+            626
+          ]
+        },
+        {
+          "id": "pack-shot-aim",
+          "kind": "object",
+          "position_m": [
+            -0.19,
+            1.02,
+            -1.67
+          ],
+          "scale_m": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "pi",
+          "kind": "expression_atlas",
+          "position_m": [
+            0.85,
+            1.6377000000000002,
+            0.1
+          ],
+          "expression": "A3",
+          "visible_pixels": 116756,
+          "bbox_px": [
+            709,
+            130,
+            1165,
+            577
+          ]
+        }
+      ]
+    },
+    {
+      "image": "still-03.png",
+      "frame": 190,
+      "scene_id": "S02",
+      "time_s": 7.6,
+      "camera": {
+        "t": 1.96,
+        "frame": 49,
+        "pos": [
+          -0.19,
+          1.14,
+          3.73
+        ],
+        "target": [
+          -0.19,
+          1.02,
+          -1.67
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lens_mm": 26.0,
+        "fov_deg": 42.554,
+        "roll_deg": 0.0
+      },
+      "lighting": {
+        "style": "warm window key",
+        "color": "deep_blue",
+        "key_intensity": 6.2,
+        "fill_intensity": 1.6,
+        "rim_intensity": 3.8,
+        "ambient_intensity": 1.4,
+        "kelvin": 6200,
+        "key_pos": [
+          2.1,
+          5.1,
+          5.2
+        ],
+        "fill_pos": [
+          -4.5,
+          3.0,
+          3.2
+        ],
+        "rim_pos": [
+          -1.2,
+          4.2,
+          -3.8
+        ]
+      },
+      "entities": [
+        {
+          "id": "wall",
+          "kind": "object",
+          "position_m": [
+            -0.16,
+            1.6,
+            -1.55
+          ],
+          "scale_m": [
+            12.0,
+            5.3,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 271539,
+          "bbox_px": [
+            551,
+            47,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "plinth",
+          "kind": "object",
+          "position_m": [
+            1.0,
+            0.28,
+            0.4
+          ],
+          "scale_m": [
+            1.8,
+            0.78,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 114166,
+          "bbox_px": [
+            709,
+            452,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "box-dark",
+          "kind": "object",
+          "position_m": [
+            1.61,
+            1.0,
+            0.31
+          ],
+          "scale_m": [
+            0.34,
+            0.66,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 8758,
+          "bbox_px": [
+            1066,
+            285,
+            1195,
+            474
+          ]
+        },
+        {
+          "id": "box-gold",
+          "kind": "object",
+          "position_m": [
+            0.89,
+            0.9,
+            0.73
+          ],
+          "scale_m": [
+            0.36,
+            0.58,
+            0.23
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 17546,
+          "bbox_px": [
+            904,
+            323,
+            1045,
+            492
+          ]
+        },
+        {
+          "id": "box-copper",
+          "kind": "object",
+          "position_m": [
+            1.31,
+            0.94,
+            0.52
+          ],
+          "scale_m": [
+            0.35,
+            0.62,
+            0.28
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 13291,
+          "bbox_px": [
+            1006,
+            306,
+            1145,
+            492
+          ]
+        },
+        {
+          "id": "band-dark",
+          "kind": "object",
+          "position_m": [
+            1.58,
+            0.96,
+            0.467
+          ],
+          "scale_m": [
+            0.25,
+            0.19,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 2066,
+          "bbox_px": [
+            1144,
+            363,
+            1182,
+            419
+          ]
+        },
+        {
+          "id": "band-gold",
+          "kind": "object",
+          "position_m": [
+            0.901,
+            0.88,
+            0.858
+          ],
+          "scale_m": [
+            0.254,
+            0.22,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 6013,
+          "bbox_px": [
+            949,
+            387,
+            1033,
+            460
+          ]
+        },
+        {
+          "id": "band-copper",
+          "kind": "object",
+          "position_m": [
+            1.303,
+            0.94,
+            0.668
+          ],
+          "scale_m": [
+            0.26,
+            0.23,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 5881,
+          "bbox_px": [
+            1048,
+            364,
+            1133,
+            435
+          ]
+        },
+        {
+          "id": "slat-0",
+          "kind": "object",
+          "position_m": [
+            -1.74,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-1",
+          "kind": "object",
+          "position_m": [
+            -1.2,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-2",
+          "kind": "object",
+          "position_m": [
+            -0.66,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4471,
+          "bbox_px": [
+            551,
+            47,
+            560,
+            565
+          ]
+        },
+        {
+          "id": "slat-3",
+          "kind": "object",
+          "position_m": [
+            -0.12,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4850,
+          "bbox_px": [
+            648,
+            47,
+            658,
+            565
+          ]
+        },
+        {
+          "id": "slat-4",
+          "kind": "object",
+          "position_m": [
+            0.42,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4048,
+          "bbox_px": [
+            745,
+            47,
+            757,
+            452
+          ]
+        },
+        {
+          "id": "slat-5",
+          "kind": "object",
+          "position_m": [
+            0.96,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4454,
+          "bbox_px": [
+            843,
+            47,
+            855,
+            452
+          ]
+        },
+        {
+          "id": "pack-shot-aim",
+          "kind": "object",
+          "position_m": [
+            -0.19,
+            1.02,
+            -1.67
+          ],
+          "scale_m": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        }
+      ]
+    },
+    {
+      "image": "still-04.png",
+      "frame": 214,
+      "scene_id": "S02",
+      "time_s": 8.56,
+      "camera": {
+        "t": 2.92,
+        "frame": 73,
+        "pos": [
+          -0.19,
+          1.14,
+          3.73
+        ],
+        "target": [
+          -0.19,
+          1.02,
+          -1.67
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lens_mm": 26.0,
+        "fov_deg": 42.554,
+        "roll_deg": 0.0
+      },
+      "lighting": {
+        "style": "warm window key",
+        "color": "deep_blue",
+        "key_intensity": 6.2,
+        "fill_intensity": 1.6,
+        "rim_intensity": 3.8,
+        "ambient_intensity": 1.4,
+        "kelvin": 6200,
+        "key_pos": [
+          2.1,
+          5.1,
+          5.2
+        ],
+        "fill_pos": [
+          -4.5,
+          3.0,
+          3.2
+        ],
+        "rim_pos": [
+          -1.2,
+          4.2,
+          -3.8
+        ]
+      },
+      "entities": [
+        {
+          "id": "wall",
+          "kind": "object",
+          "position_m": [
+            -0.16,
+            1.6,
+            -1.55
+          ],
+          "scale_m": [
+            12.0,
+            5.3,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 271539,
+          "bbox_px": [
+            551,
+            47,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "plinth",
+          "kind": "object",
+          "position_m": [
+            1.0,
+            0.28,
+            0.4
+          ],
+          "scale_m": [
+            1.8,
+            0.78,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 114166,
+          "bbox_px": [
+            709,
+            452,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "box-dark",
+          "kind": "object",
+          "position_m": [
+            1.61,
+            1.0,
+            0.31
+          ],
+          "scale_m": [
+            0.34,
+            0.66,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 8758,
+          "bbox_px": [
+            1066,
+            285,
+            1195,
+            474
+          ]
+        },
+        {
+          "id": "box-gold",
+          "kind": "object",
+          "position_m": [
+            0.89,
+            0.9,
+            0.73
+          ],
+          "scale_m": [
+            0.36,
+            0.58,
+            0.23
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 17546,
+          "bbox_px": [
+            904,
+            323,
+            1045,
+            492
+          ]
+        },
+        {
+          "id": "box-copper",
+          "kind": "object",
+          "position_m": [
+            1.31,
+            0.94,
+            0.52
+          ],
+          "scale_m": [
+            0.35,
+            0.62,
+            0.28
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 13291,
+          "bbox_px": [
+            1006,
+            306,
+            1145,
+            492
+          ]
+        },
+        {
+          "id": "band-dark",
+          "kind": "object",
+          "position_m": [
+            1.58,
+            0.96,
+            0.467
+          ],
+          "scale_m": [
+            0.25,
+            0.19,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 2066,
+          "bbox_px": [
+            1144,
+            363,
+            1182,
+            419
+          ]
+        },
+        {
+          "id": "band-gold",
+          "kind": "object",
+          "position_m": [
+            0.901,
+            0.88,
+            0.858
+          ],
+          "scale_m": [
+            0.254,
+            0.22,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 6013,
+          "bbox_px": [
+            949,
+            387,
+            1033,
+            460
+          ]
+        },
+        {
+          "id": "band-copper",
+          "kind": "object",
+          "position_m": [
+            1.303,
+            0.94,
+            0.668
+          ],
+          "scale_m": [
+            0.26,
+            0.23,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 5881,
+          "bbox_px": [
+            1048,
+            364,
+            1133,
+            435
+          ]
+        },
+        {
+          "id": "slat-0",
+          "kind": "object",
+          "position_m": [
+            -1.74,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-1",
+          "kind": "object",
+          "position_m": [
+            -1.2,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-2",
+          "kind": "object",
+          "position_m": [
+            -0.66,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4471,
+          "bbox_px": [
+            551,
+            47,
+            560,
+            565
+          ]
+        },
+        {
+          "id": "slat-3",
+          "kind": "object",
+          "position_m": [
+            -0.12,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4850,
+          "bbox_px": [
+            648,
+            47,
+            658,
+            565
+          ]
+        },
+        {
+          "id": "slat-4",
+          "kind": "object",
+          "position_m": [
+            0.42,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4048,
+          "bbox_px": [
+            745,
+            47,
+            757,
+            452
+          ]
+        },
+        {
+          "id": "slat-5",
+          "kind": "object",
+          "position_m": [
+            0.96,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 4454,
+          "bbox_px": [
+            843,
+            47,
+            855,
+            452
+          ]
+        },
+        {
+          "id": "pack-shot-aim",
+          "kind": "object",
+          "position_m": [
+            -0.19,
+            1.02,
+            -1.67
+          ],
+          "scale_m": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        }
+      ]
+    },
+    {
+      "image": "still-05.png",
+      "frame": 325,
+      "scene_id": "S03",
+      "time_s": 13.0,
+      "camera": {
+        "t": 1.48,
+        "frame": 37,
+        "pos": [
+          -0.16,
+          1.72,
+          3.85
+        ],
+        "target": [
+          -0.16,
+          1.6,
+          -1.55
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lens_mm": 29.0,
+        "fov_deg": 38.492,
+        "roll_deg": 0.0
+      },
+      "lighting": {
+        "style": "warm window key",
+        "color": "deep_blue",
+        "key_intensity": 6.2,
+        "fill_intensity": 1.6,
+        "rim_intensity": 3.8,
+        "ambient_intensity": 1.4,
+        "kelvin": 6200,
+        "key_pos": [
+          2.1,
+          5.1,
+          5.2
+        ],
+        "fill_pos": [
+          -4.5,
+          3.0,
+          3.2
+        ],
+        "rim_pos": [
+          -1.2,
+          4.2,
+          -3.8
+        ]
+      },
+      "entities": [
+        {
+          "id": "wall",
+          "kind": "object",
+          "position_m": [
+            -0.16,
+            1.6,
+            -1.55
+          ],
+          "scale_m": [
+            12.0,
+            5.3,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 265178,
+          "bbox_px": [
+            551,
+            47,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "plinth",
+          "kind": "object",
+          "position_m": [
+            1.0,
+            0.28,
+            0.4
+          ],
+          "scale_m": [
+            1.8,
+            0.78,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 15826,
+          "bbox_px": [
+            707,
+            609,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "box-dark",
+          "kind": "object",
+          "position_m": [
+            1.61,
+            1.0,
+            0.31
+          ],
+          "scale_m": [
+            0.34,
+            0.66,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 11650,
+          "bbox_px": [
+            1090,
+            444,
+            1226,
+            658
+          ]
+        },
+        {
+          "id": "box-gold",
+          "kind": "object",
+          "position_m": [
+            0.89,
+            0.9,
+            0.73
+          ],
+          "scale_m": [
+            0.36,
+            0.58,
+            0.23
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 17881,
+          "bbox_px": [
+            913,
+            504,
+            1062,
+            674
+          ]
+        },
+        {
+          "id": "box-copper",
+          "kind": "object",
+          "position_m": [
+            1.31,
+            0.94,
+            0.52
+          ],
+          "scale_m": [
+            0.35,
+            0.62,
+            0.28
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 15596,
+          "bbox_px": [
+            1024,
+            476,
+            1170,
+            674
+          ]
+        },
+        {
+          "id": "band-dark",
+          "kind": "object",
+          "position_m": [
+            1.58,
+            0.96,
+            0.467
+          ],
+          "scale_m": [
+            0.25,
+            0.19,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 2479,
+          "bbox_px": [
+            1169,
+            538,
+            1211,
+            600
+          ]
+        },
+        {
+          "id": "band-gold",
+          "kind": "object",
+          "position_m": [
+            0.901,
+            0.88,
+            0.858
+          ],
+          "scale_m": [
+            0.254,
+            0.22,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 6817,
+          "bbox_px": [
+            959,
+            585,
+            1048,
+            665
+          ]
+        },
+        {
+          "id": "band-copper",
+          "kind": "object",
+          "position_m": [
+            1.303,
+            0.94,
+            0.668
+          ],
+          "scale_m": [
+            0.26,
+            0.23,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 6796,
+          "bbox_px": [
+            1067,
+            550,
+            1157,
+            628
+          ]
+        },
+        {
+          "id": "slat-0",
+          "kind": "object",
+          "position_m": [
+            -1.74,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-1",
+          "kind": "object",
+          "position_m": [
+            -1.2,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-2",
+          "kind": "object",
+          "position_m": [
+            -0.66,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-3",
+          "kind": "object",
+          "position_m": [
+            -0.12,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 6270,
+          "bbox_px": [
+            643,
+            47,
+            653,
+            674
+          ]
+        },
+        {
+          "id": "slat-4",
+          "kind": "object",
+          "position_m": [
+            0.42,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 5880,
+          "bbox_px": [
+            748,
+            47,
+            761,
+            609
+          ]
+        },
+        {
+          "id": "slat-5",
+          "kind": "object",
+          "position_m": [
+            0.96,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 2092,
+          "bbox_px": [
+            854,
+            47,
+            869,
+            609
+          ]
+        },
+        {
+          "id": "pack-shot-aim",
+          "kind": "object",
+          "position_m": [
+            -0.19,
+            1.02,
+            -1.67
+          ],
+          "scale_m": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "pi",
+          "kind": "expression_atlas",
+          "position_m": [
+            0.85,
+            1.5953000000000002,
+            0.1
+          ],
+          "expression": "A2",
+          "visible_pixels": 100618,
+          "bbox_px": [
+            705,
+            156,
+            1132,
+            574
+          ]
+        }
+      ]
+    },
+    {
+      "image": "still-06.png",
+      "frame": 327,
+      "scene_id": "S03",
+      "time_s": 13.08,
+      "camera": {
+        "t": 1.56,
+        "frame": 39,
+        "pos": [
+          -0.16,
+          1.72,
+          3.85
+        ],
+        "target": [
+          -0.16,
+          1.6,
+          -1.55
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lens_mm": 29.0,
+        "fov_deg": 38.492,
+        "roll_deg": 0.0
+      },
+      "lighting": {
+        "style": "warm window key",
+        "color": "deep_blue",
+        "key_intensity": 6.2,
+        "fill_intensity": 1.6,
+        "rim_intensity": 3.8,
+        "ambient_intensity": 1.4,
+        "kelvin": 6200,
+        "key_pos": [
+          2.1,
+          5.1,
+          5.2
+        ],
+        "fill_pos": [
+          -4.5,
+          3.0,
+          3.2
+        ],
+        "rim_pos": [
+          -1.2,
+          4.2,
+          -3.8
+        ]
+      },
+      "entities": [
+        {
+          "id": "wall",
+          "kind": "object",
+          "position_m": [
+            -0.16,
+            1.6,
+            -1.55
+          ],
+          "scale_m": [
+            12.0,
+            5.3,
+            0.08
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 265178,
+          "bbox_px": [
+            551,
+            47,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "plinth",
+          "kind": "object",
+          "position_m": [
+            1.0,
+            0.28,
+            0.4
+          ],
+          "scale_m": [
+            1.8,
+            0.78,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 15826,
+          "bbox_px": [
+            707,
+            609,
+            1280,
+            674
+          ]
+        },
+        {
+          "id": "box-dark",
+          "kind": "object",
+          "position_m": [
+            1.61,
+            1.0,
+            0.31
+          ],
+          "scale_m": [
+            0.34,
+            0.66,
+            0.31
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 11650,
+          "bbox_px": [
+            1090,
+            444,
+            1226,
+            658
+          ]
+        },
+        {
+          "id": "box-gold",
+          "kind": "object",
+          "position_m": [
+            0.89,
+            0.9,
+            0.73
+          ],
+          "scale_m": [
+            0.36,
+            0.58,
+            0.23
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 17881,
+          "bbox_px": [
+            913,
+            504,
+            1062,
+            674
+          ]
+        },
+        {
+          "id": "box-copper",
+          "kind": "object",
+          "position_m": [
+            1.31,
+            0.94,
+            0.52
+          ],
+          "scale_m": [
+            0.35,
+            0.62,
+            0.28
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 15596,
+          "bbox_px": [
+            1024,
+            476,
+            1170,
+            674
+          ]
+        },
+        {
+          "id": "band-dark",
+          "kind": "object",
+          "position_m": [
+            1.58,
+            0.96,
+            0.467
+          ],
+          "scale_m": [
+            0.25,
+            0.19,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "visible_pixels": 2479,
+          "bbox_px": [
+            1169,
+            538,
+            1211,
+            600
+          ]
+        },
+        {
+          "id": "band-gold",
+          "kind": "object",
+          "position_m": [
+            0.901,
+            0.88,
+            0.858
+          ],
+          "scale_m": [
+            0.254,
+            0.22,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "visible_pixels": 6817,
+          "bbox_px": [
+            959,
+            585,
+            1048,
+            665
+          ]
+        },
+        {
+          "id": "band-copper",
+          "kind": "object",
+          "position_m": [
+            1.303,
+            0.94,
+            0.668
+          ],
+          "scale_m": [
+            0.26,
+            0.23,
+            0.025
+          ],
+          "rotation": [
+            0.0,
+            -0.04,
+            0.0
+          ],
+          "visible_pixels": 6796,
+          "bbox_px": [
+            1067,
+            550,
+            1157,
+            628
+          ]
+        },
+        {
+          "id": "slat-0",
+          "kind": "object",
+          "position_m": [
+            -1.74,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-1",
+          "kind": "object",
+          "position_m": [
+            -1.2,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-2",
+          "kind": "object",
+          "position_m": [
+            -0.66,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "slat-3",
+          "kind": "object",
+          "position_m": [
+            -0.12,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 6270,
+          "bbox_px": [
+            643,
+            47,
+            653,
+            674
+          ]
+        },
+        {
+          "id": "slat-4",
+          "kind": "object",
+          "position_m": [
+            0.42,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 5880,
+          "bbox_px": [
+            748,
+            47,
+            761,
+            609
+          ]
+        },
+        {
+          "id": "slat-5",
+          "kind": "object",
+          "position_m": [
+            0.96,
+            1.7,
+            -1.37
+          ],
+          "scale_m": [
+            0.045,
+            3.6,
+            0.055
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 2092,
+          "bbox_px": [
+            854,
+            47,
+            869,
+            609
+          ]
+        },
+        {
+          "id": "pack-shot-aim",
+          "kind": "object",
+          "position_m": [
+            -0.19,
+            1.02,
+            -1.67
+          ],
+          "scale_m": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "visible_pixels": 0,
+          "bbox_px": null
+        },
+        {
+          "id": "pi",
+          "kind": "expression_atlas",
+          "position_m": [
+            0.85,
+            1.5950000000000002,
+            0.1
+          ],
+          "expression": "A3",
+          "visible_pixels": 100618,
+          "bbox_px": [
+            705,
+            156,
+            1132,
+            574
+          ]
+        }
+      ]
+    }
+  ]
+}

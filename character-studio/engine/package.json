@@ -1,0 +1,22 @@
+{
+  "name": "fraymus-character-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "start": "node tools/studio.mjs",
+    "mcp": "node tools/agent.mjs",
+    "test": "node tests/check.mjs",
+    "test:speech": "node tests/audio.mjs && node tests/runtime.mjs",
+    "test:agent": "node tests/voice-agent.mjs",
+    "examples": "node tools/examples.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "fflate": "^0.8.2",
+    "gifenc": "^1.0.3",
+    "mediabunny": "^1.66.8",
+    "zod": "^3.25.76"
+  }
+}

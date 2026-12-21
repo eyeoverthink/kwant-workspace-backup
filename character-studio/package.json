@@ -1,0 +1,26 @@
+{
+  "name": "pi-portrait-room",
+  "version": "1.0.0",
+  "description": "Offline Pi portrait studio and local Blender source",
+  "private": true,
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/check.cjs",
+    "study": "node build.cjs --test && node tests/plans.cjs && node tests/portraits.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "esbuild": "^0.25.11",
+    "lucide": "^0.548.0",
+    "playwright": "^1.56.1",
+    "three": "^0.180.0"
+  }
+}

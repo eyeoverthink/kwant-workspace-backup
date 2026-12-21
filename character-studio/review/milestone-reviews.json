@@ -1,0 +1,56 @@
+{
+  "schema": "game-room.milestone-reviews.v1",
+  "roomId": "pi-portrait",
+  "function": {
+    "status": "approved",
+    "approvedBy": "User",
+    "approvedAt": "2026-12-21T14:17:26Z",
+    "evidence": [
+      "renders/studio.png",
+      "plans/lower.png",
+      "plans/ceiling.png",
+      "plans/north.png",
+      "plans/south.png",
+      "plans/east.png",
+      "plans/west.png",
+      "masks/opening-sheet.png",
+      "images/softbox.png",
+      "custom.md"
+    ],
+    "strangestElement": "The floating face might suggest a full head mesh. The face is explicitly a photographic cutout on a projection stage. Orbit moves the camera and keeps the face towards it.",
+    "notes": "Approve and also build a local Blender scene without Meshy"
+  },
+  "form": {
+    "status": "pending",
+    "approvedBy": "",
+    "approvedAt": "",
+    "evidence": [
+      "blender-audit.json",
+      "renders/blender/corner-sw.png",
+      "renders/blender/corner-se.png",
+      "renders/blender/corner-nw.png",
+      "renders/blender/corner-ne.png",
+      "renders/blender/ceiling-up.png",
+      "renders/blender/ceiling-a.png",
+      "renders/blender/ceiling-b.png",
+      "renders/blender/studio.png",
+      "renders/blender/oblique.png",
+      "renders/blender/smiling.png",
+      "renders/blender/arrival.png",
+      "renders/blender/overhead.png",
+      "renders/blender/contact.png",
+      "renders/blender/floor.png",
+      "renders/blender/wide.png"
+    ],
+    "strangestElement": "The face deliberately floats above the stage. It is an emissive cutout that turns to the camera. A perspective switch does not reveal a reconstructed head.",
+    "notes": "Inspected local Cycles renders. Human approval of Form has not been recorded. No runtime scene export or deployment."
+  },
+  "runtime": {
+    "status": "pending",
+    "approvedBy": "",
+    "approvedAt": "",
+    "evidence": [],
+    "strangestElement": "",
+    "notes": "Offline browser editor tested as a standalone application. No progressive Blender export or public release requested."
+  }
+}

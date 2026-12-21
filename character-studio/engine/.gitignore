@@ -1,0 +1,5 @@
+outputs/
+inputs/*
+!inputs/README.md
+evidence/first.png
+!examples/Muse-sprites.zip

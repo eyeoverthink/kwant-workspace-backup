@@ -1,0 +1,13 @@
+{
+  "frames": 225,
+  "fps": 30,
+  "soundFrames": 224,
+  "soundBytes": 717992,
+  "ranges": {
+    "blink": 0.9831,
+    "open": 0.9639,
+    "cheek": 0.6366,
+    "round": 0.9732,
+    "wide": 0.7517
+  }
+}

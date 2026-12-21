@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141618">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' blob: data:; worker-src blob:">
+<title>Fraymus • Character Studio</title>
+<style>/*--css--*/</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 42" width="34" fill="currentColor"><path d="M6 4h33l-6 8H0zm0 13h25l-6 8H0zm0 13h15l-6 8H0z"/></svg>Fraymus</div><h1>Character Studio</h1>
+<div class="spacer"></div><button id="load"><i id="FolderOpen"></i>Open</button><button id="save"><i id="Save"></i>Save</button><button class="primary" id="export"><i id="Download"></i>Export<i id="ChevronDown"></i></button></header>
+<main>
+<aside id="look">
+<div class="row"><h2>Character</h2><button class="icon" id="reset" title="Reset character appearance" aria-label="Reset appearance"><i id="RotateCcw"></i></button></div>
+<div id="characters"></div>
+<button class="upload" id="upload"><i id="ImagePlus"></i>Drop or pick portrait</button>
+<button id="designer" class="fill" hidden><i id="Sparkles"></i>Design with local AI</button>
+<input type="file" hidden id="photo" accept="image/png,image/jpeg,image/webp">
+<input type="file" hidden id="project" accept=".json">
+<div class="divider"></div>
+<div id="model">
+<div class="row"><h3>Appearance</h3><span class="micro" id="kind"></span></div>
+<div id="palette"></div>
+<div class="row" id="hatRow"><label for="hat">Headwear</label><select id="hat"><option value="knit">Knit cap</option><option value="fedora">Fedora</option><option value="curls">Curls</option><option value="none">None</option></select></div>
+<div id="extras"><label><input type="checkbox" id="earrings">Hoops</label><label><input type="checkbox" id="beard">Goatee</label></div>
+<div id="form"></div>
+</div>
+<div id="filter" hidden><h3>Portrait filter</h3><p>Front view with an estimated back. For the best fit, use a centered face and a plain background.</p>
+<div id="pipeline">
+<div class="row"><label for="stop">Pure code</label><select id="stop" aria-label="Filter through stage"></select></div>
+<label id="keepAlpha"><input type="checkbox" id="filterAlpha">Style the transparent cutout</label>
+<button id="restyle" class="fill" hidden><i id="Sparkles"></i>AI portrait transform</button>
+</div>
+<div id="fx"></div><button class="fill" id="applyPhoto">Refit portrait</button></div>
+<div class="divider"></div>
+<button class="fill" id="report"><i id="ScanFace"></i>Zero-vision QA</button>
+</aside>
+<section class="center">
+<div class="stage" id="stage">
+<div class="floor"></div><div class="shadow"></div>
+<canvas id="flipCanvas" width="256" height="256" hidden></canvas><canvas id="viewport" aria-label="Drag to rotate the animated character"></canvas>
+<div class="row floating top"><div class="readout"><b id="current"></b><span class="micro"><em></em><span id="renderMode">LIVE 3D</span></span></div>
+<div class="switch" id="camera"><button data-view="face">Head</button><button data-view="body">Body</button><button data-view="room">Studio</button></div></div>
+<div class="row floating bottom">
+<div id="lighting"><button data-bg="dusk" title="Lagoon" aria-label="Lagoon"></button><button data-bg="plum" title="Plum" aria-label="Plum"></button><button data-bg="sun" title="Apricot" aria-label="Apricot"></button><button data-bg="ink" title="Graphite" aria-label="Graphite"></button></div>
+<div class="switch"><button id="minus" aria-label="Zoom out"><i id="Minus"></i></button><button id="home" title="Reset angle and zoom" aria-label="Reset angle and zoom"><i id="Scan"></i></button><button id="plus" aria-label="Zoom in"><i id="Plus"></i></button></div>
+</div>
+</div>
+<div class="timeline">
+<div class="row"><div class="row tight"><button id="play" class="primary icon" aria-label="Play or pause"><i id="Play"></i><i id="Pause"></i></button><button id="step" class="icon" aria-label="Step one cue" title="Step one cue"><i id="StepForward"></i></button><div class="time"><b id="clock">0.00</b> / <span id="end"></span>s</div></div>
+<select id="mode" aria-label="Animation take"></select><label class="inline"><input id="ease" type="checkbox" checked>Smooth</label>
+</div>
+<div id="track"><div id="segments"></div><canvas hidden id="waveform" width="1200" height="72" aria-label="Voice energy and blink markers"></canvas><div id="needle"></div><input id="seek" type="range" aria-label="Timeline position" min="0" value="0" step="1"></div>
+<div class="row"><h3>Cypher sequence</h3><div class="row tight soundActions"><button id="detach" class="icon" hidden aria-label="Detach sound" title="Keep cues and detach sound"><i id="X"></i></button><button id="attach" title="Load speech from a recording"><i id="AudioLines"></i><span id="audioName">Add audio</span></button></div><input id="recording" hidden type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm"></div>
+<div class="row tight"><textarea id="code" rows="2" aria-label="Cue sequence" spellcheck="false"></textarea><button class="icon" title="Play edited sequence" aria-label="Play edited sequence" id="compile"><i id="CornerDownLeft"></i></button></div>
+</div>
+</section>
+<aside id="direct">
+<div class="tabs"><button class="active" data-tab="expressions"><i id="Grid2X2"></i>Expressions</button><button data-tab="chat"><i id="Bot"></i>AI agent</button></div>
+<div id="expressions">
+<div class="row"><h2>4 × 4 atlas</h2><button id="flat" aria-pressed="false"><i id="Layers"></i>Flipbook</button></div>
+<div id="atlas"></div>
+<div class="row chosen"><b id="cell"></b><button id="swap" title="Replace this cell with an image"><i id="ImagePlus"></i>Swap</button><button id="edit"><i id="SlidersHorizontal"></i>Edit pose</button></div>
+<input hidden type="file" id="tileInput" accept="image/png,image/jpeg,image/webp">
+<button id="clearTile" class="fill" hidden>Restore generated sprite</button>
+<div class="row"><input id="duration" aria-label="Cue duration in milliseconds" type="number" min="20" max="10000" step="10" value="400"><small>ms</small><button class="add" id="insert"><i id="Plus"></i>Add cue</button></div>
+<div class="divider"></div>
+<div id="intensity"></div>
+<button class="fill" id="atlasZip"><i id="Layers"></i>Export sprite pack</button>
+</div>
+<div id="chat" hidden>
+<h2>Direct your character</h2>
+<label>Name<input id="nickname" maxlength="32"></label>
+<label>Personality<textarea rows="3" id="profile" maxlength="400">A witty, encouraging animation coach. Give a short, specific reply in character.</textarea></label>
+<label>Performance<select id="brain"><option value="command">Motion commands</option><option value="dialogue">Local AI dialogue</option><option value="script">Read my script</option></select></label>
+<div id="agentState"></div>
+<label id="voiceOptions" hidden>System voice<input id="voiceName" maxlength="120" placeholder="Default voice" autocomplete="off"></label>
+<div id="history" aria-live="polite"></div>
+<textarea id="message" maxlength="500" rows="3" placeholder="Try “Wave hello”, “Dance” or “Wink”" aria-label="Message"></textarea>
+<div class="row"><label class="inline"><input type="checkbox" id="voice">Sync voice</label><button id="send" class="primary"><i id="Send"></i>Perform</button></div>
+</div>
+</aside>
+</main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close" class="icon"><i id="X"></i></button></div>
+<section id="exportPanel">
+<button data-export="frame"><i id="Camera"></i>Current frame<span>PNG</span></button>
+<button data-export="sticker"><i id="Smile"></i>Transparent emoji<span>PNG</span></button>
+<button data-export="video"><i id="Video"></i><b id="videoLabel">Video loop</b><span id="videoFormat">MP4 / WEBM</span></button>
+<button id="toApex" hidden><i id="Library"></i>Save to Apex Library<span>MP4 · AAC</span></button>
+<button data-export="wav" hidden><i id="AudioLines"></i>Voice track<span>WAV</span></button>
+<button data-export="speech" hidden><i id="Activity"></i>Speech cypher<span>JSON</span></button>
+<button data-export="gif"><i id="Film"></i>Animated loop<span>GIF</span></button>
+<button data-export="atlas"><i id="Grid2X2"></i>Atlas + 16 sprites + timings<span>ZIP</span></button>
+<button data-export="glb"><i id="Box"></i>Animated character<span>GLB</span></button>
+<button data-export="metrics"><i id="ScanFace"></i>Geometry &amp; color report<span>JSON</span></button>
+<p>Head exports a floating head. Body and Studio export the whole rig. GLB includes the active 3D take. Swapped images are used in Flipbook and the sprite pack.</p>
+</section>
+<section id="designPanel"><p>Describe a character. The local model picks a base figure, palette, accessories, personality and first motion. This replaces the current look and take.</p><textarea id="brief" rows="4" maxlength="480" placeholder="A jazz singer named Tavi with a violet fedora, green eyes, and a sunshine yellow jacket. Loves to dance." aria-label="Character brief"></textarea><button class="primary fill" id="generate"><i id="Sparkles"></i>Build character</button><p id="designState" role="status"></p></section>
+<section id="editor"><div class="row"><canvas id="preview" width="188" height="188"></canvas><div><label>Pose name<input id="label" maxlength="18"></label><button id="revert">Restore original</button></div></div><div id="channels"></div><button id="update" class="primary fill">Apply to library</button></section>
+<section id="metrics">
+<div class="row quality"><canvas id="target" width="256" height="256"></canvas>
+<div id="summary"></div></div>
+<div id="zones"></div>
+<div class="row"><button id="pin">Pin reference</button><button id="unpin" hidden>Clear</button><button class="add" data-export="metrics">Save JSON</button></div>
+<p id="reference"></p>
+<details><summary>Machine-readable report</summary><pre id="numbers"></pre></details>
+</section>
+<section id="aiPanel">
+<p>Describe the finish you want. The local model sets six filter controls. You can fine-tune them after the transform.</p>
+<textarea id="stylePrompt" rows="3" maxlength="400">Warm satin clay, larger eyes, soft skin and a crisp hat.</textarea>
+<label><input type="checkbox" id="useVision"> Let local vision inspect a 256 px thumbnail</label>
+<p>With vision off, only numeric color and detail measurements go to Ollama on this computer.</p>
+<button class="primary fill" id="transform"><i id="Sparkles"></i>Transform portrait</button>
+<p id="transformState" role="status"></p></section>
+</dialog>
+<div id="toast" role="status" hidden></div><div id="loadscreen">Preparing character studio…</div>
+<script>/*--js--*/</script></body></html>

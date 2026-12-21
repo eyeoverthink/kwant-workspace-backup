@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>3D Avatar &amp; Morph Cypher Viewport</title>
+<style>
+  body { margin: 0; background: #0b0c10; color: #eef1f7; font-family: system-ui, sans-serif; display: grid; grid-template-columns: 1fr 340px; height: 100vh; }
+  #viewport { width: 100%; height: 100%; display: block; }
+  aside { background: #13161d; border-left: 1px solid #2a303f; padding: 16px; overflow-y: auto; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #6cb4ff; margin: 14px 0 8px; }
+  textarea, input[type=text] { width: 100%; background: #0b0d12; color: #dce7f7; border: 1px solid #2a303f; border-radius: 6px; padding: 8px; font-family: ui-monospace, monospace; font-size: 12px; }
+  button { background: #1e4273; color: #fff; border: 1px solid #3d74bd; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 12px; margin-top: 8px; }
+  .morph-row { margin-bottom: 8px; font-size: 11px; font-family: ui-monospace, monospace; }
+  .morph-row label { display: flex; justify-content: space-between; }
+  .morph-row input { width: 100%; }
+</style>
+</head>
+<body>
+<canvas id="viewport"></canvas>
+<aside>
+  <h2>1. Load 3D Avatar (.glb)</h2>
+  <input type="text" id="glbUrl" value="/outputs/avatar_3d/avatar_3d.glb" />
+  <button id="btnLoad">Load 3D Avatar</button>
+
+  <h2>2. Play Flipbook Cypher on 3D Mesh</h2>
+  <textarea id="cypher" rows="3">A1:500 A2:60 A3:90 A2:60 B2:300 B3:350 C3:300 D2:150 D3:150 D4:150 A1:400</textarea>
+  <button id="btnPlayCypher">Play Cypher in 3D</button>
+
+  <h2>3. Live 3D Morph Targets</h2>
+  <div id="morphSliders"></div>
+</aside>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const CYPHER_TO_MORPH = {
+  A1: {}, A2: { blink_closed: 0.48 }, A3: { blink_closed: 1.0 }, A4: { squint: 1.0 },
+  B1: { smile_cheek_flux: 0.35 }, B2: { smile_cheek_flux: 0.72 }, B3: { smile_cheek_flux: 1.0, squint: 0.30 },
+  C1: { gaze_left: 1.0 }, C2: { gaze_left: -1.0 }, C3: { brow_raise: 1.0 }, C4: { nod_down: 1.0 },
+  D1: {}, D2: { viseme_AH: 1.0 }, D3: { viseme_OO: 1.0 }, D4: { viseme_EE: 1.0 }
+};
+
+const canvas = document.getElementById('viewport');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0c10);
+
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 20);
+camera.position.set(0, 0, 3.1);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+const keyLight = new THREE.DirectionalLight(0xfff2e6, 1.35);
+keyLight.position.set(-1.2, 1.5, 2.5);
+scene.add(keyLight);
+
+let avatarMesh = null;
+let morphNames = [];
+let targetWeights = {};
+let cypherTimer = null;
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+async function loadGLB(url) {
+  const gltf = await new GLTFLoader().loadAsync(url);
+  if (avatarMesh) scene.remove(avatarMesh);
+  gltf.scene.traverse(obj => { if (obj.isMesh) avatarMesh = obj; });
+  scene.add(gltf.scene);
+
+  morphNames = avatarMesh.userData.targetNames || Object.keys(avatarMesh.morphTargetDictionary || {});
+  const box = document.getElementById('morphSliders');
+  box.innerHTML = '';
+  targetWeights = {};
+  morphNames.forEach((name, idx) => {
+    targetWeights[name] = 0;
+    const row = document.createElement('div');
+    row.className = 'morph-row';
+    row.innerHTML = `<label><span>${name}</span><span id="v_${idx}">0.00</span></label><input type="range" min="-1" max="1" step="0.02" value="0" />`;
+    row.querySelector('input').oninput = e => {
+      const val = parseFloat(e.target.value);
+      targetWeights[name] = val;
+      document.getElementById(`v_${idx}`).textContent = val.toFixed(2);
+    };
+    box.appendChild(row);
+  });
+}
+
+function playCypher() {
+  clearTimeout(cypherTimer);
+  const tokens = document.getElementById('cypher').value.trim().split(/\s+/);
+  let i = 0;
+  function step() {
+    if (!tokens.length || !avatarMesh) return;
+    const [cidRaw, durRaw] = tokens[i % tokens.length].split(':');
+    const weights = CYPHER_TO_MORPH[(cidRaw || 'A1').toUpperCase()] || {};
+    morphNames.forEach(n => { targetWeights[n] = weights[n] || 0; });
+    i++;
+    cypherTimer = setTimeout(step, Math.max(40, parseInt(durRaw || '180', 10)));
+  }
+  step();
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (avatarMesh && avatarMesh.morphTargetInfluences) {
+    morphNames.forEach((n, idx) => {
+      const cur = avatarMesh.morphTargetInfluences[idx] || 0;
+      avatarMesh.morphTargetInfluences[idx] = cur + ((targetWeights[n] || 0) - cur) * 0.25;
+    });
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+document.getElementById('btnLoad').onclick = () => loadGLB(document.getElementById('glbUrl').value);
+document.getElementById('btnPlayCypher').onclick = playCypher;
+animate();
+</script>
+</body>
+</html>

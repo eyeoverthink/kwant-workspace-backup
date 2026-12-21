@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0-flipbook-sprite-cypher",
+  "grid": {
+    "rows": 4,
+    "cols": 4,
+    "cell_size_px": 256,
+    "atlas_width_px": 1024,
+    "atlas_height_px": 1024
+  },
+  "rows": {
+    "A": "Blink Cycle (A1..A4)",
+    "B": "Cheek Flux & Smile (B1..B4)",
+    "C": "2.5D Micro-Gaze & Head/Brow (C1..C4)",
+    "D": "Speech Viseme Cypher (D1..D4)"
+  },
+  "active_cypher": "A1:500 A2:60 A3:90 A2:60 A1:260 B1:160 B2:240 B3:360 B2:180 C1:260 C2:260 C3:300 D2:140 D3:150 D4:140 D1:120 A1:380",
+  "cells": {
+    "A1": {
+      "id": "A1",
+      "row": 0,
+      "col": 0,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "label": "Blink: Neutral",
+      "op": "neutral",
+      "hotswapped": false
+    },
+    "A2": {
+      "id": "A2",
+      "row": 0,
+      "col": 1,
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "label": "Blink: Half-Drop",
+      "op": "blink",
+      "hotswapped": false
+    },
+    "A3": {
+      "id": "A3",
+      "row": 0,
+      "col": 2,
+      "x": 512,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "label": "Blink: Closed",
+      "op": "blink",
+      "hotswapped": false
+    },
+    "A4": {
+      "id": "A4",
+      "row": 0,
+      "col": 3,
+      "x": 768,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "label": "Blink: Soft Squint",
+      "op": "squint",
+      "hotswapped": false
+    },
+    "B1": {
+      "id": "B1",
+      "row": 1,
+      "col": 0,
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "label": "Cheek: Subtle Lift",
+      "op": "smile",
+      "hotswapped": false
+    },
+    "B2": {
+      "id": "B2",
+      "row": 1,
+      "col": 1,
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "label": "Cheek: Warm Smile",
+      "op": "smile",
+      "hotswapped": false
+    },
+    "B3": {
+      "id": "B3",
+      "row": 1,
+      "col": 2,
+      "x": 512,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "label": "Cheek: Joyful Grin",
+      "op": "smile",
+      "hotswapped": false
+    },
+    "B4": {
+      "id": "B4",
+      "row": 1,
+      "col": 3,
+      "x": 768,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "label": "Cheek: Smirk Flux",
+      "op": "smile",
+      "hotswapped": false
+    },
+    "C1": {
+      "id": "C1",
+      "row": 2,
+      "col": 0,
+      "x": 0,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "label": "2.5D: Glance Left",
+      "op": "gaze_shift",
+      "hotswapped": false
+    },
+    "C2": {
+      "id": "C2",
+      "row": 2,
+      "col": 1,
+      "x": 256,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "label": "2.5D: Glance Right",
+      "op": "gaze_shift",
+      "hotswapped": false
+    },
+    "C3": {
+      "id": "C3",
+      "row": 2,
+      "col": 2,
+      "x": 512,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "label": "2.5D: Brow Raise",
+      "op": "brow_raise",
+      "hotswapped": false
+    },
+    "C4": {
+      "id": "C4",
+      "row": 2,
+      "col": 3,
+      "x": 768,
+      "y": 512,
+      "w": 256,
+      "h": 256,
+      "label": "2.5D: Subtle Nod",
+      "op": "nod",
+      "hotswapped": false
+    },
+    "D1": {
+      "id": "D1",
+      "row": 3,
+      "col": 0,
+      "x": 0,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "label": "Viseme: M / B / P",
+      "op": "viseme",
+      "hotswapped": false
+    },
+    "D2": {
+      "id": "D2",
+      "row": 3,
+      "col": 1,
+      "x": 256,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "label": "Viseme: AH (Open)",
+      "op": "viseme",
+      "hotswapped": false
+    },
+    "D3": {
+      "id": "D3",
+      "row": 3,
+      "col": 2,
+      "x": 512,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "label": "Viseme: OO / OH",
+      "op": "viseme",
+      "hotswapped": false
+    },
+    "D4": {
+      "id": "D4",
+      "row": 3,
+      "col": 3,
+      "x": 768,
+      "y": 768,
+      "w": 256,
+      "h": 256,
+      "label": "Viseme: EE (Wide)",
+      "op": "viseme",
+      "hotswapped": false
+    }
+  }
+}

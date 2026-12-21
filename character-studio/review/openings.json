@@ -1,0 +1,25 @@
+{
+  "schema": "game-room.opening-schedule.v1",
+  "roomId": "pi-portrait",
+  "primaryArrival": {
+    "openingId": "S01",
+    "exception": ""
+  },
+  "openings": [
+    {
+      "id": "S01",
+      "kind": "door",
+      "wall": "south",
+      "widthMeters": 2.8,
+      "heightMeters": 3.1,
+      "depthMeters": 2.4,
+      "thresholdMeters": 0,
+      "destination": "Portrait stage from entry apron",
+      "mask": "masks/S01.png",
+      "cutter": "masks/S01.json",
+      "approved": true,
+      "approvedBy": "User",
+      "approvedAt": "2026-12-21T14:17:26Z"
+    }
+  ]
+}

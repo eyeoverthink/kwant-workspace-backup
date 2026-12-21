@@ -1,0 +1,26 @@
+# Local dependencies, caches and private configuration
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Backups and duplicate distribution artifacts
+*.blend[0-9]*
+*.zip
+/Pi Studio.png
+
+# Temporary test harness, local logs and intermediate renders
+*.log
+!/tests/packed.log
+/tests/*.blend
+/tests/review.html
+/tests/*.png
+!/tests/phone.png
+!/tests/fit.png
+!/tests/studio-view.png
+/review/renders/blender/quick.png

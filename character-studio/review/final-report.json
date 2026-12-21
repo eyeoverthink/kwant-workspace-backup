@@ -1,0 +1,116 @@
+{
+  "schema": "game-room.room-final-report.v1",
+  "roomId": "pi-portrait",
+  "gates": {
+    "function": true,
+    "form": false,
+    "runtime": false
+  },
+  "formChecks": {
+    "floorPlanParity": false,
+    "primaryArrival": true,
+    "symmetry": true,
+    "shell": true,
+    "manifold": true,
+    "booleans": true,
+    "collisions": true,
+    "support": true,
+    "attachmentOrientation": true,
+    "ceilingAttachmentOrientation": true,
+    "seatingOrientation": false,
+    "focalDistribution": true,
+    "heroClearance": true,
+    "colonnades": false,
+    "screenClearance": true,
+    "scale": true,
+    "camera": true,
+    "ceilingCoverage": true,
+    "environmentCoverage": false,
+    "provenance": true
+  },
+  "reviewRenders": {
+    "corners": [
+      "renders/blender/corner-sw.png",
+      "renders/blender/corner-se.png",
+      "renders/blender/corner-nw.png",
+      "renders/blender/corner-ne.png"
+    ],
+    "ceiling": [
+      "renders/blender/ceiling-up.png",
+      "renders/blender/ceiling-a.png",
+      "renders/blender/ceiling-b.png"
+    ],
+    "details": [
+      "renders/blender/studio.png",
+      "renders/blender/oblique.png",
+      "renders/blender/smiling.png",
+      "renders/blender/arrival.png",
+      "renders/blender/overhead.png",
+      "renders/blender/contact.png",
+      "renders/blender/floor.png",
+      "renders/blender/wide.png"
+    ]
+  },
+  "runtimeChecks": {
+    "vlow": false,
+    "textureTiers": false,
+    "lightmap": false,
+    "lightingManifest": false,
+    "performance": false,
+    "browserCapture": "",
+    "errors": []
+  },
+  "postmortem": {
+    "observations": [
+      "An early 36 degree field of view clipped both softboxes.",
+      "The first ceiling camera was below the camera-facing portrait.",
+      "The camera check read a previous evaluation after a scripted camera change."
+    ],
+    "corrections": [
+      "Widened the studio view to 43 degrees.",
+      "Moved the ceiling inspection camera above the portrait.",
+      "Refreshed camera and scene dependencies before evaluating the four shot axes."
+    ],
+    "remainingRisks": [
+      "Automatic photo masks need a clear frontal face and benefit from plain backgrounds. Manual erase and restore tools are provided.",
+      "The portrait is an image with no back geometry.",
+      "The approval covers initial design and local construction only."
+    ]
+  },
+  "proposedLessons": [
+    {
+      "status": "pending",
+      "rule": "Place ceiling inspection cameras above any camera-facing image plane when that plane would obscure an overhead fixture.",
+      "evidence": [
+        "renders/blender/ceiling-up.png"
+      ]
+    }
+  ],
+  "scope": "Local procedural Function review authorized in approval.json. Blender Form review pending. No deployment.",
+  "notApplicable": [
+    "seatingOrientation",
+    "colonnades",
+    "environmentCoverage"
+  ],
+  "visualInspection": "Floor plan and stage positions agree. Browser and Blender softboxes have small differences in housing and orientation. Exact mesh parity remains unverified.",
+  "browserStudy": {
+    "checks": [
+      "Independent scene and transparent avatar saves",
+      "Each slider changes pixels and reset restores the image",
+      "Compare toggles the original cutout",
+      "Nine distinct Pi cutouts",
+      "Local photo detection and RGBA export",
+      "Manual jaw fit and background tolerance",
+      "Edge refinement stroke and undo",
+      "Switch between user image and Pi",
+      "Lighting, background, presets and camera",
+      "Transparent imports retain their own outline",
+      "No page width overflow at five viewport sizes",
+      "All review views and engineering drawings open",
+      "No external requests or browser errors"
+    ],
+    "errors": [],
+    "network": [],
+    "fileSha256": "df2aa4eedafaf99c83722636f4743d4452cf5ddb0e85312074a92a6d1f65afde"
+  }
+}

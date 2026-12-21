@@ -1,0 +1,334 @@
+{
+  "schema": "game-room.layout.v1",
+  "roomId": "pi-portrait",
+  "units": "meters",
+  "surfaces": [
+    {
+      "id": "floor",
+      "kind": "floor",
+      "location": [
+        0,
+        0,
+        -0.1
+      ],
+      "dimensionsMeters": [
+        8.4,
+        8.4,
+        0.2
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.09,
+          0.08,
+          0.075,
+          1
+        ],
+        "metallic": 0.08,
+        "roughness": 0.62
+      }
+    },
+    {
+      "id": "lid",
+      "kind": "ceiling",
+      "location": [
+        0,
+        0,
+        4.3
+      ],
+      "dimensionsMeters": [
+        8.4,
+        8.4,
+        0.2
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.09,
+          0.08,
+          0.075,
+          1
+        ],
+        "metallic": 0.08,
+        "roughness": 0.62
+      }
+    },
+    {
+      "id": "north",
+      "kind": "wall",
+      "location": [
+        0,
+        4.1,
+        2.1
+      ],
+      "dimensionsMeters": [
+        8.4,
+        0.2,
+        4.2
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.09,
+          0.08,
+          0.075,
+          1
+        ],
+        "metallic": 0.08,
+        "roughness": 0.62
+      }
+    },
+    {
+      "id": "south",
+      "kind": "wall",
+      "location": [
+        0,
+        -4.1,
+        2.1
+      ],
+      "dimensionsMeters": [
+        8.4,
+        0.2,
+        4.2
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.09,
+          0.08,
+          0.075,
+          1
+        ],
+        "metallic": 0.08,
+        "roughness": 0.62
+      }
+    },
+    {
+      "id": "east",
+      "kind": "wall",
+      "location": [
+        4.1,
+        0,
+        2.1
+      ],
+      "dimensionsMeters": [
+        0.2,
+        8.1,
+        4.2
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.09,
+          0.08,
+          0.075,
+          1
+        ],
+        "metallic": 0.08,
+        "roughness": 0.62
+      }
+    },
+    {
+      "id": "west",
+      "kind": "wall",
+      "location": [
+        -4.1,
+        0,
+        2.1
+      ],
+      "dimensionsMeters": [
+        0.2,
+        8.1,
+        4.2
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.09,
+          0.08,
+          0.075,
+          1
+        ],
+        "metallic": 0.08,
+        "roughness": 0.62
+      }
+    },
+    {
+      "id": "apron",
+      "kind": "floor",
+      "location": [
+        0,
+        -5.29,
+        -0.1
+      ],
+      "dimensionsMeters": [
+        3.2,
+        2.22,
+        0.2
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.09,
+          0.08,
+          0.075,
+          1
+        ],
+        "metallic": 0.08,
+        "roughness": 0.62
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "key",
+      "assetId": "octa",
+      "location": [
+        -2.24,
+        0.88,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        -82.22
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "power": 1
+    },
+    {
+      "id": "fill",
+      "assetId": "octa",
+      "location": [
+        2.24,
+        0.88,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        82.22
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "power": 0.72
+    }
+  ],
+  "productionCamera": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "location": [
+      0,
+      -3.68,
+      1.65
+    ],
+    "target": [
+      0,
+      1.45,
+      1.524
+    ],
+    "verticalFovDegrees": 43
+  },
+  "stage": {
+    "center": [
+      0,
+      1.45,
+      0
+    ],
+    "radius": 1.18,
+    "height": 0.29,
+    "portraitHeight": 1.88,
+    "portraitZ": 1.67
+  },
+  "fixtures": {
+    "ceilingDisc": [
+      0,
+      1.45,
+      4.2
+    ],
+    "cove": [
+      0,
+      3.78,
+      1.8
+    ],
+    "softboxes": [
+      {
+        "id": "key",
+        "assetId": "octa",
+        "location": [
+          -2.24,
+          0.88,
+          0
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          -82.22
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "power": 1
+      },
+      {
+        "id": "fill",
+        "assetId": "octa",
+        "location": [
+          2.24,
+          0.88,
+          0
+        ],
+        "rotationDegrees": [
+          0,
+          0,
+          82.22
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "power": 0.72
+      }
+    ]
+  }
+}

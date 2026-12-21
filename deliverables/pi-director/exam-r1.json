@@ -1,0 +1,60 @@
+{
+  "schema": "creative-academy/commercial-exam-1",
+  "reviewer": "Read-only automated examiner",
+  "project": "juniper-rail-001-r1",
+  "movie_sha256": "743df5126739e7809c8cc907769d514f1dd065645588086c1c21de91ac430593",
+  "project_sha256": "d788aa2e5cbce0f8d028bf206992b39c1198e451b582cf6ca83a252b59675640",
+  "truth_sha256": "b1f387873382eb09816f065d50d4b87bc8aba3bf91201c96b5dad686a1aaa07f",
+  "verdict": "revise",
+  "checks": {
+    "widescreen_mp4_with_audio": true,
+    "duration_12_to_20_seconds": true,
+    "frame_and_audio_timing": false,
+    "audible_track": true,
+    "visible_host_and_speech": true,
+    "visible_product": false,
+    "brand_and_offer": true,
+    "usable_call_to_action": false
+  },
+  "revision": 1,
+  "observed": {
+    "frames": 394,
+    "duration_s": 15.76,
+    "audio_rms": 0.1178,
+    "cta_pixels": 0,
+    "scenes": {
+      "S01": {
+        "frames": 141,
+        "pi_visible_samples": 141,
+        "visible_expressions": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "visible_product_samples": 141
+      },
+      "S02": {
+        "frames": 147,
+        "pi_visible_samples": 0,
+        "visible_expressions": [],
+        "visible_product_samples": 39
+      },
+      "S03": {
+        "frames": 113,
+        "pi_visible_samples": 113,
+        "visible_expressions": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "visible_product_samples": 113
+      }
+    }
+  },
+  "customer_evaluation": {
+    "status": "simulated",
+    "decision": "revision requested"
+  }
+}

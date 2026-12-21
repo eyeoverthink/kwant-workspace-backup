@@ -1,0 +1,11 @@
+{
+  "atlas_sha256": "6e07538c34d409b56357a70ef3d64d4587362923f016b48b657b43b0e82c54f5",
+  "atlas_cells_distinct": 16,
+  "cell_px": 154,
+  "legacy_lossless_frames_equal": 120,
+  "native_cue_samples_equal": 120,
+  "native_decoded_frames": 120,
+  "native_changed_pixels_at_sampled_boundaries": 7,
+  "fps": 25,
+  "duration_s": 4.8
+}

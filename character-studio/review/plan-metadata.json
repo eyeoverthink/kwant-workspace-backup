@@ -1,0 +1,39 @@
+{
+  "schema": "game-room.plan-metadata.v1",
+  "roomId": "pi-portrait",
+  "style": "monochrome-engineering",
+  "projectionSource": "actual-meshes",
+  "layers": [
+    "lower-room",
+    "reflected-ceiling"
+  ],
+  "semanticLabelsOutsideImage": true,
+  "aiInspirationIncluded": false,
+  "aiInspirationReason": "",
+  "coverage": [
+    "room-outline",
+    "cutouts",
+    "openings",
+    "exterior-apron",
+    "main-sign",
+    "ingress-props",
+    "floor-markers",
+    "barriers",
+    "columns",
+    "circulation",
+    "placed-features"
+  ],
+  "coordinates": "metres, north is +Y, up is +Z",
+  "items": {
+    "outline": "8 x 8 inside the finished walls",
+    "cutouts": "S01 centered south, 2.8 m clear",
+    "apron": "3.2 x 2.2 m on south",
+    "main-sign": "PI / 01 over entry",
+    "ingress-props": "paired brass inlays at the approach",
+    "floor-markers": "stage circles and approach inlays",
+    "barriers": "shell walls and low stage footprint",
+    "columns": "none",
+    "circulation": "2.8 m centered aisle to viewing position",
+    "placed-features": "paired softboxes, raised projection disc, cyclorama, brass rails, acoustic fins, luminous ceiling disc"
+  }
+}

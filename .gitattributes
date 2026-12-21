@@ -1,0 +1,12 @@
+# Preserve supplied exports, large generated assets, and imported snapshot checksums.
+* -text
+*.zip binary
+*.blend binary
+*.glb binary
+*.mp4 binary
+*.mkv binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.gif binary
+

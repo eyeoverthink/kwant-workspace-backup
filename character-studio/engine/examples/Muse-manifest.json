@@ -1,0 +1,3354 @@
+{
+  "schema": "fraymus-atlas/2",
+  "name": "Muse",
+  "size": 256,
+  "columns": 4,
+  "rows": 4,
+  "cells": {
+    "A1": {
+      "label": "Neutral",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "A2": {
+      "label": "Half drop",
+      "pose": {
+        "blink": 0.48,
+        "wink": 0,
+        "smile": 0,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "A3": {
+      "label": "Blink",
+      "pose": {
+        "blink": 1,
+        "wink": 0,
+        "smile": 0,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "A4": {
+      "label": "Squint",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0.25,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0.78,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "B1": {
+      "label": "Lift",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0.32,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0.25,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "B2": {
+      "label": "Smile",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0.74,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0.62,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "B3": {
+      "label": "Joy",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 1,
+        "open": 0.43,
+        "round": 0,
+        "wide": 0,
+        "brow": 0.28,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0.34,
+        "cheek": 1,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "B4": {
+      "label": "Smirk",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0.25,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0.28,
+        "turn": 0,
+        "smirk": 0.86,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "C1": {
+      "label": "Left",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": -1,
+        "nod": 0,
+        "tilt": 0,
+        "turn": -0.38,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "C2": {
+      "label": "Right",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 1,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0.38,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "C3": {
+      "label": "Brow up",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0.14,
+        "round": 0,
+        "wide": 0,
+        "brow": 0.96,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "C4": {
+      "label": "Nod",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0.94,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "D1": {
+      "label": "M · B · P",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": -0.12,
+        "open": 0,
+        "round": 0.15,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "D2": {
+      "label": "Ah",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0.9,
+        "round": 0,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "D3": {
+      "label": "Oh",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0.72,
+        "round": 0.92,
+        "wide": 0,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    },
+    "D4": {
+      "label": "Ee",
+      "pose": {
+        "blink": 0,
+        "wink": 0,
+        "smile": 0,
+        "open": 0.22,
+        "round": 0,
+        "wide": 0.92,
+        "brow": 0,
+        "gaze": 0,
+        "nod": 0,
+        "tilt": 0,
+        "turn": 0,
+        "smirk": 0,
+        "squint": 0,
+        "cheek": 0,
+        "frown": 0,
+        "wave": 0,
+        "stride": 0,
+        "sway": 0
+      }
+    }
+  },
+  "mode": "Custom",
+  "strength": 1,
+  "smooth": true,
+  "code": "A1:500 A2:60 A3:90 A2:60 B2:280 B3:460 C1:250 C2:280 D2:120 D3:130 D4:120 A1:420",
+  "duration": 2770,
+  "frames": [
+    {
+      "id": "A1",
+      "start": 0,
+      "ms": 500,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "label": "Neutral"
+    },
+    {
+      "id": "A2",
+      "start": 500,
+      "ms": 60,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "label": "Half drop"
+    },
+    {
+      "id": "A3",
+      "start": 560,
+      "ms": 90,
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "label": "Blink"
+    },
+    {
+      "id": "A2",
+      "start": 650,
+      "ms": 60,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "label": "Half drop"
+    },
+    {
+      "id": "B2",
+      "start": 710,
+      "ms": 280,
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "label": "Smile"
+    },
+    {
+      "id": "B3",
+      "start": 990,
+      "ms": 460,
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "label": "Joy"
+    },
+    {
+      "id": "C1",
+      "start": 1450,
+      "ms": 250,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "label": "Left"
+    },
+    {
+      "id": "C2",
+      "start": 1700,
+      "ms": 280,
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "label": "Right"
+    },
+    {
+      "id": "D2",
+      "start": 1980,
+      "ms": 120,
+      "rect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "label": "Ah"
+    },
+    {
+      "id": "D3",
+      "start": 2100,
+      "ms": 130,
+      "rect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "label": "Oh"
+    },
+    {
+      "id": "D4",
+      "start": 2230,
+      "ms": 120,
+      "rect": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "label": "Ee"
+    },
+    {
+      "id": "A1",
+      "start": 2350,
+      "ms": 420,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "label": "Neutral"
+    }
+  ],
+  "swapped": [],
+  "pipeline": null,
+  "qa": {
+    "schema": "fraymus-atlas-qa/1",
+    "reference": "A1",
+    "size": 256,
+    "threshold": 3,
+    "cells": {
+      "A1": {
+        "rect": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "cell": "A1",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362198,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 406,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.4284,
+            0.8784,
+            -0.0959
+          ],
+          "detailRMS": 0.084691,
+          "laplacianStd": 0.084681
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5244,
+            18.0642,
+            25.5876
+          ],
+          "detailRMS": 0.004585,
+          "laplacianStd": 0.004559
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b5795a",
+          "lab": [
+            56.1812,
+            19.9789,
+            26.2496
+          ],
+          "detailRMS": 0.005195,
+          "laplacianStd": 0.00497
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b29f",
+          "lab": [
+            75.2224,
+            9.6932,
+            14.8016
+          ],
+          "detailRMS": 0.005287,
+          "laplacianStd": 0.004945
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4023,
+            16.7868,
+            24.5206
+          ],
+          "detailRMS": 0.008827,
+          "laplacianStd": 0.007377
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#90564a",
+          "lab": [
+            42.4424,
+            23.07,
+            17.4996
+          ],
+          "detailRMS": 0.053847,
+          "laplacianStd": 0.053764
+        },
+        "hatToCheekDetail": 17.038,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "forehead": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "cheek": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "rightCheek": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "nose": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "chin": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            }
+          },
+          "changedPixels": 0,
+          "alphaChanges": 0
+        }
+      },
+      "A2": {
+        "rect": [
+          256,
+          0,
+          256,
+          256
+        ],
+        "cell": "A2",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362198,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 406,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.4284,
+            0.8784,
+            -0.0959
+          ],
+          "detailRMS": 0.084691,
+          "laplacianStd": 0.084681
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5513,
+            18.055,
+            25.5612
+          ],
+          "detailRMS": 0.005189,
+          "laplacianStd": 0.005189
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b5795a",
+          "lab": [
+            56.1812,
+            19.9789,
+            26.2496
+          ],
+          "detailRMS": 0.005195,
+          "laplacianStd": 0.004971
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b29f",
+          "lab": [
+            75.2224,
+            9.6932,
+            14.8016
+          ],
+          "detailRMS": 0.005295,
+          "laplacianStd": 0.004956
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4016,
+            16.7996,
+            24.5229
+          ],
+          "detailRMS": 0.008751,
+          "laplacianStd": 0.007318
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#90564a",
+          "lab": [
+            42.4424,
+            23.07,
+            17.4996
+          ],
+          "detailRMS": 0.053847,
+          "laplacianStd": 0.053764
+        },
+        "hatToCheekDetail": 17.035,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "forehead": {
+              "deltaE76": 0.0388,
+              "deltaDetail": 0.00063
+            },
+            "cheek": {
+              "deltaE76": 0,
+              "deltaDetail": 0.000001
+            },
+            "rightCheek": {
+              "deltaE76": 0,
+              "deltaDetail": 0.000011
+            },
+            "nose": {
+              "deltaE76": 0.013,
+              "deltaDetail": -0.000059
+            },
+            "chin": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            }
+          },
+          "changedPixels": 3344,
+          "alphaChanges": 0
+        }
+      },
+      "A3": {
+        "rect": [
+          512,
+          0,
+          256,
+          256
+        ],
+        "cell": "A3",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362198,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 406,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.4284,
+            0.8784,
+            -0.0959
+          ],
+          "detailRMS": 0.084691,
+          "laplacianStd": 0.084681
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5775,
+            18.0407,
+            25.5599
+          ],
+          "detailRMS": 0.005243,
+          "laplacianStd": 0.005242
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b5795a",
+          "lab": [
+            56.1812,
+            19.9789,
+            26.2496
+          ],
+          "detailRMS": 0.005195,
+          "laplacianStd": 0.00497
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b29f",
+          "lab": [
+            75.2224,
+            9.6932,
+            14.8016
+          ],
+          "detailRMS": 0.005287,
+          "laplacianStd": 0.004945
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4022,
+            16.8113,
+            24.5176
+          ],
+          "detailRMS": 0.008659,
+          "laplacianStd": 0.007253
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#90564a",
+          "lab": [
+            42.4424,
+            23.07,
+            17.4996
+          ],
+          "detailRMS": 0.053847,
+          "laplacianStd": 0.053764
+        },
+        "hatToCheekDetail": 17.038,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "forehead": {
+              "deltaE76": 0.0643,
+              "deltaDetail": 0.000683
+            },
+            "cheek": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "rightCheek": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "nose": {
+              "deltaE76": 0.0247,
+              "deltaDetail": -0.000124
+            },
+            "chin": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            }
+          },
+          "changedPixels": 3686,
+          "alphaChanges": 0
+        }
+      },
+      "A4": {
+        "rect": [
+          768,
+          0,
+          256,
+          256
+        ],
+        "cell": "A4",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362167,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 409,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.4284,
+            0.8784,
+            -0.0959
+          ],
+          "detailRMS": 0.084691,
+          "laplacianStd": 0.084681
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5435,
+            18.0596,
+            25.5706
+          ],
+          "detailRMS": 0.004967,
+          "laplacianStd": 0.004964
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b5795a",
+          "lab": [
+            56.1749,
+            19.9811,
+            26.2579
+          ],
+          "detailRMS": 0.005332,
+          "laplacianStd": 0.005099
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b29f",
+          "lab": [
+            75.1961,
+            9.7109,
+            14.8097
+          ],
+          "detailRMS": 0.005315,
+          "laplacianStd": 0.004945
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4039,
+            16.8002,
+            24.5197
+          ],
+          "detailRMS": 0.008789,
+          "laplacianStd": 0.007338
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#90564a",
+          "lab": [
+            42.5113,
+            23.093,
+            17.4463
+          ],
+          "detailRMS": 0.05529,
+          "laplacianStd": 0.055175
+        },
+        "hatToCheekDetail": 16.607,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": -0.000031,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "forehead": {
+              "deltaE76": 0.026,
+              "deltaDetail": 0.000405
+            },
+            "cheek": {
+              "deltaE76": 0.0106,
+              "deltaDetail": 0.000129
+            },
+            "rightCheek": {
+              "deltaE76": 0.0327,
+              "deltaDetail": 0
+            },
+            "nose": {
+              "deltaE76": 0.0135,
+              "deltaDetail": -0.000039
+            },
+            "chin": {
+              "deltaE76": 0.0901,
+              "deltaDetail": 0.001411
+            }
+          },
+          "changedPixels": 3552,
+          "alphaChanges": 4
+        }
+      },
+      "B1": {
+        "rect": [
+          0,
+          256,
+          256,
+          256
+        ],
+        "cell": "B1",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362167,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 409,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.4284,
+            0.8784,
+            -0.0959
+          ],
+          "detailRMS": 0.084691,
+          "laplacianStd": 0.084681
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5244,
+            18.0642,
+            25.5876
+          ],
+          "detailRMS": 0.004585,
+          "laplacianStd": 0.004559
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b4785a",
+          "lab": [
+            55.9733,
+            20.0861,
+            26.2331
+          ],
+          "detailRMS": 0.005774,
+          "laplacianStd": 0.005562
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b29e",
+          "lab": [
+            75.0216,
+            9.7935,
+            14.8738
+          ],
+          "detailRMS": 0.004962,
+          "laplacianStd": 0.004581
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4088,
+            16.7764,
+            24.5293
+          ],
+          "detailRMS": 0.008823,
+          "laplacianStd": 0.007319
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#90564a",
+          "lab": [
+            42.5188,
+            23.1278,
+            17.4436
+          ],
+          "detailRMS": 0.055219,
+          "laplacianStd": 0.055091
+        },
+        "hatToCheekDetail": 15.225,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": -0.000031,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "forehead": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "cheek": {
+              "deltaE76": 0.2345,
+              "deltaDetail": 0.000592
+            },
+            "rightCheek": {
+              "deltaE76": 0.2358,
+              "deltaDetail": -0.000364
+            },
+            "nose": {
+              "deltaE76": 0.015,
+              "deltaDetail": -0.000058
+            },
+            "chin": {
+              "deltaE76": 0.111,
+              "deltaDetail": 0.001327
+            }
+          },
+          "changedPixels": 1226,
+          "alphaChanges": 6
+        }
+      },
+      "B2": {
+        "rect": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "cell": "B2",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362137,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 409,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.4284,
+            0.8784,
+            -0.0959
+          ],
+          "detailRMS": 0.084691,
+          "laplacianStd": 0.084681
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5244,
+            18.0642,
+            25.5876
+          ],
+          "detailRMS": 0.004585,
+          "laplacianStd": 0.004559
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b37759",
+          "lab": [
+            55.6312,
+            20.2573,
+            26.1692
+          ],
+          "detailRMS": 0.005774,
+          "laplacianStd": 0.005531
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d4b19d",
+          "lab": [
+            74.6532,
+            10.0236,
+            15.1257
+          ],
+          "detailRMS": 0.005131,
+          "laplacianStd": 0.004755
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4063,
+            16.7824,
+            24.5388
+          ],
+          "detailRMS": 0.008795,
+          "laplacianStd": 0.007302
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#91564b",
+          "lab": [
+            42.6594,
+            23.1261,
+            17.4279
+          ],
+          "detailRMS": 0.058758,
+          "laplacianStd": 0.058531
+        },
+        "hatToCheekDetail": 15.31,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": -0.000061,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "forehead": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "cheek": {
+              "deltaE76": 0.6217,
+              "deltaDetail": 0.000561
+            },
+            "rightCheek": {
+              "deltaE76": 0.7336,
+              "deltaDetail": -0.00019
+            },
+            "nose": {
+              "deltaE76": 0.0191,
+              "deltaDetail": -0.000075
+            },
+            "chin": {
+              "deltaE76": 0.2353,
+              "deltaDetail": 0.004767
+            }
+          },
+          "changedPixels": 2984,
+          "alphaChanges": 11
+        }
+      },
+      "B3": {
+        "rect": [
+          512,
+          256,
+          256,
+          256
+        ],
+        "cell": "B3",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362137,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 407,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#363435",
+          "lab": [
+            21.9312,
+            0.9376,
+            -0.1457
+          ],
+          "detailRMS": 0.081253,
+          "laplacianStd": 0.081183
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#bf8768",
+          "lab": [
+            61.1945,
+            17.7944,
+            25.3624
+          ],
+          "detailRMS": 0.004896,
+          "laplacianStd": 0.004883
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b47859",
+          "lab": [
+            55.8073,
+            20.1853,
+            26.1963
+          ],
+          "detailRMS": 0.005369,
+          "laplacianStd": 0.005157
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b19e",
+          "lab": [
+            74.8999,
+            9.8575,
+            14.9377
+          ],
+          "detailRMS": 0.005096,
+          "laplacianStd": 0.004742
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf997a",
+          "lab": [
+            67.5672,
+            16.5284,
+            24.1559
+          ],
+          "detailRMS": 0.009256,
+          "laplacianStd": 0.007661
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#894e4a",
+          "lab": [
+            39.6346,
+            24.332,
+            13.4143
+          ],
+          "detailRMS": 0.292522,
+          "laplacianStd": 0.285836
+        },
+        "hatToCheekDetail": 15.742,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": -0.000061,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0.5087,
+              "deltaDetail": -0.003498
+            },
+            "forehead": {
+              "deltaE76": 0.7567,
+              "deltaDetail": 0.000324
+            },
+            "cheek": {
+              "deltaE76": 0.4304,
+              "deltaDetail": 0.000187
+            },
+            "rightCheek": {
+              "deltaE76": 0.3867,
+              "deltaDetail": -0.000203
+            },
+            "nose": {
+              "deltaE76": 0.4764,
+              "deltaDetail": 0.000284
+            },
+            "chin": {
+              "deltaE76": 5.1153,
+              "deltaDetail": 0.232072
+            }
+          },
+          "changedPixels": 8863,
+          "alphaChanges": 164
+        }
+      },
+      "B4": {
+        "rect": [
+          768,
+          256,
+          256,
+          256
+        ],
+        "cell": "B4",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          48,
+          35,
+          208,
+          238
+        ],
+        "normalizedBBox": [
+          0.1875,
+          0.136719,
+          0.8125,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362274,
+        "widthRatio": 0.625,
+        "heightRatio": 0.792969,
+        "edgePixels": 395,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#302e2f",
+          "lab": [
+            19.25,
+            0.6958,
+            -0.1295
+          ],
+          "detailRMS": 0.084003,
+          "laplacianStd": 0.083968
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#bb8263",
+          "lab": [
+            59.4641,
+            18.3738,
+            25.6426
+          ],
+          "detailRMS": 0.004856,
+          "laplacianStd": 0.004812
+        },
+        "cheek": {
+          "center": [
+            94,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b07355",
+          "lab": [
+            54.0599,
+            20.7564,
+            26.0076
+          ],
+          "detailRMS": 0.006144,
+          "laplacianStd": 0.005615
+        },
+        "rightCheek": {
+          "center": [
+            161,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d7b5a1",
+          "lab": [
+            76.0338,
+            9.2834,
+            14.5776
+          ],
+          "detailRMS": 0.011864,
+          "laplacianStd": 0.011098
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d49f80",
+          "lab": [
+            69.6818,
+            15.6036,
+            23.8229
+          ],
+          "detailRMS": 0.006973,
+          "laplacianStd": 0.00631
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#9e6252",
+          "lab": [
+            47.6111,
+            22.7826,
+            19.4764
+          ],
+          "detailRMS": 0.044233,
+          "laplacianStd": 0.044225
+        },
+        "hatToCheekDetail": 14.954,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            -0.003906,
+            0,
+            0.003906,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0.000076,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 2.1863,
+              "deltaDetail": -0.000713
+            },
+            "forehead": {
+              "deltaE76": 1.1059,
+              "deltaDetail": 0.000253
+            },
+            "cheek": {
+              "deltaE76": 2.2722,
+              "deltaDetail": 0.000645
+            },
+            "rightCheek": {
+              "deltaE76": 0.9362,
+              "deltaDetail": 0.006153
+            },
+            "nose": {
+              "deltaE76": 2.6614,
+              "deltaDetail": -0.001067
+            },
+            "chin": {
+              "deltaE76": 5.5413,
+              "deltaDetail": -0.009539
+            }
+          },
+          "changedPixels": 20218,
+          "alphaChanges": 1436
+        }
+      },
+      "C1": {
+        "rect": [
+          0,
+          512,
+          256,
+          256
+        ],
+        "cell": "C1",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          50,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.195313,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.361023,
+        "widthRatio": 0.613281,
+        "heightRatio": 0.792969,
+        "edgePixels": 396,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#3b393a",
+          "lab": [
+            24.108,
+            1.0786,
+            -0.2496
+          ],
+          "detailRMS": 0.072664,
+          "laplacianStd": 0.072664
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#92624c",
+          "lab": [
+            45.7706,
+            17.2272,
+            20.2294
+          ],
+          "detailRMS": 0.055644,
+          "laplacianStd": 0.05556
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#985c43",
+          "lab": [
+            45.1316,
+            22.1386,
+            24.975
+          ],
+          "detailRMS": 0.050133,
+          "laplacianStd": 0.050119
+        },
+        "rightCheek": {
+          "center": [
+            161,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5a68b",
+          "lab": [
+            71.7666,
+            13.3905,
+            20.8538
+          ],
+          "detailRMS": 0.004553,
+          "laplacianStd": 0.004506
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d4a78d",
+          "lab": [
+            72.017,
+            13.0632,
+            19.884
+          ],
+          "detailRMS": 0.022372,
+          "laplacianStd": 0.022294
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#a76954",
+          "lab": [
+            50.5372,
+            22.5136,
+            22.1837
+          ],
+          "detailRMS": 0.0272,
+          "laplacianStd": 0.02717
+        },
+        "hatToCheekDetail": 1.45,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0.003907,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": -0.001175,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 2.6915,
+              "deltaDetail": -0.012017
+            },
+            "forehead": {
+              "deltaE76": 15.719,
+              "deltaDetail": 0.051001
+            },
+            "cheek": {
+              "deltaE76": 11.3306,
+              "deltaDetail": 0.045149
+            },
+            "rightCheek": {
+              "deltaE76": 7.8893,
+              "deltaDetail": -0.000439
+            },
+            "nose": {
+              "deltaE76": 7.5272,
+              "deltaDetail": 0.014917
+            },
+            "chin": {
+              "deltaE76": 9.3689,
+              "deltaDetail": -0.026594
+            }
+          },
+          "changedPixels": 22893,
+          "alphaChanges": 471
+        }
+      },
+      "C2": {
+        "rect": [
+          256,
+          512,
+          256,
+          256
+        ],
+        "cell": "C2",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          48,
+          35,
+          206,
+          238
+        ],
+        "normalizedBBox": [
+          0.1875,
+          0.136719,
+          0.804688,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.361099,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 405,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            125,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#2e2d2e",
+          "lab": [
+            18.7739,
+            0.5042,
+            -0.1111
+          ],
+          "detailRMS": 0.079608,
+          "laplacianStd": 0.079602
+        },
+        "forehead": {
+          "center": [
+            127,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#6b4131",
+          "lab": [
+            31.528,
+            16.6875,
+            17.5023
+          ],
+          "detailRMS": 0.037818,
+          "laplacianStd": 0.037749
+        },
+        "cheek": {
+          "center": [
+            94,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#935940",
+          "lab": [
+            43.8267,
+            21.0699,
+            24.4313
+          ],
+          "detailRMS": 0.00589,
+          "laplacianStd": 0.005297
+        },
+        "rightCheek": {
+          "center": [
+            159,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d4a184",
+          "lab": [
+            70.4264,
+            15.0959,
+            22.464
+          ],
+          "detailRMS": 0.017012,
+          "laplacianStd": 0.016947
+        },
+        "nose": {
+          "center": [
+            127,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#a86c50",
+          "lab": [
+            51.4751,
+            20.637,
+            25.6012
+          ],
+          "detailRMS": 0.009774,
+          "laplacianStd": 0.009703
+        },
+        "chin": {
+          "center": [
+            127,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#52271e",
+          "lab": [
+            20.9833,
+            19.364,
+            14.3328
+          ],
+          "detailRMS": 0.030437,
+          "laplacianStd": 0.030023
+        },
+        "hatToCheekDetail": 15.028,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            -0.003906,
+            0,
+            -0.003906,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": -0.001099,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 2.6808,
+              "deltaDetail": -0.005079
+            },
+            "forehead": {
+              "deltaE76": 30.134,
+              "deltaDetail": 0.03319
+            },
+            "cheek": {
+              "deltaE76": 12.5352,
+              "deltaDetail": 0.000327
+            },
+            "rightCheek": {
+              "deltaE76": 10.5311,
+              "deltaDetail": 0.012002
+            },
+            "nose": {
+              "deltaE76": 16.4216,
+              "deltaDetail": 0.002326
+            },
+            "chin": {
+              "deltaE76": 22.0058,
+              "deltaDetail": -0.023741
+            }
+          },
+          "changedPixels": 22910,
+          "alphaChanges": 489
+        }
+      },
+      "C3": {
+        "rect": [
+          512,
+          512,
+          256,
+          256
+        ],
+        "cell": "C3",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362244,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 399,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.5816,
+            0.9242,
+            -0.1179
+          ],
+          "detailRMS": 0.081404,
+          "laplacianStd": 0.081388
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5009,
+            18.1047,
+            25.5759
+          ],
+          "detailRMS": 0.005224,
+          "laplacianStd": 0.005194
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b5795a",
+          "lab": [
+            56.3358,
+            19.8717,
+            26.2939
+          ],
+          "detailRMS": 0.004825,
+          "laplacianStd": 0.004565
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b39f",
+          "lab": [
+            75.3522,
+            9.6181,
+            14.7194
+          ],
+          "detailRMS": 0.005098,
+          "laplacianStd": 0.004829
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4598,
+            16.704,
+            24.4139
+          ],
+          "detailRMS": 0.008939,
+          "laplacianStd": 0.007418
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#93574d",
+          "lab": [
+            43.2966,
+            23.3989,
+            17.1322
+          ],
+          "detailRMS": 0.063421,
+          "laplacianStd": 0.063261
+        },
+        "hatToCheekDetail": 17.829,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0.000046,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0.1614,
+              "deltaDetail": -0.003293
+            },
+            "forehead": {
+              "deltaE76": 0.0483,
+              "deltaDetail": 0.000635
+            },
+            "cheek": {
+              "deltaE76": 0.1933,
+              "deltaDetail": -0.000405
+            },
+            "rightCheek": {
+              "deltaE76": 0.171,
+              "deltaDetail": -0.000116
+            },
+            "nose": {
+              "deltaE76": 0.1468,
+              "deltaDetail": 0.000041
+            },
+            "chin": {
+              "deltaE76": 0.9863,
+              "deltaDetail": 0.009497
+            }
+          },
+          "changedPixels": 4343,
+          "alphaChanges": 65
+        }
+      },
+      "C4": {
+        "rect": [
+          768,
+          512,
+          256,
+          256
+        ],
+        "cell": "C4",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          34,
+          207,
+          236
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.132813,
+          0.808594,
+          0.921875
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.360992,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.789063,
+        "edgePixels": 407,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            63
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#393738",
+          "lab": [
+            23.2569,
+            0.936,
+            -0.2315
+          ],
+          "detailRMS": 0.076064,
+          "laplacianStd": 0.07604
+        },
+        "forehead": {
+          "center": [
+            128,
+            115
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#ca9a7d",
+          "lab": [
+            67.4835,
+            14.1137,
+            22.2655
+          ],
+          "detailRMS": 0.004914,
+          "laplacianStd": 0.004912
+        },
+        "cheek": {
+          "center": [
+            95,
+            164
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#a46e56",
+          "lab": [
+            51.6312,
+            18.7382,
+            22.3715
+          ],
+          "detailRMS": 0.074123,
+          "laplacianStd": 0.073269
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            164
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b88671",
+          "lab": [
+            60.2792,
+            16.7878,
+            19.4865
+          ],
+          "detailRMS": 0.073337,
+          "laplacianStd": 0.072853
+        },
+        "nose": {
+          "center": [
+            128,
+            155
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#c8967a",
+          "lab": [
+            66.1202,
+            15.3424,
+            22.1277
+          ],
+          "detailRMS": 0.014582,
+          "laplacianStd": 0.012678
+        },
+        "chin": {
+          "center": [
+            128,
+            212
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#9b5e52",
+          "lab": [
+            46.2729,
+            23.3025,
+            17.6695
+          ],
+          "detailRMS": 0.079059,
+          "laplacianStd": 0.079017
+        },
+        "hatToCheekDetail": 1.038,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            -0.003906,
+            0,
+            -0.007813
+          ],
+          "deltaHeight": -0.003906,
+          "deltaCoverage": -0.001206,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 1.8344,
+              "deltaDetail": -0.008641
+            },
+            "forehead": {
+              "deltaE76": 8.6644,
+              "deltaDetail": 0.000353
+            },
+            "cheek": {
+              "deltaE76": 6.1059,
+              "deltaDetail": 0.068299
+            },
+            "rightCheek": {
+              "deltaE76": 17.1925,
+              "deltaDetail": 0.067908
+            },
+            "nose": {
+              "deltaE76": 3.0751,
+              "deltaDetail": 0.005301
+            },
+            "chin": {
+              "deltaE76": 3.8413,
+              "deltaDetail": 0.025253
+            }
+          },
+          "changedPixels": 21643,
+          "alphaChanges": 802
+        }
+      },
+      "D1": {
+        "rect": [
+          0,
+          768,
+          256,
+          256
+        ],
+        "cell": "D1",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362183,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 409,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353334",
+          "lab": [
+            21.4284,
+            0.8784,
+            -0.0959
+          ],
+          "detailRMS": 0.084691,
+          "laplacianStd": 0.084681
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#be8566",
+          "lab": [
+            60.5244,
+            18.0642,
+            25.5876
+          ],
+          "detailRMS": 0.004585,
+          "laplacianStd": 0.004559
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b5795a",
+          "lab": [
+            56.1904,
+            19.9708,
+            26.2417
+          ],
+          "detailRMS": 0.005274,
+          "laplacianStd": 0.005036
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d5b29f",
+          "lab": [
+            75.2453,
+            9.6794,
+            14.7884
+          ],
+          "detailRMS": 0.005286,
+          "laplacianStd": 0.004966
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9879",
+          "lab": [
+            67.4023,
+            16.7868,
+            24.5206
+          ],
+          "detailRMS": 0.008858,
+          "laplacianStd": 0.0074
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#90564a",
+          "lab": [
+            42.4109,
+            23.0275,
+            17.4507
+          ],
+          "detailRMS": 0.052652,
+          "laplacianStd": 0.052571
+        },
+        "hatToCheekDetail": 16.815,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": -0.000015,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "forehead": {
+              "deltaE76": 0,
+              "deltaDetail": 0
+            },
+            "cheek": {
+              "deltaE76": 0.0146,
+              "deltaDetail": 0.000066
+            },
+            "rightCheek": {
+              "deltaE76": 0.0298,
+              "deltaDetail": 0.000021
+            },
+            "nose": {
+              "deltaE76": 0,
+              "deltaDetail": 0.000023
+            },
+            "chin": {
+              "deltaE76": 0.072,
+              "deltaDetail": -0.001193
+            }
+          },
+          "changedPixels": 777,
+          "alphaChanges": 3
+        }
+      },
+      "D2": {
+        "rect": [
+          256,
+          768,
+          256,
+          256
+        ],
+        "cell": "D2",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.36232,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 393,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#373536",
+          "lab": [
+            22.4821,
+            0.9768,
+            -0.222
+          ],
+          "detailRMS": 0.080911,
+          "laplacianStd": 0.08091
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#c18a6a",
+          "lab": [
+            62.0189,
+            17.397,
+            25.0464
+          ],
+          "detailRMS": 0.005264,
+          "laplacianStd": 0.005254
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b67b5c",
+          "lab": [
+            56.9888,
+            19.5002,
+            26.3472
+          ],
+          "detailRMS": 0.005628,
+          "laplacianStd": 0.005307
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d6b4a0",
+          "lab": [
+            75.7975,
+            9.355,
+            14.6645
+          ],
+          "detailRMS": 0.005542,
+          "laplacianStd": 0.005359
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf9a7b",
+          "lab": [
+            67.7519,
+            16.2042,
+            23.7779
+          ],
+          "detailRMS": 0.009711,
+          "laplacianStd": 0.007955
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#905c5c",
+          "lab": [
+            43.7927,
+            21.4219,
+            9.0741
+          ],
+          "detailRMS": 0.323106,
+          "laplacianStd": 0.323045
+        },
+        "hatToCheekDetail": 15.246,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0.000122,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 1.0658,
+              "deltaDetail": -0.003771
+            },
+            "forehead": {
+              "deltaE76": 1.7238,
+              "deltaDetail": 0.000695
+            },
+            "cheek": {
+              "deltaE76": 0.9439,
+              "deltaDetail": 0.000337
+            },
+            "rightCheek": {
+              "deltaE76": 0.6811,
+              "deltaDetail": 0.000414
+            },
+            "nose": {
+              "deltaE76": 1.0066,
+              "deltaDetail": 0.000578
+            },
+            "chin": {
+              "deltaE76": 8.6907,
+              "deltaDetail": 0.269281
+            }
+          },
+          "changedPixels": 15046,
+          "alphaChanges": 275
+        }
+      },
+      "D3": {
+        "rect": [
+          512,
+          768,
+          256,
+          256
+        ],
+        "cell": "D3",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362289,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 392,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#363535",
+          "lab": [
+            22.1928,
+            0.9556,
+            -0.1833
+          ],
+          "detailRMS": 0.080362,
+          "laplacianStd": 0.080341
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#c0896a",
+          "lab": [
+            61.7347,
+            17.5309,
+            25.1425
+          ],
+          "detailRMS": 0.004526,
+          "laplacianStd": 0.00451
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b67b5c",
+          "lab": [
+            56.8514,
+            19.5824,
+            26.3488
+          ],
+          "detailRMS": 0.005962,
+          "laplacianStd": 0.005748
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d6b4a0",
+          "lab": [
+            75.7536,
+            9.3478,
+            14.6467
+          ],
+          "detailRMS": 0.005032,
+          "laplacianStd": 0.004825
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf997b",
+          "lab": [
+            67.6792,
+            16.3354,
+            23.9152
+          ],
+          "detailRMS": 0.009584,
+          "laplacianStd": 0.007935
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#905957",
+          "lab": [
+            43.0978,
+            22.9144,
+            11.0514
+          ],
+          "detailRMS": 0.353016,
+          "laplacianStd": 0.352984
+        },
+        "hatToCheekDetail": 13.977,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0.000091,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0.7732,
+              "deltaDetail": -0.00434
+            },
+            "forehead": {
+              "deltaE76": 1.3955,
+              "deltaDetail": -0.000049
+            },
+            "cheek": {
+              "deltaE76": 0.785,
+              "deltaDetail": 0.000778
+            },
+            "rightCheek": {
+              "deltaE76": 0.6523,
+              "deltaDetail": -0.00012
+            },
+            "nose": {
+              "deltaE76": 0.8043,
+              "deltaDetail": 0.000558
+            },
+            "chin": {
+              "deltaE76": 6.4833,
+              "deltaDetail": 0.29922
+            }
+          },
+          "changedPixels": 13849,
+          "alphaChanges": 245
+        }
+      },
+      "D4": {
+        "rect": [
+          768,
+          768,
+          256,
+          256
+        ],
+        "cell": "D4",
+        "schema": "fraymus-telemetry/2",
+        "size": [
+          256,
+          256
+        ],
+        "bbox": [
+          49,
+          35,
+          207,
+          238
+        ],
+        "normalizedBBox": [
+          0.191406,
+          0.136719,
+          0.808594,
+          0.929688
+        ],
+        "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+        "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+        "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+        "coverage": 0.362305,
+        "widthRatio": 0.617188,
+        "heightRatio": 0.792969,
+        "edgePixels": 398,
+        "borderPixels": 0,
+        "foreheadOrHat": {
+          "center": [
+            126,
+            64
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#353434",
+          "lab": [
+            21.6732,
+            0.8917,
+            -0.1037
+          ],
+          "detailRMS": 0.082136,
+          "laplacianStd": 0.08211
+        },
+        "forehead": {
+          "center": [
+            128,
+            117
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#bf8667",
+          "lab": [
+            60.8845,
+            17.9563,
+            25.4353
+          ],
+          "detailRMS": 0.005046,
+          "laplacianStd": 0.005032
+        },
+        "cheek": {
+          "center": [
+            95,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#b5795b",
+          "lab": [
+            56.41,
+            19.8351,
+            26.3308
+          ],
+          "detailRMS": 0.005674,
+          "laplacianStd": 0.005428
+        },
+        "rightCheek": {
+          "center": [
+            160,
+            166
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#d6b39f",
+          "lab": [
+            75.4081,
+            9.5773,
+            14.7109
+          ],
+          "detailRMS": 0.005159,
+          "laplacianStd": 0.004871
+        },
+        "nose": {
+          "center": [
+            128,
+            156
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#cf997a",
+          "lab": [
+            67.4953,
+            16.6509,
+            24.3334
+          ],
+          "detailRMS": 0.009095,
+          "laplacianStd": 0.007563
+        },
+        "chin": {
+          "center": [
+            128,
+            214
+          ],
+          "radius": 6,
+          "pixels": 169,
+          "laplacianPixels": 169,
+          "hex": "#8f544c",
+          "lab": [
+            41.9003,
+            24.2168,
+            15.4297
+          ],
+          "detailRMS": 0.140594,
+          "laplacianStd": 0.14006
+        },
+        "hatToCheekDetail": 15.127,
+        "vsA1": {
+          "reference": "A1",
+          "bboxDelta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "deltaHeight": 0,
+          "deltaCoverage": 0.000107,
+          "zones": {
+            "foreheadOrHat": {
+              "deltaE76": 0.2453,
+              "deltaDetail": -0.002571
+            },
+            "forehead": {
+              "deltaE76": 0.4056,
+              "deltaDetail": 0.000473
+            },
+            "cheek": {
+              "deltaE76": 0.2822,
+              "deltaDetail": 0.000458
+            },
+            "rightCheek": {
+              "deltaE76": 0.2369,
+              "deltaDetail": -0.000074
+            },
+            "nose": {
+              "deltaE76": 0.2493,
+              "deltaDetail": 0.000186
+            },
+            "chin": {
+              "deltaE76": 2.4277,
+              "deltaDetail": 0.086296
+            }
+          },
+          "changedPixels": 6595,
+          "alphaChanges": 79
+        }
+      }
+    }
+  }
+}

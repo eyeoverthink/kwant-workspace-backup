@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0-flipbook-cypher-sequence",
+  "tts_script": "Hello! Welcome to Flipbook Cypher Studio. Watch my mouth follow every word in sequence.",
+  "cypher": "A1:500 A2:60 A3:90 A2:60 A1:260 B1:160 B2:240 B3:360 B2:180 C1:260 C2:260 C3:300 D2:140 D3:150 D4:140 D1:120 A1:380",
+  "total_duration_ms": 3660,
+  "step_count": 17,
+  "timeline": [
+    {
+      "cellId": "A1",
+      "startMs": 0,
+      "durationMs": 500,
+      "cropRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "label": "Blink: Neutral"
+    },
+    {
+      "cellId": "A2",
+      "startMs": 500,
+      "durationMs": 60,
+      "cropRect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "label": "Blink: Half-Drop"
+    },
+    {
+      "cellId": "A3",
+      "startMs": 560,
+      "durationMs": 90,
+      "cropRect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "label": "Blink: Closed"
+    },
+    {
+      "cellId": "A2",
+      "startMs": 650,
+      "durationMs": 60,
+      "cropRect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "label": "Blink: Half-Drop"
+    },
+    {
+      "cellId": "A1",
+      "startMs": 710,
+      "durationMs": 260,
+      "cropRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "label": "Blink: Neutral"
+    },
+    {
+      "cellId": "B1",
+      "startMs": 970,
+      "durationMs": 160,
+      "cropRect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "label": "Cheek: Subtle Lift"
+    },
+    {
+      "cellId": "B2",
+      "startMs": 1130,
+      "durationMs": 240,
+      "cropRect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "label": "Cheek: Warm Smile"
+    },
+    {
+      "cellId": "B3",
+      "startMs": 1370,
+      "durationMs": 360,
+      "cropRect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "label": "Cheek: Joyful Grin"
+    },
+    {
+      "cellId": "B2",
+      "startMs": 1730,
+      "durationMs": 180,
+      "cropRect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "label": "Cheek: Warm Smile"
+    },
+    {
+      "cellId": "C1",
+      "startMs": 1910,
+      "durationMs": 260,
+      "cropRect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "label": "2.5D: Glance Left"
+    },
+    {
+      "cellId": "C2",
+      "startMs": 2170,
+      "durationMs": 260,
+      "cropRect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "label": "2.5D: Glance Right"
+    },
+    {
+      "cellId": "C3",
+      "startMs": 2430,
+      "durationMs": 300,
+      "cropRect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "label": "2.5D: Brow Raise"
+    },
+    {
+      "cellId": "D2",
+      "startMs": 2730,
+      "durationMs": 140,
+      "cropRect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "label": "Viseme: AH (Open)"
+    },
+    {
+      "cellId": "D3",
+      "startMs": 2870,
+      "durationMs": 150,
+      "cropRect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "label": "Viseme: OO / OH"
+    },
+    {
+      "cellId": "D4",
+      "startMs": 3020,
+      "durationMs": 140,
+      "cropRect": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "label": "Viseme: EE (Wide)"
+    },
+    {
+      "cellId": "D1",
+      "startMs": 3160,
+      "durationMs": 120,
+      "cropRect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "label": "Viseme: M / B / P"
+    },
+    {
+      "cellId": "A1",
+      "startMs": 3280,
+      "durationMs": 380,
+      "cropRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "label": "Blink: Neutral"
+    }
+  ]
+}

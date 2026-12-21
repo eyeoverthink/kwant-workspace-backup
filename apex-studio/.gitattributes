@@ -1,0 +1,15 @@
+# the certified drops are byte-exact artifacts — CRLF conversion would break
+# buyer-side verification of the embedded hashes. no line-ending normalization.
+products/** -text
+product-certificate.mjs -text
+
+# the Entrepreneur's Cup artifacts — buyer verification and registry
+# integrity depend on byte-exactness surviving checkout
+cup/products/** -text
+cup/registry/** -text
+rehearsal/circuit-club-02/assets/** -text
+rehearsal/voice/** -text
+rehearsal/cues-branded/** -text
+
+# Preserve the self-contained renderer and embedded shader strings byte for byte.
+fraymus/*.html binary linguist-generated=true

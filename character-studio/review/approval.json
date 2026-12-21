@@ -1,0 +1,12 @@
+{
+  "approvedBy": "User",
+  "decision": "Approve and also build a local Blender scene without Meshy",
+  "scope": [
+    "8 x 8 m room layout and reference views",
+    "Octagonal softbox reference",
+    "S01 opening mask and 2.8 m by 3.1 m aperture",
+    "Use local procedural geometry in the browser and Blender, no Meshy"
+  ],
+  "recordedAt": "2026-12-21T14:17:26Z",
+  "credits": 0
+}

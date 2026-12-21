@@ -1,0 +1,11 @@
+{
+  "frames": 132,
+  "fps": 30,
+  "deltaBlinkSmileArm": [
+    0.994,
+    1.0,
+    1.637
+  ],
+  "actions": 1,
+  "packed": 12
+}

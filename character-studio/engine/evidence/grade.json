@@ -1,0 +1,416 @@
+[
+  {
+    "vision": false,
+    "settings": {
+      "stylize": true,
+      "stop": 7,
+      "filterAlpha": true,
+      "eye": 20,
+      "smooth": 50,
+      "shade": 30,
+      "sheen": 8,
+      "warmth": 10,
+      "detail": 80
+    },
+    "measurements": {
+      "character": "Photo",
+      "kind": "portrait",
+      "cell": "A1",
+      "headTriangles": 43244,
+      "shapeKeys": [
+        "blink",
+        "wink",
+        "smile",
+        "brow",
+        "round",
+        "wide",
+        "gaze",
+        "open",
+        "cheek",
+        "smirk",
+        "squint",
+        "frown"
+      ],
+      "schema": "fraymus-telemetry/2",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        99,
+        70,
+        412,
+        475
+      ],
+      "normalizedBBox": [
+        0.193359,
+        0.136719,
+        0.804688,
+        0.927734
+      ],
+      "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+      "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+      "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+      "coverage": 0.350037,
+      "widthRatio": 0.611328,
+      "heightRatio": 0.791016,
+      "edgePixels": 799,
+      "borderPixels": 0,
+      "foreheadOrHat": {
+        "center": [
+          252,
+          129
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#282527",
+        "lab": [
+          15.3001,
+          1.6104,
+          -0.6545
+        ],
+        "detailRMS": 0.07152,
+        "laplacianStd": 0.071475
+      },
+      "forehead": {
+        "center": [
+          255,
+          234
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#f6c3a2",
+        "lab": [
+          82.5817,
+          13.6042,
+          23.5093
+        ],
+        "detailRMS": 0.012962,
+        "laplacianStd": 0.012959
+      },
+      "cheek": {
+        "center": [
+          189,
+          332
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#edb18b",
+        "lab": [
+          76.898,
+          16.953,
+          28.1364
+        ],
+        "detailRMS": 0.024113,
+        "laplacianStd": 0.024034
+      },
+      "rightCheek": {
+        "center": [
+          321,
+          332
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#e9ab82",
+        "lab": [
+          74.8607,
+          18.0701,
+          29.9148
+        ],
+        "detailRMS": 0.023035,
+        "laplacianStd": 0.022801
+      },
+      "nose": {
+        "center": [
+          255,
+          312
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#f3b488",
+        "lab": [
+          78.2354,
+          17.6779,
+          31.7758
+        ],
+        "detailRMS": 0.011883,
+        "laplacianStd": 0.01181
+      },
+      "chin": {
+        "center": [
+          255,
+          428
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#b96d60",
+        "lab": [
+          53.925,
+          29.2744,
+          20.8252
+        ],
+        "detailRMS": 0.055211,
+        "laplacianStd": 0.05519
+      },
+      "hatToCheekDetail": 2.974,
+      "source": "rig",
+      "pipeline": [
+        {
+          "id": "cutout",
+          "label": "Cutout & fit",
+          "enabled": true,
+          "value": 1
+        },
+        {
+          "id": "eye",
+          "label": "Eyes & jaw",
+          "enabled": true,
+          "value": 20
+        },
+        {
+          "id": "smooth",
+          "label": "Skin smoothing",
+          "enabled": true,
+          "value": 50
+        },
+        {
+          "id": "shade",
+          "label": "Depth & shadow",
+          "enabled": true,
+          "value": 30
+        },
+        {
+          "id": "sheen",
+          "label": "Highlights",
+          "enabled": true,
+          "value": 8
+        },
+        {
+          "id": "warmth",
+          "label": "Skin warmth",
+          "enabled": true,
+          "value": 10
+        },
+        {
+          "id": "detail",
+          "label": "Fine detail",
+          "enabled": true,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "vision": true,
+    "settings": {
+      "stylize": true,
+      "stop": 7,
+      "filterAlpha": true,
+      "eye": 30,
+      "smooth": 70,
+      "shade": 80,
+      "sheen": 12,
+      "warmth": 30,
+      "detail": 80
+    },
+    "measurements": {
+      "character": "Photo",
+      "kind": "portrait",
+      "cell": "A1",
+      "headTriangles": 43244,
+      "shapeKeys": [
+        "blink",
+        "wink",
+        "smile",
+        "brow",
+        "round",
+        "wide",
+        "gaze",
+        "open",
+        "cheek",
+        "smirk",
+        "squint",
+        "frown"
+      ],
+      "schema": "fraymus-telemetry/2",
+      "size": [
+        512,
+        512
+      ],
+      "bbox": [
+        99,
+        70,
+        412,
+        475
+      ],
+      "normalizedBBox": [
+        0.193359,
+        0.136719,
+        0.804688,
+        0.927734
+      ],
+      "coordinates": "Top left, [left, top, right, bottom), normalized by width and height. Alpha >= 32.",
+      "colorSpace": "sRGB / CIELAB D65, 2 degree observer. Arithmetic means over alpha >= 240.",
+      "detail": "Four-neighbor Laplacian of L*/100. Population standard deviation on opaque neighborhoods.",
+      "coverage": 0.350037,
+      "widthRatio": 0.611328,
+      "heightRatio": 0.791016,
+      "edgePixels": 799,
+      "borderPixels": 0,
+      "foreheadOrHat": {
+        "center": [
+          252,
+          129
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#282527",
+        "lab": [
+          15.3617,
+          1.8287,
+          -0.3504
+        ],
+        "detailRMS": 0.07167,
+        "laplacianStd": 0.071616
+      },
+      "forehead": {
+        "center": [
+          255,
+          234
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#ffc79d",
+        "lab": [
+          84.2055,
+          14.4327,
+          28.6103
+        ],
+        "detailRMS": 0.008138,
+        "laplacianStd": 0.008134
+      },
+      "cheek": {
+        "center": [
+          189,
+          332
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#f5b27f",
+        "lab": [
+          77.6709,
+          18.6487,
+          35.6975
+        ],
+        "detailRMS": 0.024961,
+        "laplacianStd": 0.024961
+      },
+      "rightCheek": {
+        "center": [
+          321,
+          332
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#f3a670",
+        "lab": [
+          74.4307,
+          22.6392,
+          39.5565
+        ],
+        "detailRMS": 0.025337,
+        "laplacianStd": 0.02533
+      },
+      "nose": {
+        "center": [
+          255,
+          312
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#fcb77f",
+        "lab": [
+          79.7434,
+          18.7612,
+          38.6192
+        ],
+        "detailRMS": 0.009072,
+        "laplacianStd": 0.009
+      },
+      "chin": {
+        "center": [
+          255,
+          428
+        ],
+        "radius": 12,
+        "pixels": 625,
+        "laplacianPixels": 625,
+        "hex": "#c66d58",
+        "lab": [
+          55.6937,
+          33.7366,
+          27.5662
+        ],
+        "detailRMS": 0.052715,
+        "laplacianStd": 0.052699
+      },
+      "hatToCheekDetail": 2.869,
+      "source": "rig",
+      "pipeline": [
+        {
+          "id": "cutout",
+          "label": "Cutout & fit",
+          "enabled": true,
+          "value": 1
+        },
+        {
+          "id": "eye",
+          "label": "Eyes & jaw",
+          "enabled": true,
+          "value": 30
+        },
+        {
+          "id": "smooth",
+          "label": "Skin smoothing",
+          "enabled": true,
+          "value": 70
+        },
+        {
+          "id": "shade",
+          "label": "Depth & shadow",
+          "enabled": true,
+          "value": 80
+        },
+        {
+          "id": "sheen",
+          "label": "Highlights",
+          "enabled": true,
+          "value": 12
+        },
+        {
+          "id": "warmth",
+          "label": "Skin warmth",
+          "enabled": true,
+          "value": 30
+        },
+        {
+          "id": "detail",
+          "label": "Fine detail",
+          "enabled": true,
+          "value": 80
+        }
+      ]
+    }
+  }
+]

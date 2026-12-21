@@ -1,0 +1,43 @@
+{
+  "tested": "2026-12-21T14:24:13.319Z",
+  "browser": "141.0.7390.37",
+  "passed": [
+    "Independent scene and transparent avatar saves",
+    "Each slider changes pixels and reset restores the image",
+    "Compare toggles the original cutout",
+    "Nine distinct Pi cutouts",
+    "Local photo detection and RGBA export",
+    "Manual jaw fit and background tolerance",
+    "Edge refinement stroke and undo",
+    "Switch between user image and Pi",
+    "Lighting, background, presets and camera",
+    "Transparent imports retain their own outline",
+    "No page width overflow at five viewport sizes",
+    "All review views and engineering drawings open",
+    "No external requests or browser errors"
+  ],
+  "network": [],
+  "errors": [],
+  "pi": {
+    "w": 768,
+    "h": 768,
+    "x1": 118,
+    "x2": 649,
+    "y1": 65,
+    "y2": 701,
+    "solid": 214210,
+    "edge": 6969,
+    "center": 253
+  },
+  "photo": {
+    "w": 768,
+    "h": 768,
+    "x1": 124,
+    "x2": 643,
+    "y1": 65,
+    "y2": 702,
+    "solid": 235182,
+    "edge": 14647,
+    "center": 255
+  }
+}

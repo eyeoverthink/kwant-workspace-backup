@@ -1,0 +1,121 @@
+{
+  "triangles": 117286,
+  "meshObjects": 396,
+  "sha256": "dee47c28afd85145184cbcd3f09dfc3ac15e1ada54539c11fc19eead16b90dd4",
+  "packedPortraits": [
+    "01 Neutral",
+    "02 Thinking",
+    "03 Angry",
+    "04 Skeptical",
+    "05 Surprised",
+    "06 Laughing",
+    "07 Sad",
+    "08 Winking",
+    "09 Smiling",
+    "10 Studio test"
+  ],
+  "manifoldEdgeDefects": {
+    "Floor substrate": 0,
+    "Lid substrate": 0,
+    "North substrate": 0,
+    "South substrate": 0,
+    "East substrate": 0,
+    "West substrate": 0,
+    "Apron substrate": 0
+  },
+  "volumes": {
+    "Floor substrate": 14.111998928546914,
+    "Lid substrate": 14.111998928546914,
+    "North substrate": 7.055999464273457,
+    "South substrate": 5.319999521374707,
+    "East substrate": 6.804000112831579,
+    "West substrate": 6.804000112831579,
+    "Apron substrate": 1.408000072479249
+  },
+  "clearOpeningAreaM2": 8.680002393126468,
+  "walkway": true,
+  "apertureClear": true,
+  "jambAndLintelPresent": true,
+  "standBounds": [
+    [
+      [
+        -2.749126672744751,
+        0.3376944661140442,
+        0.0
+      ],
+      [
+        -1.5930359363555908,
+        1.47657310962677,
+        2.4030191898345947
+      ]
+    ],
+    [
+      [
+        1.5930359363555908,
+        0.3376944661140442,
+        0.0
+      ],
+      [
+        2.749126672744751,
+        1.47657310962677,
+        2.4030191898345947
+      ]
+    ]
+  ],
+  "floorContactZ": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stageBounds": [
+    [
+      -1.1799999475479126,
+      0.2700001001358032,
+      0.0
+    ],
+    [
+      1.1799999475479126,
+      2.630000114440918,
+      0.2979999780654907
+    ]
+  ],
+  "mirror": true,
+  "bvhIntersections": {
+    "01-04": 0,
+    "01-05": 0,
+    "01-02": 0,
+    "01-03": 0,
+    "02-04": 0,
+    "02-05": 0,
+    "04-05": 0,
+    "04-06": 0,
+    "05-06": 0
+  },
+  "cameraAlignment": {
+    "01   |   Studio": 1.0,
+    "02   |   Portrait": 1.0,
+    "03   |   Three quarter": 1.0,
+    "04   |   Approach": 1.0
+  },
+  "portraitUVBounds": [
+    0.32368266582489014,
+    0.2574312686920166,
+    0.6763173341751099,
+    0.818350613117218
+  ],
+  "horizontalSeparation": 0.09119069576263428,
+  "ceilingMountZ": 4.199999809265137,
+  "ceilingAxisZ": 1.0,
+  "undersideVisible": true,
+  "checks": {
+    "geometry": true,
+    "opening": true,
+    "lights": true,
+    "clearance": true,
+    "overhead": true,
+    "portrait": true
+  }
+}

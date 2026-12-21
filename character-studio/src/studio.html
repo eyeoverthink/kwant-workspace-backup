@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none';">
+<title>Pi • Portrait Studio</title>
+<style>/*--css--*/</style></head>
+<body>
+<header>
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><g fill="#ff9e63"><path id="blade" d="M19 1A19 19 0 0 1 34.3 7.5H15.2Z"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></g><circle cx="20" cy="20" r="7.7" fill="#ff9e63"/></svg><strong>Pi</strong><i></i><h1>Portrait Studio</h1></div>
+  <div class="grow"></div>
+  <span class="private"><i data-i="lock"></i>On device</span>
+  <button id="load" class="border"><i data-i="upload"></i><span>Open photo</span></button>
+  <button id="save" class="primary"><i data-i="down"></i>Save PNG</button>
+  <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" id="file" hidden>
+</header>
+<main>
+<section class="work">
+  <div id="viewport" tabindex="0" aria-label="Studio view. Drag or use arrow keys to orbit. Use plus and minus to zoom.">
+   <canvas id="world"></canvas>
+   <div id="flat" hidden><canvas id="view" width="768" height="768"></canvas></div>
+   <div id="shade"></div>
+   <nav id="modes" class="glass" aria-label="View"><button data-mode="0" aria-pressed="true"><i data-i="cube"></i>Studio</button><button data-mode="1"><i data-i="face"></i>Portrait</button><button data-mode="2"><i data-i="grid"></i>Cutout</button></nav>
+   <div id="name"><small id="index">PI &nbsp; / &nbsp; 01</small><strong id="title">Neutral</strong></div>
+   <div id="camera" class="glass">
+    <button id="capture" title="Save the studio view" aria-label="Save the studio view"><i data-i="camera"></i></button><b id="divider"></b>
+    <button id="out" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button>
+    <button id="center" title="Recenter view" aria-label="Recenter view"><i data-i="center"></i></button>
+    <button id="in" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button>
+    <b></b><button id="expand" title="Full screen" aria-label="Full screen"><i data-i="expand"></i></button>
+   </div>
+   <div id="hint"><i data-i="orbit"></i> Drag to orbit</div>
+   <div id="before" hidden>ORIGINAL</div>
+   <div id="busy" role="status">Setting up the studio…</div>
+  </div>
+  <div class="film">
+   <div class="striphead"><h2>Pi expressions</h2><span class="count">09</span><div class="grow"></div><button id="mine" hidden>My photo</button><button id="demo" title="Try a generated studio photo"><i data-i="image"></i>Try sample photo</button></div>
+   <div id="frames"></div>
+  </div>
+</section>
+<aside>
+  <div class="row heading"><h2><i data-i="tune"></i>Avatar filter</h2><button id="reset" title="Reset filter and lighting"><i data-i="undo"></i>Reset</button></div>
+  <div class="block">
+    <div class="caption">Preset</div>
+    <div id="presets" class="choices">
+      <button>Natural</button><button aria-pressed="true">Sculpt</button><button>Gloss</button>
+    </div>
+    <div id="dials"></div>
+  </div>
+  <div class="block set">
+    <div class="caption">Studio lighting</div>
+    <div class="row sub"><span>Key light</span><div id="lights" class="choices"><button title="Front left" aria-label="Front left"><i data-i="left"></i></button><button title="Front center" aria-label="Front center"><i data-i="sun"></i></button><button title="Front right" aria-label="Front right"><i data-i="right"></i></button></div></div>
+    <div class="row sub"><span>Backdrop</span><div id="colors"><button style="--tone:#61b8b2" aria-label="Lagoon" title="Lagoon"></button><button style="--tone:#e49463" aria-label="Sienna" title="Sienna"></button><button style="--tone:#9b8bd0" aria-label="Iris" title="Iris"></button><button style="--tone:#d4cbb6" aria-label="Limestone" title="Limestone"></button></div></div>
+  </div>
+  <div class="actions">
+    <button id="fit" class="border"><i data-i="face"></i>Fit face</button>
+    <button id="compare" class="border" aria-pressed="false" title="Toggle unfiltered cutout"><i data-i="compare"></i>Compare</button>
+  </div>
+  <div class="foot"><i data-i="grid"></i>768 × 768 &nbsp; · &nbsp; Transparent PNG</div>
+</aside>
+</main>
+<dialog id="fitBox">
+ <div class="row heading"><h2>Fit face</h2><button id="close" aria-label="Close"><i data-i="x"></i></button></div>
+ <p id="guideText"></p>
+ <div class="row refine"><div id="tools" class="choices"><button>Guides</button><button>Erase</button><button>Restore</button></div><button id="undoMark"><i data-i="undo"></i>Undo</button></div>
+ <div class="editor"><canvas id="fitCanvas" width="768" height="768"></canvas><canvas id="proof" width="768" height="768"></canvas></div>
+ <div id="brush" hidden><label for="radius">Brush size <output id="diameter"></output></label><input id="radius" type="range" min="6" max="100" value="38"></div>
+ <div id="maskControls"><label for="tolerance">Background tolerance <output id="level"></output></label><input id="tolerance" type="range" min="1" max="65" step="1"></div>
+ <p id="warn" role="alert"></p>
+ <div class="row"><button id="refit"><i data-i="undo"></i>Restore guides</button><button id="apply" class="primary">Apply fit</button></div>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script>/*--js--*/</script>
+</body></html>

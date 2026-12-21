@@ -1,0 +1,34 @@
+{
+  "video": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 640,
+    "start_time": "0.000000",
+    "duration": "7.474133",
+    "nb_frames": "224"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "start_time": "0.000000",
+    "duration": "7.478625",
+    "nb_frames": "352"
+  },
+  "encodedDelayMs": {
+    "lag": 0,
+    "correlation": 0.99998
+  },
+  "pixelJawLagFrames": {
+    "lag": 0,
+    "correlation": 0.89684
+  },
+  "pixelBlinkCorrelation": 0.984,
+  "mouthToAudio": 0.8622,
+  "blinksMs": [
+    1440,
+    4800
+  ],
+  "peakCheek": 0.7034799461499999,
+  "cues": 46,
+  "delayTestMs": 200
+}

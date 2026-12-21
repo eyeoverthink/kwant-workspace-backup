@@ -1,0 +1,90 @@
+{
+  "schema": "game-room.room-brief.v1",
+  "roomId": "pi-portrait",
+  "family": "custom",
+  "purpose": "Make, tune and save a floating portrait on a lit photographic stage.",
+  "runtimeSurface": "Local offline HTML editor and WebGL 2 room study for a laptop or tablet.",
+  "boundsMeters": [
+    8,
+    8,
+    4.2
+  ],
+  "hero": {
+    "id": "portrait",
+    "role": "Front-facing RGBA portrait, always oriented to the viewing camera above a low circular projection base.",
+    "reservedBoundsMeters": [
+      2,
+      1,
+      2.3
+    ],
+    "center": [
+      0,
+      1.45,
+      1.67
+    ]
+  },
+  "symmetry": {
+    "mode": "bilateral",
+    "order": 2,
+    "appliesTo": [
+      "architecture",
+      "barriers",
+      "circulation",
+      "repeatedProps"
+    ],
+    "exceptions": [
+      "Key and fill have different brightness and color for facial modeling.",
+      "The portrait itself preserves natural asymmetry."
+    ]
+  },
+  "circulation": {
+    "description": "Approach on the central axis. Remain south of the platform. Camera orbit stays between the stands and the doorway on the visitor side.",
+    "minimumClearanceMeters": 1.4
+  },
+  "productionCamera": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "location": [
+      0,
+      -3.68,
+      1.65
+    ],
+    "target": [
+      0,
+      1.45,
+      1.524
+    ],
+    "verticalFovDegrees": 43
+  },
+  "performanceBudget": {
+    "maxSceneTriangles": 140000,
+    "maxVLowBytes": 9000000,
+    "maxHighTextureBytes": 48000000
+  },
+  "creditBudget": {
+    "maximumCredits": 0,
+    "approvalRequired": true
+  },
+  "environment": {
+    "type": "none",
+    "identity": "",
+    "source": "",
+    "assignmentKey": ""
+  },
+  "artifacts": {
+    "floorPlan": "plans/lower.png",
+    "reflectedCeilingPlan": "plans/ceiling.png",
+    "planMetadata": "plan-metadata.json",
+    "wallElevations": [
+      "plans/north.png",
+      "plans/south.png",
+      "plans/east.png",
+      "plans/west.png"
+    ],
+    "visualTarget": "renders/studio.png",
+    "openingContactSheet": "masks/opening-sheet.png",
+    "referenceContactSheet": "images/softbox.png"
+  }
+}
