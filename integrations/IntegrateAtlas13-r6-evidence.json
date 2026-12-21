@@ -26,7 +26,7 @@
     "first_party_err_max": 7.86,
     "reencode_err_max": 9.29
   },
-  "detection_floor": "any region of 8+ pixels exceeding 45/255 mean amplitude, any position, any single frame",
+  "detection_floor": "within the inspected inset sprite crop (sprite bbox minus 8 percent edge band) only: any region of 8+ pixels exceeding 45/255 mean amplitude in any single frame; bbox edge band and frame content outside the sprite bbox are not covered",
   "honest_exclusions": [
     "sub-threshold alteration (test-enforced documented scope)",
     "renderer consistency not renderer independence",

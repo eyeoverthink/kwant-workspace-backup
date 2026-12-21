@@ -235,13 +235,13 @@ def verify_reference_render(project, mp4_path, truth_path, actor_id="pi",
                     f"pixel verification failed: frame {i}, cell {expected}, error {expected_err:.3f}, separation {separation:.3f}")
             require(localized<LOCALIZED_PIXEL_COUNT_BUDGET,
                     f"localized pixel alteration at frame {i}: {localized} pixels diverge beyond "
-                    f"{LOCALIZED_PIXEL_ERROR_THRESHOLD:.0f} mean-abs error inside the sprite crop")
+                    f"{LOCALIZED_PIXEL_ERROR_THRESHOLD:.0f} mean-abs error inside the inset sprite crop")
             exact+=1;pixel_ok+=1
             errors.append(round(expected_err,3));separations.append(round(separation,3))
             localized_counts.append(localized)
     scheduled=ceil(Fraction(scene_start_ms+dur_ms,1000)*fps)-ceil(Fraction(scene_start_ms,1000)*fps)
     require(exact==pixel_ok==scheduled and exact>0,"Complete reference pixel coverage not established")
-    return {"scope":"complete single Pi reference rehearsal; bounded comparison against a maximally different challenger plus localized-alteration pixel count (threshold 45, budget 8); no source identity, unique-cell discrimination, sub-threshold alteration exclusion, speech or capture proof",
+    return {"scope":"complete single Pi reference rehearsal; bounded comparison against a maximally different challenger plus localized-alteration inset-crop pixel count (threshold 45, budget 8); no source identity, unique-cell discrimination, sub-threshold alteration exclusion, speech or capture proof",
             "status":"complete-reference-pixel-coverage", "container":container,"timing":timing,
             "reference_sample_checks":exact,"reference_visible":exact,"pixel_checked_frames":exact,
             "pixel_verified_frames":pixel_ok,"pixel_error_max":max(errors),
