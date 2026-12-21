@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { projectSnapshot, renderStatus, type RenderReceipt } from '../renderProvenance';
 import { api } from '../api/client';
 import type { CameraVaultMove, MovieProject } from '../types/opencinema';
 
@@ -27,9 +28,12 @@ export const InspectorPanel: React.FC<Props> = ({
   const [busy, setBusy] = useState(false);
 
   const [inspectReport, setInspectReport] = useState<Record<string, unknown> | null>(null);
-  const [videoUrl, setVideoUrl] = useState('');
-  const [srtUrl, setSrtUrl] = useState('');
-  const [truthUrl, setTruthUrl] = useState('');
+  const [artifact, setArtifact] = useState<({ videoUrl: string; srtUrl?: string; truthUrl?: string; receipt: RenderReceipt }) | null>(null);
+  const snapshot = useMemo(() => projectSnapshot(project), [project]);
+  const openView = useRef({ id: project?.project_id, snapshot });
+  openView.current = { id: project?.project_id, snapshot };
+  const freshness = artifact ? renderStatus(artifact.receipt, project?.project_id, snapshot) : null;
+  const viewStillMatches = (id: string, key: string) => openView.current.id === id && openView.current.snapshot === key;
   const [exportTruth, setExportTruth] = useState(false);
   const [renderDur, setRenderDur] = useState(10);
   const [sandboxExpr, setSandboxExpr] = useState('sin(t * 2.0) * 0.5 + 1.5');
@@ -44,9 +48,7 @@ export const InspectorPanel: React.FC<Props> = ({
   useEffect(() => {
     if (project) {
       setRenderDur(project.total_duration_s);
-      setTruthUrl('');
-      setVideoUrl('');
-      setSrtUrl('');
+      setStatus('');
     }
   }, [project?.project_id]);
 
@@ -105,11 +107,24 @@ export const InspectorPanel: React.FC<Props> = ({
     setBusy(true);
     setStatus('Rendering shaded 3D + SAPI voice + SFX + SRT via FFmpeg…');
     try {
+      const stored = await api.getProject(project.project_id);
+      if (!stored.project_sha256 || projectSnapshot(stored.project) !== snapshot ||
+          !viewStillMatches(project.project_id, snapshot)) {
+        throw new Error('Open project differs from saved revision; refresh before exporting.');
+      }
       const resp = await api.renderBackendMp4(project.project_id, includesTitles ? 1280 : 640,
-        includesTitles ? 720 : 360, renderDur, true, exportTruth || !!includesReference);
-      setTruthUrl(resp.render.ground_truth_url || '');
-      setVideoUrl(resp.render.download_url);
-      setSrtUrl(resp.render.srt_url || '');
+        includesTitles ? 720 : 360, renderDur, true, exportTruth || !!includesReference, stored.project_sha256);
+      const digest = resp.render.project_sha256;
+      let serverMatch: RenderReceipt['serverMatch'] = 'unchecked';
+      if (digest === stored.project_sha256 && resp.render.project_sha256_scope === 'native-render-input-project') {
+        try {
+          const latest = await api.getProject(project.project_id);
+          serverMatch = latest.project_sha256 === digest ? 'matched' : 'changed';
+        } catch { /* A failed recheck cannot verify the receipt. */ }
+      }
+      setArtifact({ videoUrl: resp.render.download_url, srtUrl: resp.render.srt_url,
+        truthUrl: resp.render.ground_truth_url,
+        receipt: { projectId: project.project_id, snapshot, digest, kind: 'native', serverMatch } });
       const evidence = resp.render.reference_evidence;
       const referenceNotice = includesReference ? (evidence?.status === 'complete-reference-pixel-coverage' ? (evidence.timing?.trusted_reference ? ' Reference: complete pixel coverage; exact reviewed recipe (local rehearsal only).' : ' Reference: complete pixel coverage; general recipe, no canonical provenance.') : ` Reference unverified: ${evidence?.reason || 'no complete receipt'}.`) : '';
       const movementNotice = includesMovement ? ' Root-motion proxy only; scene clearance and skeletal playback unverified.' : '';
@@ -131,15 +146,20 @@ export const InspectorPanel: React.FC<Props> = ({
       setStatus(`Starting Three.js WebGL capture (${total} frames)…`);
       const sess = await api.startFrameSession(project, 640, 360, fps);
       for (let i = 0; i < total; i++) {
+        if (!viewStillMatches(project.project_id, snapshot)) {
+          throw new Error('Project changed during capture; start a new render.');
+        }
         const frame = onCaptureThreeFrame(i / fps, 640, 360);
         await api.uploadSessionFrame(sess.session_id, i, frame);
         if (i % 12 === 0) setStatus(`Captured frame ${i + 1}/${total}…`);
       }
       setStatus('Encoding H.264 Rec.709 MP4 via FFmpeg…');
       const done = await api.finishFrameSession(sess.session_id);
-      setVideoUrl(done.render.download_url);
-      setTruthUrl('');
-      setSrtUrl('');
+      const digest = done.render.project_sha256;
+      const serverMatch = digest && digest === sess.project_sha256 &&
+        done.render.project_sha256_scope === 'declared-browser-capture-project' ? 'matched' : 'unchecked';
+      setArtifact({ videoUrl: done.render.download_url,
+        receipt: { projectId: project.project_id, snapshot, digest, kind: 'browser', serverMatch } });
       setStatus(`Three.js MP4 ready: ${done.render.filename} (${(done.render.size_bytes / 1024).toFixed(0)} KB).`);
     } catch (err) {
       setStatus(`Three.js render error: ${(err as Error).message}`);
@@ -326,13 +346,14 @@ export const InspectorPanel: React.FC<Props> = ({
             <button className="btn btn-primary" disabled={busy} onClick={handleRenderBackend}>Render Native MP4</button>
             {includesMovement && <p className="hint" role="status">Native root-motion proxy only. The live Three.js preview does not play this gait. Current scene clearance is unverified.</p>}
             {!includesTitles && !includesReference && !includesMovement && <button className="btn" disabled={busy} onClick={handleRenderThree}>Render Three.js WebGL → MP4</button>}
-            {videoUrl && (
+            {artifact && freshness && (
               <>
-                <video className="preview-vid" src={videoUrl} controls playsInline />
+                <p className={'render-revision' + (freshness.previous ? ' previous' : '')} role="status">{freshness.label}</p>
+                <video className="preview-vid" src={artifact.videoUrl} controls playsInline />
                 <div className="grid2">
-                  <a className="btn btn-xs" href={videoUrl} download>Download MP4</a>
-                  {srtUrl && <a className="btn btn-xs" href={srtUrl} download>Download SRT</a>}
-                  {truthUrl && <a className="btn btn-xs" href={truthUrl} download>Download ground truth</a>}
+                  <a className="btn btn-xs" href={artifact.videoUrl} download>Download MP4</a>
+                  {artifact.srtUrl && <a className="btn btn-xs" href={artifact.srtUrl} download>Download SRT</a>}
+                  {artifact.truthUrl && <a className="btn btn-xs" href={artifact.truthUrl} download>Download ground truth</a>}
                 </div>
               </>
             )}

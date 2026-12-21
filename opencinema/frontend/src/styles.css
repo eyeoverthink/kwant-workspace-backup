@@ -176,3 +176,17 @@ video.preview-vid { width: 100%; border-radius: 4px; border: 1px solid var(--bor
 
 .cypher-import .disabled { opacity: .5; cursor: not-allowed; }
 .cypher-import .reference-warning { color: #fbbf24; }
+
+
+.preview-limit, .render-revision {
+  border: 1px solid #a86f28;
+  border-radius: 6px;
+  background: #2a2115;
+  color: #ffdfab;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.preview-limit { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; }
+.render-revision { margin: 8px 0; }
+.render-revision.previous { border-color: #df9a45; font-weight: 600; }

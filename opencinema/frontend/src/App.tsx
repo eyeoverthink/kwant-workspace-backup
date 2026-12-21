@@ -274,6 +274,12 @@ export function App() {
             </label>
           </div>
 
+          {project?.scenes.some(s => Object.keys(s.movements || {}).length > 0) && (
+            <div className="preview-limit" role="status">
+              <strong>Gait not played here</strong>
+              <span>Root-motion gait plays in native renders only. Scene clearance: <strong>Unverified</strong>.</span>
+            </div>
+          )}
           <div className={`viewport-box${activeScene?.screen_title ? ' commercial-preview' : ''}`}>
             <Viewport3D
               ref={viewportRef}

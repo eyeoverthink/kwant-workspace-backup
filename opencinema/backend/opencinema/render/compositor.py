@@ -11,6 +11,7 @@ from fractions import Fraction
 from math import ceil
 from ..cypher_contract import has_reference_binding
 from ..gait import has_movement_tracks
+from ..project_revision import project_sha256
 import json
 import shutil
 import subprocess
@@ -55,6 +56,7 @@ def render_project_mp4(
     progress_cb: Callable[[int, int], None] | None = None,
     ground_truth: bool = False,
 ) -> dict[str, Any]:
+    revision = project_sha256(project)
     bound = has_reference_binding(project)
     movement = has_movement_tracks(project)
     movement_evidence = {"status": "not-applicable"}
@@ -224,6 +226,8 @@ def render_project_mp4(
                 reference_evidence = {"status": "unverified", "reason": str(exc)}
     return {
         "filename": out_path.name,
+        "project_sha256": revision,
+        "project_sha256_scope": "native-render-input-project",
         "output_path": str(out_path),
         "download_url": f"/exports/{out_path.name}",
         "ground_truth_url": f"/exports/{truth_path.name}" if truth_path else None,
@@ -264,6 +268,7 @@ def start_frame_session(
     _FRAME_SESSIONS[sid] = {
         "id": sid,
         "project": project,
+        "project_sha256": project_sha256(project),
         "width": width,
         "height": height,
         "fps": fps,
@@ -273,7 +278,8 @@ def start_frame_session(
         "count": 0,
         "ext": "jpg",
     }
-    return {"session_id": sid, "width": width, "height": height, "fps": fps}
+    return {"session_id": sid, "width": width, "height": height, "fps": fps,
+            "project_sha256": _FRAME_SESSIONS[sid]["project_sha256"]}
 
 
 def save_session_frame(session_id: str, frame_index: int, raw_bytes: bytes, ext: str = "jpg") -> dict[str, Any]:
@@ -333,6 +339,8 @@ def finish_frame_session(session_id: str, enable_tts: bool = True) -> dict[str, 
     shutil.rmtree(sess["dir"], ignore_errors=True)
     return {
         "filename": out_name,
+        "project_sha256": sess["project_sha256"],
+        "project_sha256_scope": "declared-browser-capture-project",
         "output_path": str(out_path),
         "download_url": f"/exports/{out_name}",
         "size_bytes": out_path.stat().st_size,

@@ -55,6 +55,7 @@ from opencinema.limits import MAX_BLENDER_SAMPLES, MAX_DURATION_S, MAX_FPS, MAX_
 from opencinema.mcp_tools import McpContext, handle_rpc
 from opencinema.ollama_client import OllamaClient
 from opencinema.physics import simulate_world_at_time
+from opencinema.project_revision import project_sha256
 from opencinema.render.audio_engine import list_sapi_voices
 from opencinema.render.compositor import (
     find_ffmpeg,
@@ -208,6 +209,7 @@ class RenderRequest(BaseModel):
     engine: str = "software_3d"
     enable_tts: bool = True
     ground_truth: bool = False
+    expected_project_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
 
 class SandboxEvalRequest(BaseModel):
@@ -285,7 +287,7 @@ def api_get_project(project_id: str) -> dict[str, Any]:
         raise HTTPException(status_code=404, detail=f"Project not found: {project_id}")
     if has_reference_binding(data):
         MovieProject.model_validate(data)
-    return {"ok": True, "project": data}
+    return {"ok": True, "project": data, "project_sha256": project_sha256(data)}
 
 
 @app.put("/api/projects/{project_id}")
@@ -478,6 +480,8 @@ def api_render_mp4(project_id: str, req: RenderRequest) -> dict[str, Any]:
     data = db.get_project(project_id)
     if not data:
         raise HTTPException(status_code=404, detail="Project not found")
+    if req.expected_project_sha256 is not None and project_sha256(data) != req.expected_project_sha256:
+        raise HTTPException(status_code=409, detail="Project changed before render; refresh before exporting.")
     res = render_project_mp4(
         data,
         width=req.width,
