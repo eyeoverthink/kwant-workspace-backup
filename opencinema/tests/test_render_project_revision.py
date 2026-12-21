@@ -117,17 +117,17 @@ def test_concurrent_edit_keeps_exact_render_snapshot_receipt(tmp_path, monkeypat
     assert rendered["project_sha256"] == digest
     assert rendered["project_sha256_scope"] == "native-render-input-project"
     assert rendered["size_bytes"] > 0
-    # PiSceneClearance17: scene evidence is now measured per-track. The default world
-    # evaluates the static monolith and honestly abstains on dynamic objects — the
-    # measurement carries no reference provenance regardless of binding.
+    # PiSceneClearance17 revised: scene evidence is measured per-track, trust-graded.
+    # The default world evaluates the static monolith and honestly abstains on dynamic
+    # objects — measurements never carry reference provenance without verification.
     scene_ev = rendered["movement_evidence"]["scene_clearance"]
     assert isinstance(scene_ev, dict) and "S01:pi" in scene_ev
     evaluation = scene_ev["S01:pi"]
-    assert evaluation["schema_version"] == "opencinema/scene-clearance/1"
+    assert evaluation["schema_version"] == "opencinema/scene-clearance/2"
     assert evaluation["status"] in ("evaluated", "partial", "abstained")
     assert evaluation["units"] == "millimeters"
     if evaluation["status"] != "abstained":
-        assert "distinct from fixed-take source reference clearance" in evaluation["scope"]
+        assert "distinct from the trusted fixed-take source proof" in evaluation["scope"]
     assert rendered["movement_evidence"]["skeletal_playback"] == "unsupported"
     assert main.api_get_project(pid)["project_sha256"] != digest
     with pytest.raises(HTTPException) as conflict:

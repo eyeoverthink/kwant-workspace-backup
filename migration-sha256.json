@@ -325,6 +325,7 @@
   "integrations/PiDirectorGraduation03.md": "0c688d35d632cf8a3cf1a88c4a2784424f3f0e9b284b8dd7aab33fead350b626",
   "integrations/PiProduction002-evidence.json": "17d0292e289c438a351b92cb60086db9f55c45ebe69838344d34243f24c65f6f",
   "integrations/PiProduction002.md": "676e3e47a8135d01e4d1d1a740122abbfd1242b9c7a7cf45934158d986e76ce6",
+  "integrations/PiSceneClearance17-evidence.json": "c5f71c0ddef5d7ac554ecf5571330dc97381c23f107ebc5f9de85de4e0bd6b2b",
   "integrations/apex-voice-cypher.patch": "cf56665aba0f65022164eb7e88037349e2c148292c902e5eefb8f954fece3b57",
   "opencinema/.gitignore": "125585c409412dc0fa6451bae8f7d32d204ea6e4194c6f7274d82dc2ae12bf99",
   "opencinema/LICENSE": "7ca66fffa10f48efa7ea9ae793703b31ae9bf3a749c4d93b0f1fa889d580130d",
@@ -353,9 +354,10 @@
   "opencinema/backend/opencinema/project_revision.py": "52868e04727bbed2c16631f89de74beb8562aa51065d7266205e88e65816101f",
   "opencinema/backend/opencinema/render/__init__.py": "0ad0a6d93b282367ec118dddcc6010f52df16442d8a26d3ac867c223f7e86f81",
   "opencinema/backend/opencinema/render/audio_engine.py": "8805f3f7791e83d825501fcf7d89f632246ec515a375d021ffafd5b2e75ebcf0",
-  "opencinema/backend/opencinema/render/compositor.py": "a85f6fd08d720194601c34afdf85de6eb144bdf75d2da0ea12437d4fdcf75e18",
+  "opencinema/backend/opencinema/render/compositor.py": "81fbb42d20a6d6135cba5e4e450a6f808ce5f405dcd974b93f46cbe1845fb0b2",
   "opencinema/backend/opencinema/render/software_3d.py": "6a68ea77ae2ae53dc85553628d13d80c35235adfa8b70549856ed10d91f6488e",
   "opencinema/backend/opencinema/sandbox.py": "91b4a79b2f0082b0c983b869cb7b8acf7d94cd1266399a46c7adecd1a41d0aaa",
+  "opencinema/backend/opencinema/scene_clearance.py": "150a3bd5ccfbd9058f2e2aa3ad5fd85d29d4648bf4596ca1ffe8d4d1e09cfd20",
   "opencinema/backend/opencinema/schema.py": "699ef607a62d7065bacddaabc36db4416afa8e21e2b0cc65ba99ca1d20b709c9",
   "opencinema/backend/requirements.txt": "4d2212c54458505289f7a04488c854c6e7c07639c5ce7cce599d9944fa425e37",
   "opencinema/frontend/index.html": "1cd5c98c675ffbeaf7e7c07751e8f8f092387c177a6e406c8ab65488e82ee39f",
@@ -414,7 +416,7 @@
   "opencinema/tests/test_apex_handoff.py": "02d231fcd14ede5bf8ecdeaf4bf61d25d0c51636e1db2bb4b22e23ecdfcaabb6",
   "opencinema/tests/test_atlas_adversarial.py": "da822a2bc44ba76aadf719e59f6101758e294db0b962d4fba812be4e3706644a",
   "opencinema/tests/test_commercial_production.py": "498995d76feb64d02b79e306312440f40020309c3778f995ef8945ff6b93d72c",
-  "opencinema/tests/test_convergence_safeguards.py": "b0f274eae2cd86dc27be7c5e598afd373d48e7c2c06f927d55d2fc7223a98854",
+  "opencinema/tests/test_convergence_safeguards.py": "e9898dcfedcef5a7952e51a9f31c1a9c77e683feebb17676afea66e9cdb8cae8",
   "opencinema/tests/test_cypher_import.py": "00481770e66c9f37c208b786c05a3c59d99b7e7b34a49eb920e1a6091db9c24b",
   "opencinema/tests/test_director_graduation.py": "c1dc1e01d85dea335cd0cad5b52ce0270f61783494675c8a460a3396275c1bf5",
   "opencinema/tests/test_expression_tracks.py": "e38a7b554000ed98a988acb4a26a886272fa838784ec164ba0b8904c21711223",
@@ -424,5 +426,6 @@
   "opencinema/tests/test_hardening.py": "9ab53c1bfd568d77d66b6feeb79744fead6b0c5f7c1c07ac9305087b89e99b9a",
   "opencinema/tests/test_opencinema.py": "a1f31a50430234f062f2799a951bf61528dc60fa2ebf3c9c3886745b9e992ee4",
   "opencinema/tests/test_product_assignment.py": "c87133ba65012841bbed1c24f7bee8a33f192dd33dde2d0afd1864cf99a0eb45",
-  "opencinema/tests/test_render_project_revision.py": "beb7c389330e29c370b839e443c5f2257733bdd9d5f7a050138c57aecc5382b3"
+  "opencinema/tests/test_render_project_revision.py": "ec9dac9b8355a4e8c7e8c2e3d13a9c2a008fcd3183ae923bbe625cdbfa9f4ad7",
+  "opencinema/tests/test_scene_clearance.py": "3d038c0c30a5fde8df1db9dddba755435d93aa36e1f83edf6d07d2f05e976485"
 }

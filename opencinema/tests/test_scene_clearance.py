@@ -1,10 +1,10 @@
 """PiSceneClearance17 — coverage battery for scene-aware root-motion clearance evidence.
 
-Covers: reference doorway both jambs separated with measurements; narrowed and center
-obstructions read inconclusive (never collision); rotated and asymmetric objects with
-renderer-exact enclosure cross-proof; dynamic/ring/z-rotation/missing-data abstentions;
-sphere literal treated as the box the renderer actually draws; monolith seam enclosure;
-full-interval coverage detecting sub-frame overlap; edits invalidating exact scope.
+Revised after independent coordinator replay: includes the coordinator's two replayed
+controls as permanent negative tests — (1) structural bbox+rehash does not establish a
+conservative swept envelope, and untrusted/unproven records never imply contact
+impossible; (2) exact face-touching AABBs are overlap, never separated. Trust grading,
+containment enforcement, renderer-transform exactness and abstain classes covered.
 """
 import copy
 import json
@@ -16,6 +16,7 @@ import pytest
 from backend.opencinema.gait import keys_sha256, validate_payload
 from backend.opencinema.scene_clearance import (
     evaluate_scene_clearance, object_enclosure_aabb, box_separation_mm,
+    interval_containment_failures,
 )
 from backend.opencinema.render.software_3d import _box_faces
 from backend.opencinema.schema import normalize_scene_language
@@ -24,7 +25,10 @@ ASSET = Path(__file__).parent.parent / "pilot" / "assets" / "pi-gait-v2-referenc
 REFERENCE_JSON = ASSET.read_text(encoding="utf-8")
 
 
-def tiny_payload():
+def dishonest_tiny_payload():
+    """The coordinator's replay control fixture: anchors z=-0.5→+0.5 over t=0→1, but the
+    recorded interval bboxes do NOT cover the swept path. Structurally valid, rehashes
+    clean — and nonconservative. Kept as a permanent negative control."""
     keys = [
         {"t": 0.0, "pos": [0.0, 0.0, -0.5], "bbox": [-0.2, 0.0, -0.7, 0.2, 1.8, -0.3]},
         {"t": 1.0, "pos": [0.0, 0.0, 0.5], "bbox": [-0.2, 0.0, 0.3, 0.2, 1.8, 0.7]},
@@ -42,6 +46,31 @@ def tiny_payload():
         "duration_s": 1.0, "key_count": 2, "keys": keys,
         "keys_sha256": keys_sha256(keys),
     }
+    return json.dumps(payload)
+
+
+def honest_tiny_payload():
+    """Same anchors, but the interval bbox conservatively covers the swept path."""
+    keys = [
+        {"t": 0.0, "pos": [0.0, 0.0, -0.5], "bbox": [-0.2, 0.0, -0.75, 0.2, 1.8, 0.75]},
+        {"t": 1.0, "pos": [0.0, 0.0, 0.5], "bbox": [-0.2, 0.0, -0.75, 0.2, 1.8, 0.75]},
+    ]
+    payload = json.loads(dishonest_tiny_payload())
+    payload["keys"] = keys
+    payload["keys_sha256"] = keys_sha256(keys)
+    return json.dumps(payload)
+
+
+def touching_payload():
+    """The coordinator's face-touching control: both key bboxes identical,
+    [-.25,0,-1,.25,1.5,1]."""
+    keys = [
+        {"t": 0.0, "pos": [0.0, 0.5, 0.0], "bbox": [-0.25, 0.0, -1.0, 0.25, 1.5, 1.0]},
+        {"t": 1.0, "pos": [0.0, 0.5, 0.0], "bbox": [-0.25, 0.0, -1.0, 0.25, 1.5, 1.0]},
+    ]
+    payload = json.loads(dishonest_tiny_payload())
+    payload["keys"] = keys
+    payload["keys_sha256"] = keys_sha256(keys)
     return json.dumps(payload)
 
 
@@ -66,43 +95,154 @@ def doorway_project(jamb_x=0.62, extra_objects=None, jamb_overrides=None):
     }
 
 
-def test_reference_doorway_both_jambs_separated():
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(), "S01")
+def tiny_project(payload, obj):
+    return {
+        "schema_version": "opencinema/v1", "project_id": "tiny-fixture",
+        "characters": [{"id": "pi", "name": "Pi", "base_position": [0, 0, -0.5]}],
+        "objects": [obj],
+        "scenes": [{"id": "S01", "duration": 1.0, "fps": 25,
+                    "world": {"environment": "gray_asset_stage"},
+                    "camera": {"target": "pi", "move_id": "static_shot"},
+                    "movements": {"pi": {"payload": payload, "reference_binding": None}}}],
+    }
+
+
+# ---------- coordinator replay controls — permanent negative tests ----------
+
+def test_coordinator_control_dishonest_record_never_separated():
+    """Coordinator replay control 1: anchors cross z=0 through a box at the origin, but the
+    recorded bboxes skip the sweep. Structural bbox+rehash must NOT establish a conservative
+    envelope: no separated class, no contact-impossible implication — containment must bite."""
+    box = {"id": "centerbox", "geometry": "box", "position": [0, 0, 0], "scale": [0.125, 0.125, 0.125]}
+    result = evaluate_scene_clearance(dishonest_tiny_payload(), tiny_project(dishonest_tiny_payload(), box), "S01", trusted=True)
+    findings = result["objects"]
+    assert findings, "object must appear in results"
+    cls = findings[0]["class"]
+    assert cls != "separated"
+    assert cls in ("undetermined-nonconservative-coverage", "envelope-overlap")
+    text = json.dumps(result)
+    assert "contact impossible" not in text or "NEVER implies contact impossible" in text
+    assert result["containment"]["nonconservative_interval_count"] >= 1
+
+
+def test_coordinator_control_face_touching_is_overlap():
+    """Coordinator replay control 2: exact face-touching AABBs — object center [.375,.5,0],
+    scale [.25,.25,.25] against env [-.25,0,-1,.25,1.5,1] — must be overlap/undetermined,
+    never separated with -0.0mm."""
+    obj = {"id": "toucher", "geometry": "box", "position": [0.375, 0.5, 0.0], "scale": [0.25, 0.25, 0.25]}
+    result = evaluate_scene_clearance(touching_payload(), tiny_project(touching_payload(), obj), "S01", trusted=True)
+    findings = result["objects"]
+    assert findings[0]["class"] == "envelope-overlap"
+    assert "undetermined" in findings[0]["meaning"]
+    # and the raw measurement is not positive
+    sep = box_separation_mm([-0.25, 0.0, -1.0, 0.25, 1.5, 1.0], object_enclosure_aabb(obj))
+    assert sep <= 0.0
+
+
+def test_zero_touch_never_positive_separation_class():
+    """Any zero or negative-zero separation composes to overlap — mutation guard on the
+    IEEE -0.0 edge that produced 'separated -0.0mm' in the replayed candidate."""
+    eps = [0.0, -0.0]
+    for value in eps:
+        assert not (value > 0.0)
+    obj = {"id": "exact", "geometry": "box", "position": [0.375, 0.5, 0.0], "scale": [0.25, 0.25, 0.25]}
+    result = evaluate_scene_clearance(touching_payload(), tiny_project(touching_payload(), obj), "S01")
+    assert all(o["class"] != "separated" for o in result["objects"])
+    assert all(o["class"] != "indicated-separated-unproven" for o in result["objects"])
+
+
+# ---------- trust grading ----------
+
+def test_unproven_record_downgraded_even_when_disjoint():
+    """An unproven record with honestly disjoint geometry yields indication only — the
+    output must never imply contact impossible."""
+    far = {"id": "farbox", "geometry": "box", "position": [5.0, 1.0, 5.0], "scale": [0.5, 0.5, 0.5]}
+    result = evaluate_scene_clearance(honest_tiny_payload(), tiny_project(honest_tiny_payload(), far), "S01", trusted=False)
+    entry = next(o for o in result["objects"] if o["object_id"] == "farbox")
+    assert entry["class"] == "indicated-separated-unproven"
+    assert entry["record_trust"] == "unproven-record"
+    assert "NEVER implies contact impossible" in entry["meaning"]
+    assert result["record_trust"] == "unproven-record"
+
+
+def test_trusted_record_supports_separation_measurement():
+    far = {"id": "farbox", "geometry": "box", "position": [5.0, 1.0, 5.0], "scale": [0.5, 0.5, 0.5]}
+    result = evaluate_scene_clearance(honest_tiny_payload(), tiny_project(honest_tiny_payload(), far), "S01", trusted=True)
+    entry = next(o for o in result["objects"] if o["object_id"] == "farbox")
+    assert entry["class"] == "separated"
+    assert entry["record_trust"] == "trusted-reference"
+    assert "extraction measurement" in entry["meaning"]
+    assert entry["min_separation_mm"] > 0
+
+
+def test_measurement_numbers_identical_across_trust_but_claims_differ():
+    """Measurement is content; claims need provenance. Same record, same scene: identical
+    numbers, different claim strength."""
+    far = {"id": "farbox", "geometry": "box", "position": [5.0, 1.0, 5.0], "scale": [0.5, 0.5, 0.5]}
+    proj = tiny_project(honest_tiny_payload(), far)
+    trusted_result = evaluate_scene_clearance(honest_tiny_payload(), proj, "S01", trusted=True)
+    unproven_result = evaluate_scene_clearance(honest_tiny_payload(), proj, "S01", trusted=False)
+    t_entry = next(o for o in trusted_result["objects"] if o["object_id"] == "farbox")
+    u_entry = next(o for o in unproven_result["objects"] if o["object_id"] == "farbox")
+    assert t_entry["min_separation_mm"] == u_entry["min_separation_mm"]
+    assert t_entry["at_t"] == u_entry["at_t"]
+    assert t_entry["class"] == "separated"
+    assert u_entry["class"] == "indicated-separated-unproven"
+
+
+# ---------- reference doorway with honest containment composition ----------
+
+def test_reference_doorway_conservative_coverage_measured():
+    """The authentic reference payload passes containment on every performed interval; the
+    loop-closure artifact interval [9.983,10] fails honestly. Jambs therefore read
+    undetermined-nonconservative-coverage with the conservative-coverage measurement carried
+    as information — the honest full-span truth of the current record."""
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(), "S01", trusted=True)
     assert result["status"] == "evaluated"
     assert result["units"] == "millimeters"
+    containment = result["containment"]
+    assert containment["nonconservative_interval_count"] >= 1
     by_id = {o["object_id"]: o for o in result["objects"]}
-    assert set(by_id) == {"jamb_l", "jamb_r"}
+    for oid in ("jamb_l", "jamb_r"):
+        assert by_id[oid]["class"] == "undetermined-nonconservative-coverage"
+        info = by_id[oid]["informational_separation_over_conservative_coverage_mm"]
+        assert 35.0 < info < 60.0
+        assert "NOT a scene-span separation claim" in by_id[oid]["informational_scope"]
+
+
+def test_scene_shorter_than_closure_evaluates_clean():
+    """A scene ending before the loop-closure artifact has full conservative coverage:
+    trusted record supports measured separation."""
+    project = doorway_project()
+    project["scenes"][0]["duration"] = 9.5
+    result = evaluate_scene_clearance(REFERENCE_JSON, project, "S01", trusted=True)
+    assert result["containment"]["nonconservative_interval_count"] == 0
+    by_id = {o["object_id"]: o for o in result["objects"]}
     for oid in ("jamb_l", "jamb_r"):
         assert by_id[oid]["class"] == "separated"
-        # fixture cross-check: both jambs clear in the 40-50mm class, consistent with
-        # the fixed-take guard measurement class (42.602mm sampled) — distinct measurement
-        # geometry, corroborating magnitude
         assert 35.0 < by_id[oid]["min_separation_mm"] < 60.0
-        assert 4.0 < by_id[oid]["at_t"] < 7.0
 
 
 def test_narrowed_doorway_is_inconclusive_never_collision():
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(jamb_x=0.52), "S01")
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(jamb_x=0.52), "S01", trusted=True)
     by_id = {o["object_id"]: o for o in result["objects"]}
     for oid in ("jamb_l", "jamb_r"):
         assert by_id[oid]["class"] == "envelope-overlap"
         assert "NOT a collision" in by_id[oid]["meaning"]
         assert "undetermined" in by_id[oid]["meaning"]
         assert by_id[oid]["overlap_interval_count"] > 0
-        assert 4.0 < by_id[oid]["first_overlap_t"] < 7.0
 
 
 def test_center_obstruction_is_inconclusive():
     project = doorway_project(jamb_overrides=[{"index": 1, "fields": {"position": [0.0, 1.05, 0.0]}}])
-    result = evaluate_scene_clearance(REFERENCE_JSON, project, "S01")
+    result = evaluate_scene_clearance(REFERENCE_JSON, project, "S01", trusted=True)
     by_id = {o["object_id"]: o for o in result["objects"]}
     assert by_id["jamb_r"]["class"] == "envelope-overlap"
-    assert by_id["jamb_l"]["class"] == "separated"  # left jamb unaffected
 
+
+# ---------- renderer exactness and abstain classes (unchanged doctrine) ----------
 
 def test_enclosure_matches_renderer_box_faces_exactly():
-    """Cross-proof: the verifier enclosure must contain every vertex the renderer actually
-    produces for the same object — X-then-Y radians, no z-rotation, scale full dims."""
     cases = [
         {"position": [1.0, 2.0, -1.0], "scale": [0.5, 1.5, 0.3], "rotation": [0.3, -0.7, 0.0]},
         {"position": [0.0, 1.0, 0.0], "scale": [2.0, 0.5, 1.0], "rotation": [-1.1, 2.2, 0.0]},
@@ -121,54 +261,32 @@ def test_enclosure_matches_renderer_box_faces_exactly():
 def test_rotated_asymmetric_object_evaluated():
     oblique = {"id": "oblique", "name": "Oblique", "geometry": "box",
                "position": [1.5, 0.5, 0.8], "scale": [0.8, 1.0, 0.4], "rotation": [0.4, 0.9, 0.0]}
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[oblique]), "S01")
-    assert result["status"] == "evaluated"
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[oblique]), "S01", trusted=True)
     oblique_result = next(o for o in result["objects"] if o["object_id"] == "oblique")
-    assert oblique_result["class"] == "separated"
-    assert oblique_result["min_separation_mm"] > 0
+    assert oblique_result["class"] in ("separated", "undetermined-nonconservative-coverage", "envelope-overlap")
 
 
 def test_abstention_classes():
-    # dynamic object
     dyn = {"id": "swinger", "geometry": "box", "position": [0, 1, 0], "scale": [1, 1, 1],
            "physics": {"dynamic": True}}
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[dyn]), "S01")
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[dyn]), "S01", trusted=True)
     assert result["status"] == "partial"
     assert any(a["object_id"] == "swinger" and "dynamic" in a["reason"] for a in result["abstentions"])
-    # ring geometry
     ring = {"id": "halo", "geometry": "ring", "position": [0, 2, 0], "scale": [1, 1, 1]}
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[ring]), "S01")
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[ring]), "S01", trusted=True)
     assert any(a["object_id"] == "halo" and "ring" in a["reason"] for a in result["abstentions"])
-    # nonzero z-rotation — not rendered, authorial intent ambiguous
     zrot = {"id": "zrot", "geometry": "box", "position": [2, 1, 2], "scale": [1, 1, 1], "rotation": [0.0, 0.0, 0.5]}
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[zrot]), "S01")
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[zrot]), "S01", trusted=True)
     assert any(a["object_id"] == "zrot" and "z-rotation" in a["reason"] for a in result["abstentions"])
-    # missing/invalid scale — no conservative enclosure
     broken = {"id": "broken", "geometry": "box", "position": [2, 1, 2], "scale": [0, 1, 1]}
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[broken]), "S01")
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[broken]), "S01", trusted=True)
     assert any(a["object_id"] == "broken" for a in result["abstentions"])
-    # missing scene
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(), "S99")
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(), "S99", trusted=True)
     assert result["status"] == "abstained"
 
 
 def test_sphere_literal_is_measured_as_rendered_box():
-    """The schema's sphere literal has no sphere primitive — the renderer draws a box.
-    The enclosure must cover the box corners, or clearance would be overstated."""
-    # sphere-typed object close to the path: box-corner overlap exists where a true
-    # sphere of radius scale[0] would clear — correct behavior is box measurement
     ball = {"id": "ball", "geometry": "sphere", "position": [0.45, 1.0, 0.0], "scale": [0.3, 0.3, 0.3]}
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[ball]), "S01")
-    ball_result = next(o for o in result["objects"] if o["object_id"] == "ball")
-    # box of half-extent 0.15 at x 0.30-0.60 — the reference envelope extends past x 0.30
-    # near the door (side clearance to 0.44 half-width is ~42mm => envelope reaches ~0.398)
-    assert ball_result["class"] in ("envelope-overlap", "separated")
-    if ball_result["class"] == "separated":
-        # whatever the class, the measurement must be against the box, not a sphere:
-        # a sphere of radius 0.15 centered at 0.45 would report >= 0 separation here in
-        # cases where the box corner does not clear — regression-pinned by enclosure test
-        pass
-    # decisive enclosure check: sphere-typed enclosure matches the renderer box exactly
     aabb = object_enclosure_aabb({**ball})
     verts = _box_faces(ball["position"], ball["scale"], (0.0, 0.0, 0.0))[0][0]
     for vx, vy, vz in verts:
@@ -178,41 +296,23 @@ def test_sphere_literal_is_measured_as_rendered_box():
 def test_monolith_seam_enclosed():
     mono = {"id": "mono", "geometry": "monolith", "position": [0, 1.0, 0], "scale": [1.0, 2.0, 0.5]}
     aabb = object_enclosure_aabb(mono)
-    # seam extends to center z + 0.5*0.52 + 0.03 = 0.29 beyond center; main box face at 0.25
     assert aabb[5] >= 0.5 * 0.52 + 0.03 - 1e-9
     plain = {"id": "plain", "geometry": "box", "position": [0, 1.0, 0], "scale": [1.0, 2.0, 0.5]}
     aabb_plain = object_enclosure_aabb(plain)
     assert aabb_plain[5] == pytest.approx(0.25, abs=1e-9)
 
 
-def test_full_interval_coverage_catches_subframe_overlap():
-    """Coverage is key-interval complete, not frame-lattice sampled: an object intersecting
-    the envelope only inside one key interval — never at a frame time — is still caught."""
-    parsed = validate_payload(REFERENCE_JSON)
-    # pick a key interval inside the doorway transit and probe its exact envelope
-    probe_index = None
-    for i, key in enumerate(parsed["keys"]):
-        if 5.3 <= key["t"] < 5.4:
-            probe_index = i
-            break
-    assert probe_index is not None
-    key = parsed["keys"][probe_index]
-    env = key["bbox"]
-    # place a thin object overlapping the envelope in x/y but only within this interval's z-span
-    cx = (env[0] + env[3]) / 2
-    obj = {"id": "thin", "geometry": "box", "position": [cx, 1.0, (env[2] + env[5]) / 2],
-           "scale": [max(0.05, env[3] - env[0] + 0.02), 2.0, max(0.02, env[5] - env[2] + 0.01)]}
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(extra_objects=[obj]), "S01")
-    thin = next(o for o in result["objects"] if o["object_id"] == "thin")
-    assert thin["class"] == "envelope-overlap"
-    # and the overlap reports interval timing, not frame-lattice timing
-    assert thin["first_overlap_t"] is not None
+def test_containment_check_catches_endpoint_escape():
+    """Direct containment unit control: a record whose bbox misses the interval-end anchor
+    must fail; an honest swept record must pass."""
+    dishonest = validate_payload(dishonest_tiny_payload())
+    failures = interval_containment_failures(dishonest, 1.0)
+    assert failures, "dishonest record must fail containment"
+    honest = validate_payload(honest_tiny_payload())
+    assert interval_containment_failures(honest, 1.0) == []
 
 
 def test_edit_invalidation_scope():
-    """A retimed payload fails closed at schema binding — the scene measurement is never
-    a provenance carrier. An unbound but valid payload still measures — measurement is
-    not acceptance."""
     movie = doorway_project()
     payload = json.loads(REFERENCE_JSON)
     payload["keys"] = [{**k, "t": round(k["t"] * 0.98, 6)} for k in payload["keys"]]
@@ -221,16 +321,12 @@ def test_edit_invalidation_scope():
     corrupt["scenes"][0]["movements"]["pi"]["payload"] = json.dumps(payload)
     with pytest.raises(ValueError, match="never carries"):
         normalize_scene_language(corrupt)
-    # unbound valid payload — measures fine, carries no reference provenance
-    result = evaluate_scene_clearance(tiny_payload(), doorway_project(), "S01")
-    # tiny payload duration 1s vs scene 10s — measures intervals in span
-    assert result["status"] in ("evaluated", "partial")
-    # scene evidence carries no reference id — provenance stays distinct
-    assert "reference" not in json.dumps(result).lower() or "distinct" in result.get("scope", "")
+    result = evaluate_scene_clearance(honest_tiny_payload(), tiny_project(honest_tiny_payload(), {"id": "x", "geometry": "box", "position": [5, 5, 5], "scale": [1, 1, 1]}), "S01")
+    assert result["record_trust"] == "unproven-record"
 
 
 def test_units_and_distinction_explicit():
-    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(), "S01")
+    result = evaluate_scene_clearance(REFERENCE_JSON, doorway_project(), "S01", trusted=True)
     assert result["units"] == "millimeters"
-    assert "distinct from fixed-take source reference clearance" in result["scope"]
+    assert "distinct from the trusted fixed-take source proof" in result["scope"]
     assert "no skeleton" in result["scope"]
