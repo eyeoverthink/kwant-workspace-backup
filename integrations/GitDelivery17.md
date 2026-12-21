@@ -42,3 +42,7 @@ At the time of this source review, Devin A's branch head was `3ab158f815c88ba46c
 The branch's evidence reports **182 passed, four skipped, one deselected**, including 32 adversarial checks; these are Devin's numbers, not a coordinator replay. Source inspection confirms a per-frame localized error count inside an inset comparison crop. Reviewer note: descriptions of "any position" must be restricted to the actually inspected inset crop, after decoding/re-encoding, at observed resolutions. No promise about alterations outside that crop, sub-threshold tampering, or renderer independence. Reconciliation requires manifest refresh for modified inventoried files. No acceptance or merge recorded by this tool.
 
 The direct instructions to Devin A and Devin B were sent in their existing sessions. GPT-5283's additional Git requirement is assigned in Relay; his shared ChatGPT copy is read-only, and the original conversation was not found in the accessible browser account. Existing private examination stays sealed at the prior commit; new branches do not silently invalidate or replace that run.
+
+## Independent candidate replay
+
+The exact four remote blobs were checked against local Git blob hashes in an isolated prior-base checkout; **49 tests passed** (32 atlas adversarial and 17 director regressions). See [the independent replay receipt](Atlas13-r6-CoordinatorReview.json). This is narrow candidate evidence, not a merged-release verdict. Concurrent main advanced to `7001ea8`; combined replay is pending.
