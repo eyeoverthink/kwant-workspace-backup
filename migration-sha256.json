@@ -314,6 +314,7 @@
   "integrations/Companion17-1-evidence.json": "2ca937828ecff29fbebe0ec0fa20a138c98e7eeb4908be4651a0a6f3872b8afa",
   "integrations/Companion17-1.md": "d1462fb87f2617ef6eb513131f51140d6d4b6207588775ddc5b45d4c90056a8c",
   "integrations/Companion17.md": "07c5e933a4447567cc195f3024a7b988ab22a1de1907d3cf8f58da005c4c196f",
+  "integrations/GitDelivery17.md": "8477f103bebb4dc91689aebd27f5f880c3a4fe3ac3885eefb4cc9d2d70b6bbc7",
   "integrations/OpenCinema16-1-evidence.json": "9d5ac8c6683b7070fbf7f88228b4e3fa96fa3e65937b489e92cc869ff25031e3",
   "integrations/OpenCinema16-1.md": "4e19196276f0eb8a8c7e7714e415bc8b64abee21bea117455334339343f38946",
   "integrations/OpenCinema16-2-evidence.json": "1112065c08abfb94a76ab80cdc215d11a298001813526c92ed3d9a5daf92fb5f",
@@ -421,5 +422,7 @@
   "opencinema/tests/test_hardening.py": "9ab53c1bfd568d77d66b6feeb79744fead6b0c5f7c1c07ac9305087b89e99b9a",
   "opencinema/tests/test_opencinema.py": "a1f31a50430234f062f2799a951bf61528dc60fa2ebf3c9c3886745b9e992ee4",
   "opencinema/tests/test_product_assignment.py": "c87133ba65012841bbed1c24f7bee8a33f192dd33dde2d0afd1864cf99a0eb45",
-  "opencinema/tests/test_render_project_revision.py": "beb7c389330e29c370b839e443c5f2257733bdd9d5f7a050138c57aecc5382b3"
+  "opencinema/tests/test_render_project_revision.py": "beb7c389330e29c370b839e443c5f2257733bdd9d5f7a050138c57aecc5382b3",
+  "tools/lane-delivery-gate.mjs": "14040b44632dda7c4d61becb4971c205b144d323718479de4371daf3de979984",
+  "tools/lane-delivery-gate.test.mjs": "337cee8ce35a4252ecc86958d12f4f127553f0aa66dce35be7ff09e71ffe0cc5"
 }
