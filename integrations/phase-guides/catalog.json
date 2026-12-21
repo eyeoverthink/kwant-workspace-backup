@@ -126,6 +126,16 @@
       "source_guide": "integrations/PhaseDocumentation20.md",
       "evidence": "integrations/PhaseDocumentation20-evidence.json",
       "status": "published documentation standard"
+    },
+    {
+      "slug": "atlas-calibration-21",
+      "title": "Atlas Calibration 21 · Multi-scene synthetic noise floor",
+      "source_commit": "c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe",
+      "source_guide": "integrations/AtlasMultisceneCalibration19.md",
+      "evidence": "integrations/AtlasMultisceneCalibration19-evidence.json",
+      "status": "candidate branch; not canonical",
+      "branch": "devin-a/multiscene-calibration-19",
+      "base_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111"
     }
   ]
 }

@@ -20,6 +20,8 @@ The source tree, tests and evidence of every phase are linked to immutable GitHu
 | [Integration 20 — Illustrated, scoped convergence](phase-handoff-20/README.md) | published technical integration; independent release and student acceptance pending | [`1454dd3`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/1454dd37b20677ec8b9224a430785b4a0c45f111) | [Diagram](phase-handoff-20/additions.svg) |
 | [Documentation 20 · Illustrated phase delivery contract](phase-documentation-20/README.md) | published documentation standard | [`9759b31`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/9759b31ca6254b09333d5dbe7d1edde5dfdcb3c0) | [Diagram](phase-documentation-20/additions.svg) |
 
+| [Atlas Calibration 21 · Multi-scene synthetic noise floor](atlas-calibration-21/README.md) | candidate branch; not canonical | [`c8ddf9e`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe) | [Diagram](atlas-calibration-21/additions.svg) |
+
 ## Required handoff for every new phase
 
 - **Git:** Push source, tests, README, diagram and sanitized evidence to the canonical project or the assigned candidate branch. Record repository, branch, exact base and head SHA, compare link, exact ticket/revision and readback. No force pushes or unreviewed main overwrites.
