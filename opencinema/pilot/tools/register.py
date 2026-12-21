@@ -85,6 +85,48 @@ def register(db, folder, brief):
         raise
 
 
+def register_product(db, folder, brief, voice_source):
+    """Append a passed local simulation without claiming a sale or altering past jobs."""
+    from product_plan import validate
+    validate(brief)
+    report=read(folder/'exam-r3.json')
+    for ext,key in (('json','project_sha256'),('mp4','movie_sha256'),('truth.jsonl','truth_sha256')):
+        same(folder/f'commercial-r3.{ext}',report[key])
+    if report['verdict']!='pass' or len(report['checks'])!=8 or not all(v is True for v in report['checks'].values()):
+        raise ValueError('Cannot register a failed product examination')
+    actor='pi'; job=brief['id']; cost=16
+    if brief['budget_credits']<cost:
+        raise ValueError('Simulated job budget exhausted')
+    profile={"id":actor,"name":"Pi","profession":"Commercial director","appearance":"Fedora, warm brown complexion, trimmed goatee",
+             "voice":"Microsoft David Desktop","curriculum":"Creative Academy commercial production",
+             "promotion":"Independent human sign-off pending","mode":"simulation"}
+    offer={"name":"Pi Commercial Studio","listing":"Original product concept commercial","price_credits":40,
+           "fulfillment":"MP4, captions, editable OpenCinema project and one revision","mode":"simulation","sales":0,"currency":"studio credits"}
+    db.executescript(SCHEMA)
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        db.execute("INSERT OR IGNORE INTO profiles VALUES (?,?)",(actor,json.dumps(profile)))
+        db.execute("INSERT OR IGNORE INTO storefront VALUES (?,?)",(actor,json.dumps(offer)))
+        db.execute("INSERT OR IGNORE INTO ledger VALUES (?,?,?)",(actor,"opening",100))
+        old=db.execute("SELECT evidence FROM productions WHERE actor=? AND job=? AND revision=3",(actor,job)).fetchone()
+        if old and json.loads(old[0])!=report:
+            raise ValueError("Job already registered with different evidence")
+        for entry,delta in (("brief",-4),("first-cut",-12)):
+            db.execute("INSERT OR IGNORE INTO ledger VALUES (?,?,?)",(actor,job+":"+entry,delta))
+        if db.execute("SELECT SUM(delta) FROM ledger WHERE actor=?",(actor,)).fetchone()[0]<0:
+            raise ValueError("Insufficient simulated studio credits")
+        db.execute("INSERT OR IGNORE INTO productions VALUES (?,?,?,?,?)",(actor,job,3,report["verdict"],json.dumps(report)))
+        for skill in ("Build a bounded geometry-derived product stage","Challenge rendered framing with missing-product control"):
+            db.execute("INSERT OR IGNORE INTO education VALUES (?,?,?,?)",(actor,skill,"Local technical checks passed; independent examination pending",report["movie_sha256"]))
+        db.execute("INSERT OR IGNORE INTO memory VALUES (?,?,?)",(actor,job+":lesson","Frame presenter and product separately; preserve explicit product geometry and exact brief. Alternate voice does not replace Pi's identity."))
+        db.execute("INSERT OR IGNORE INTO inventory VALUES (?,?,?)",(actor,"product-plan-v2","Data-driven bounded box-part concept stage; local technical candidate"))
+        db.execute("INSERT OR IGNORE INTO inventory VALUES (?,?,?)",(actor,job+":voice",voice_source.get("voice",voice_source["kind"])))
+        db.commit()
+    except BaseException:
+        db.rollback()
+        raise
+
+
 def snapshot(db):
     row = db.execute("SELECT data FROM profiles WHERE id='pi'").fetchone()
     return {

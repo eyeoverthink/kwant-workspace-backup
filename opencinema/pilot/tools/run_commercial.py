@@ -32,7 +32,10 @@ def read(path):
 
 
 def validate_brief(brief):
-    # This is the existing three-shot tasting-box preset, not a general advertiser.
+    if brief.get("schema") == "pi-commercial-brief/2":
+        from product_plan import validate
+        return validate(brief)
+    # This is the historical three-shot tasting-box preset, not a general advertiser.
     if brief.get('simulation') is not True:
         raise ValueError('This preset is a simulated commercial only.')
     for key in ('id','client','product','offer','call_to_action'):
@@ -74,9 +77,14 @@ def verify_container(movie, project):
             'audio_seconds':audio['duration'],'both_start_at_zero':synchronized}
 
 
-def run(brief_path,out,recorded_project=None,history=None,relay_db=None):
+def run(brief_path,out,recorded_project=None,history=None,relay_db=None,alternate_voice=False,continuity_history=None):
     brief_path=Path(brief_path).resolve(); out=Path(out).resolve()
     brief=read(brief_path); validate_brief(brief)
+    new=brief.get("schema")=="pi-commercial-brief/2"
+    if alternate_voice and (not new or recorded_project):
+        raise ValueError("Alternate synthetic voice requires the new recipe and no recorded project.")
+    if continuity_history and (not new or history):
+        raise ValueError("Continuity history is only for a new version 2 job.")
     if history and sha(brief_path)!=sha(ROOT/'pilot/brief.json'):
         raise ValueError('Historical revisions only apply to the exact original coffee brief.')
     if out.exists():
@@ -88,13 +96,19 @@ def run(brief_path,out,recorded_project=None,history=None,relay_db=None):
     if recorded_project:
         recorded_project=Path(recorded_project).resolve()
         command+=['--recorded-project',str(recorded_project)]
+    elif alternate_voice:
+        command+=['--flite']
     subprocess.run(command,check=True,timeout=180)
     voices=read(voices_path)
     atlas=ROOT/'pilot/assets/pi-256.png'
     from opencinema.cypher_contract import PI_REFERENCE_SHA256
     if sha(atlas)!=PI_REFERENCE_SHA256:
         raise ValueError('Pi reference atlas identity mismatch.')
-    project= commercial(brief,voices,asset(atlas,'image/png'),3).model_dump(mode='json')
+    if new:
+        from product_plan import stage
+        project=stage(brief,voices,asset(atlas,'image/png'),3).model_dump(mode='json')
+    else:
+        project=commercial(brief,voices,asset(atlas,'image/png'),3).model_dump(mode='json')
     if not project['validation']['valid']:
         raise ValueError(project['validation']['errors'])
     project_path=out/'commercial-r3.json'; put(project_path,project)
@@ -106,7 +120,7 @@ def run(brief_path,out,recorded_project=None,history=None,relay_db=None):
     report=examine(out,3,brief); put(out/'exam-r3.json',report)
     if report['verdict']!='pass' or not all(report['checks'].values()):
         raise ValueError('Automated examiner requested revision; candidate retained, no registration.')
-    build_academy(out)
+    build_academy(out, product_name=brief['product'] if new else 'each visible carton')
     # Use old cuts only as labelled historical evidence; never pretend they were newly rendered.
     registration={'status':'not-requested','mode':'simulation','sales':0}
     if history:
@@ -121,14 +135,27 @@ def run(brief_path,out,recorded_project=None,history=None,relay_db=None):
         (out/'storefront.html').write_text(storefront(state,out),encoding='utf8')
         registration={'status':'isolated-simulated-replay','historical_revisions':[1,2],'newly_rendered_revision':3,
                       'balance_credits':state['balance_credits'],'sales':0,'promotion':'human review pending'}
+    if new:
+        from register import register_product
+        with sqlite3.connect(out/'pi-business.sqlite3') as db:
+            if continuity_history:
+                register(db,Path(continuity_history).resolve(),read(ROOT/'pilot/brief.json'))
+            register_product(db,out,brief,next(iter(voices.values()))['source'])
+            state=snapshot(db)
+        put(out/'pi-business.json',state)
+        (out/'storefront.html').write_text(storefront(state,out),encoding='utf8')
+        registration={'status':'isolated-simulated-continuity' if continuity_history else 'isolated-simulated-new',
+                      'newly_rendered_revision':3,'balance_credits':state['balance_credits'],
+                      'sales':0,'promotion':'human review pending'}
     tool={'schema':'pi-commercial-tool/1','entrypoint':'opencinema/pilot/tools/run_commercial.py',
-        'recipe':'recipe.json','preset':'coffee-tasting-box','voice_mode':'recorded-project' if recorded_project else 'local-tts',
+        'recipe':'recipe.json','preset':'bounded-product-plan' if new else 'coffee-tasting-box','voice_mode':'recorded-project' if recorded_project else 'local-flite-alternate' if alternate_voice else 'local-tts',
         'reference_project_sha256':sha(recorded_project) if recorded_project else None,
-        'usage':'From the consolidated repository, invoke this entrypoint with --brief <recipe.json> --out <new folder> and an approved --recorded-project or --tts. Requires installed Python/Node/FFmpeg and the repository Character Studio/atlas.',
+        'usage':'From the consolidated repository, invoke this entrypoint with --brief <recipe.json> --out <new folder> and an approved --recorded-project or --tts (version 2 also supports explicit --flite). Requires installed Python/Node/FFmpeg and the repository Character Studio/atlas.',
         'portable_scope':'Configuration + reusable source entrypoint; not a standalone copy of the entire runtime.'}
     put(out/'tool-recipe.json',tool)
     # Preserve executable component identity without copying the raw assets to a release.
     component_files=['pilot/tools/run_commercial.py','pilot/tools/voice.mjs','pilot/tools/produce.py','pilot/tools/examine.py','pilot/tools/academy.py','pilot/tools/register.py','backend/opencinema/render/compositor.py','backend/opencinema/expression.py']
+    if new: component_files += ['pilot/tools/product_plan.py','pilot/tools/product_exam.py']
     put(out/'component.json',{'schema':'pi-commercial-component/1','repo':'eyeoverthink/kwant-workspace-backup',
          'files':{f:sha(ROOT/f) for f in component_files},'atlas_sha256':sha(atlas)})
     gate={'verdict':'hold','reason':'independent lane acceptance pending'}
@@ -138,16 +165,19 @@ def run(brief_path,out,recorded_project=None,history=None,relay_db=None):
     put(out/'convergence.json',gate)
     artifacts=['commercial-r3.mp4','commercial-r3.json','commercial-r3.srt','commercial-r3.truth.jsonl','recipe.json','exam-r3.json','tool-recipe.json','component.json','convergence.json','academy/learner/questions.json','academy/examiner/answers.json']
     artifacts += sorted(str(f.relative_to(out)).replace('\\','/') for f in (out/'academy/learner').glob('*.png'))
-    if history:
+    if history or new:
         artifacts += ['pi-business.json','storefront.html']
+    if new:
+        subprocess.run(['ffmpeg','-v','error','-ss','1','-i',str(movie),'-frames:v','1','-q:v','2',str(out/'commercial-poster.jpg')],check=True)
+        artifacts += ['commercial-poster.jpg']
     if any(not (out/f).is_file() for f in artifacts):
         raise ValueError('Required product or evidence artifact missing.')
-    result={'schema':'pi-commercial-production/1','status':'local-technical-pass-review-pending','simulation':True,'customer_sales':0,
-        'source_kind':'approved-recorded-project' if recorded_project else 'local-tts',
+    result={'schema':'pi-commercial-production/2' if new else 'pi-commercial-production/1','status':'local-technical-pass-review-pending','simulation':True,'customer_sales':0,
+        'source_kind':'approved-recorded-project' if recorded_project else 'local-flite-alternate' if alternate_voice else 'local-tts',
         'voice_sources':{k:v['source'] for k,v in voices.items()},'timing':timing,'exam_passes':sum(report['checks'].values()),
         'exam_total':len(report['checks']),'registration':registration,'gate':gate['verdict'],'apex':'not sent; requires explicit local handoff/readback',
         'asset_manifest':{f:sha(out/f) for f in artifacts},
-        'limits':'Template-specific synthetic product; acoustic viseme estimator; independent review and live service intake pending.'}
+        'limits':('Bounded box-part concept and sampled pixel replay; alternate voice if selected; no physical or sales claims; review pending.' if new else 'Template-specific synthetic product; acoustic viseme estimator; independent review and live service intake pending.')}
     put(out/'production-receipt.json',result)
     return result
 
@@ -155,10 +185,10 @@ def run(brief_path,out,recorded_project=None,history=None,relay_db=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--brief',type=Path,default=ROOT/'pilot/brief.json'); p.add_argument('--out',type=Path,required=True)
-    voice=p.add_mutually_exclusive_group(required=True); voice.add_argument('--recorded-project',type=Path); voice.add_argument('--tts',action='store_true')
-    p.add_argument('--history',type=Path); p.add_argument('--relay-db',type=Path)
+    voice=p.add_mutually_exclusive_group(required=True); voice.add_argument('--recorded-project',type=Path); voice.add_argument('--tts',action='store_true'); voice.add_argument('--flite',action='store_true',help='Explicit alternate offline synthetic voice for version 2 only')
+    p.add_argument('--history',type=Path); p.add_argument('--continuity-history',type=Path); p.add_argument('--relay-db',type=Path)
     a=p.parse_args()
-    print(json.dumps(run(a.brief,a.out,a.recorded_project,a.history,a.relay_db),indent=2))
+    print(json.dumps(run(a.brief,a.out,a.recorded_project,a.history,a.relay_db,a.flite,a.continuity_history),indent=2))
 
 
 if __name__=='__main__': main()

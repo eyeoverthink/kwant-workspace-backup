@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-def build(folder):
+def build(folder, product_name="each visible carton"):
     folder = Path(folder)
     out = folder / "academy"
     learner = out / "learner"
@@ -30,7 +30,7 @@ def build(folder):
                             str(folder / "commercial-r3.mp4"), "-frames:v", "1", str(still)], check=True)
             examples.append({"image": still.name, "questions": [
                 "Is the fedora presenter visible? If so, are the eyes closed?",
-                "Mark the visible bounds of the presenter and each visible carton.",
+                f"Mark the visible bounds of the presenter and {product_name}.",
                 "When an entity is unobservable, answer unknown and explain why."
             ]})
             labels.append({"image": still.name, **row})

@@ -1,0 +1,198 @@
+{
+  "schema": "pi-production-002-evidence/1",
+  "status": "local-technical-pass-independent-review-pending",
+  "base": "ea63ad07e5078319a562c4a6aa9a59698f19cc92",
+  "brief": "fictional Morrowline Studio Arc desk light concept",
+  "brief_sha256": "de1fae4315f557437709db7955fbee63b0abcb6d9154a67672f3f48f12efe645",
+  "movie_sha256": "8ac4c5eb11e48424fe89cd2e31bfae8a756d74621c94f90d01eeb80071afbcd9",
+  "timing": {
+    "frames": 362,
+    "frame_pts_exact": true,
+    "fps": 25,
+    "video_seconds": "14.480000",
+    "audio_seconds": "14.480000",
+    "both_start_at_zero": true
+  },
+  "exam_checks": {
+    "widescreen_mp4_with_audio": true,
+    "duration_12_to_20_seconds": true,
+    "frame_and_audio_timing": true,
+    "audible_track": true,
+    "visible_host_and_speech": true,
+    "visible_product": true,
+    "brand_and_offer": true,
+    "usable_call_to_action": true
+  },
+  "observed": {
+    "frames": 362,
+    "duration_s": 14.48,
+    "audio_rms": 0.1435,
+    "scenes": {
+      "S01": {
+        "frames": 119,
+        "visible_part_frames": {
+          "product-arm": 119,
+          "product-base": 119,
+          "product-panel": 119,
+          "product-upright": 119
+        },
+        "pi_visible_samples": 119,
+        "visible_expressions": [
+          "A2",
+          "A3",
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ]
+      },
+      "S02": {
+        "frames": 104,
+        "visible_part_frames": {
+          "product-arm": 104,
+          "product-base": 104,
+          "product-panel": 104,
+          "product-upright": 104
+        },
+        "pi_visible_samples": 0,
+        "visible_expressions": []
+      },
+      "S03": {
+        "frames": 139,
+        "visible_part_frames": {
+          "product-arm": 139,
+          "product-base": 139,
+          "product-panel": 139,
+          "product-upright": 139
+        },
+        "pi_visible_samples": 139,
+        "visible_expressions": [
+          "A2",
+          "A3",
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ]
+      }
+    },
+    "native_replay_samples": [
+      {
+        "frame": 29,
+        "scene": "S01",
+        "full_mae": 5.529,
+        "title_mae": 5.96,
+        "host_fraction_visible": 1.0
+      },
+      {
+        "frame": 59,
+        "scene": "S01",
+        "full_mae": 5.757,
+        "title_mae": 5.961,
+        "host_fraction_visible": 1.0
+      },
+      {
+        "frame": 89,
+        "scene": "S01",
+        "full_mae": 5.655,
+        "title_mae": 5.961,
+        "host_fraction_visible": 1.0
+      },
+      {
+        "frame": 145,
+        "scene": "S02",
+        "full_mae": 5.741,
+        "title_mae": 5.973,
+        "product_mae": 4.511,
+        "missing_product_mae": 63.396
+      },
+      {
+        "frame": 171,
+        "scene": "S02",
+        "full_mae": 5.632,
+        "title_mae": 5.974,
+        "product_mae": 4.47,
+        "missing_product_mae": 63.361
+      },
+      {
+        "frame": 197,
+        "scene": "S02",
+        "full_mae": 5.396,
+        "title_mae": 5.973,
+        "product_mae": 4.282,
+        "missing_product_mae": 62.937
+      },
+      {
+        "frame": 257,
+        "scene": "S03",
+        "full_mae": 5.765,
+        "title_mae": 5.988,
+        "host_fraction_visible": 1.0,
+        "cta_mae": 6.58,
+        "missing_cta_mae": 13.936
+      },
+      {
+        "frame": 292,
+        "scene": "S03",
+        "full_mae": 5.533,
+        "title_mae": 5.988,
+        "host_fraction_visible": 1.0,
+        "cta_mae": 6.58,
+        "missing_cta_mae": 13.936
+      },
+      {
+        "frame": 327,
+        "scene": "S03",
+        "full_mae": 5.561,
+        "title_mae": 5.988,
+        "host_fraction_visible": 1.0,
+        "cta_mae": 6.58,
+        "missing_cta_mae": 13.936
+      }
+    ],
+    "scope": "9 decoded frames against same software renderer; full truth label coverage, not independent physical or actor evidence"
+  },
+  "voice": "explicit local Flite slt alternate; acoustic visemes, not Pi voice identity or exact phoneme recognition",
+  "tests": {
+    "targeted_python": 101,
+    "voice_node": 4,
+    "real_handoff_negative_controls": [
+      "forged_visibility_after_rehash",
+      "changed_product_after_rehash",
+      "downgraded_recipe_after_rehash"
+    ],
+    "frontend_typecheck": "passed",
+    "frontend_build": "passed with Vite large-chunk advisory"
+  },
+  "tool": {
+    "files": 47,
+    "sha256": "1da66596528a03ff49cc080e94beff624f3500134218d31581f9292182fee66d",
+    "second_generation_byte_match": true,
+    "clean_extraction_movie_byte_match": true
+  },
+  "simulated_continuity": {
+    "opening": 100,
+    "prior_coffee_balance": 72,
+    "new_campaign_cost": 16,
+    "new_balance": 56,
+    "sales": 0
+  },
+  "academy": {
+    "learner_stills": 6,
+    "examiner_answer_key": "separate local folder; not published",
+    "independent_exam": "pending"
+  },
+  "local_intake": {
+    "package_replay": "passed",
+    "live_apex": "blocked by socket permission WinError 10013; no receipt for new movie"
+  },
+  "release_gate": "hold",
+  "scope": "coordinator-authored fictional brief; bounded box-part 3-shot template, not autonomous creative generalization, physical product design validation or real customer acceptance. Native replay sampled 9 frames; original Flow reference pass remains a separate prior review candidate.",
+  "initial_base": "70649c6dc527e98b8946fb664094be489e730d58",
+  "parallel_assignment": {
+    "branch": "integration/pi-assignment-002",
+    "commit": "e7b16f8e9a12833340c646feb720b083ff6f3265",
+    "product": "Morrow Desk Dock Set",
+    "scope": "separate lane; not merged or ledger-combined"
+  }
+}

@@ -74,7 +74,7 @@ def prepare_commercial(receipt_path):
     """
     path = Path(receipt_path)
     receipt = json.loads(path.read_bytes())
-    if (receipt.get("schema") != "pi-commercial-production/1" or
+    if (receipt.get("schema") not in ("pi-commercial-production/1","pi-commercial-production/2") or
         receipt.get("status") != "local-technical-pass-review-pending" or receipt.get("simulation") is not True):
         raise ValueError("Expected a simulated commercial review candidate.")
     manifest = receipt["asset_manifest"]
@@ -106,13 +106,21 @@ def prepare_commercial(receipt_path):
     measured = verify_container(movie, project)
     if measured != timing:
         raise ValueError("Commercial timing receipt differs from actual media.")
+    recipe = json.loads((path.parent / "recipe.json").read_bytes())
+    new = recipe.get("schema") == "pi-commercial-brief/2"
+    if new != (receipt.get("schema") == "pi-commercial-production/2") or new != any(o.get("id","").startswith("product-") for o in project.get("objects",[])):
+        raise ValueError("Product receipt, recipe and editable project version disagree.")
+    if new:
+        from examine import examine
+        if examine(path.parent,3,recipe)!=exam:
+            raise ValueError("Product examination receipt differs from native replay.")
     data = movie.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     if digest != manifest["commercial-r3.mp4"]:
         raise ValueError("Commercial movie changed during validation.")
     return {"kind": "video", "surface": "opencinema", "ext": "mp4",
             "prompt": "Pi commercial / simulated client / review candidate",
-            "provenance": "OpenCinema simulated commercial; sha256=" + digest + "; local technical checks passed; independent acceptance pending; no commercial promotion",
+            "provenance": "OpenCinema simulated commercial; sha256=" + digest + ("; native 9-frame product examination replay passed" if new else "; legacy receipt consistency and container timing only") + "; independent acceptance pending; no commercial promotion",
             "dataBase64": base64.b64encode(data).decode("ascii")}, digest
 
 

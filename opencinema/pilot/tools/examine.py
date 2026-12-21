@@ -21,6 +21,9 @@ def probe(movie):
 
 
 def examine(folder, revision, brief):
+    if brief.get("schema") == "pi-commercial-brief/2":
+        from product_exam import examine_product
+        return examine_product(folder, revision, brief)
     stem = f"commercial-r{revision}"
     project_path = folder / f"{stem}.json"
     movie = folder / f"{stem}.mp4"

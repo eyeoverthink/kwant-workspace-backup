@@ -65,6 +65,10 @@ The [coordinated verification follow-up](integrations/OpenCinema16-1.md) publish
 
 The [provenance convergence follow-up](integrations/OpenCinema16-2.md) pins the exact reviewed Cypher recipe, distinguishes general imports from canonical recipes in the native UI and receipts, and hardens the existing gait payload metadata. Independent production acceptance is still pending.
 
+### Pi Commercial Studio — Assignment 002
+
+The native project now accepts bounded data-driven product plans beyond the coffee preset. The fictional Arc desk light campaign has a reproducible local technical pass and a portable recursively exporting production tool. This is a complementary product-tool benchmark, not a replacement for the separate Morrow Desk Dock Set commission in review. See the [Assignment 002 guide](integrations/PiProduction002.md) and [sanitized evidence](integrations/PiProduction002-evidence.json). Independent examination, live intake and real-world acceptance remain pending.
+
 ### Apex voice cypher
 
 From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179](http://127.0.0.1:5179/cypher/). This directory contains the Apex code and assets used by the avatar and voice pipeline. The optional MCP renderer needs `npm ci` and `npx playwright install chromium` from **apex-studio/fraymus**. See the [Apex voice guide](apex-studio/fraymus/README.md) and the [original integration patch](integrations/apex-voice-cypher.patch).
