@@ -1,36 +1,45 @@
 # Clearance Renderer 19 · Native-motion correction
 
-**Status:** Published; independent acceptance pending.  
-**Source:** [Pinned commit `084450d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2) · [Technical guide and reproduction](https://github.com/eyeoverthink/kwant-workspace-backup/blob/084450d9da1d7bec7168de5f0fa17e1a172252a2/integrations/PiClearanceRenderer19.md) · [Structured evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/084450d9da1d7bec7168de5f0fa17e1a172252a2/integrations/PiClearanceRenderer19-evidence.json)
+**Status:** published; independent acceptance pending.  
+**Source:** [Exact source commit `084450d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2) · [Technical guide](https://github.com/eyeoverthink/kwant-workspace-backup/blob/084450d9da1d7bec7168de5f0fa17e1a172252a2/integrations/PiClearanceRenderer19.md) · [Recorded evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/084450d9da1d7bec7168de5f0fa17e1a172252a2/integrations/PiClearanceRenderer19-evidence.json)
 
-![Static flag alone → Native bob or rounding → Abstain or bound](additions.svg)
+![Raw static flag → Native bob / rounded pose → Abstain or bound. 10 mm false separation → 90 mm AABB overlap.](additions.svg)
 
-*Explanatory workflow diagram; not a screenshot or independent test artifact.*
+*Explanatory diagram of the phase additions; figures are recorded at the pinned revision, not a live screenshot.*
+
+## Before this phase
+
+A non-dynamic box can still bob in renderer simulation, yielding a false separation report when evaluated from raw project position.
 
 ## What changed
 
-A box marked non-dynamic can still bob. The verifier abstains when renderer motion or object identity prevents conservative evaluation, and uses native rounding for supported static objects.
+- Abstain on explicit/default bobbing, missing/duplicate IDs and invalid renderer state; supported static enclosure uses native rounded transforms.
+- Exact registry trust check in the helper blocks a synthetic payload from being promoted by a caller's trusted flag.
+- Five independent regression controls retain exact reference and loop-closure boundaries.
 
-## Evidence at this pin
+## Reproduce and verify
 
-A regression case previously reported 10 mm separation; at 0.3 s the renderer enclosure overlapped the gait record. The pinned report records 113 focused checks and five new controls. These are published run records, not fresh test runs by the documentation reviewer.
+Follow the pinned technical guide to prepare the local Python/Node/FFmpeg dependencies. Review or check out the exact source commit in a separate disposable worktree before running these commands. From the repository root (when the block changes directory, subsequent commands are relative to that folder):
 
-## How to reproduce
-
-From `opencinema`:
-
-```powershell
+```sh
+cd opencinema
 python -m pytest -q tests/test_scene_clearance.py tests/test_convergence_safeguards.py tests/test_atlas_adversarial.py tests/test_gait_tracks.py tests/test_director_graduation.py tests/test_graduation_replay.py
 ```
 
-The five controls challenge direct trust, explicit/default bobbing, rounding to face-touch and duplicate IDs. For the measured bobbing counterexample, the old 10 mm gap becomes a signed AABB overlap of 90 mm at 0.3 s; current evaluation abstains. Overlap never means proven collision.
+Use a fresh ignored output directory and no public upload or live endpoint unless separately approved. On historical pins interpret results at that pin; later source can have evolved interfaces and assertions.
+
+## Evidence at this pin
+
+113 targeted tests, 441 manifest files and 5/5 changed GitHub blobs verified. At t=0.3 s signed enclosure gap was −90 mm despite previous 10 mm separation. Five new controls passed.
+
+These are recorded technical or lane results, not fresh execution by the documentation reviewer. Read the pinned evidence for additional test scope and skips.
 
 ## What this does not prove
 
-Overlap is undetermined physical contact, not a collision. No continuous or skeletal clearance, independent acceptance, live Apex, or graduation claimed.
+Overlap is undetermined physical contact, never proof of collision. No continuous/skeletal clearance, live Apex, graduation or independent acceptance.
 
 ## Review next
 
-Re-run the pinned renderer-state controls and compare them with the prior technical result. Keep the sealed examination unchanged.
+Devin B / PiSceneClearance17 r5 returned for independent replay.
 
 [Return to the phase index](../README.md)

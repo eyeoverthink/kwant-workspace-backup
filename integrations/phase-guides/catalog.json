@@ -1,0 +1,131 @@
+{
+  "schema": "kwant/illustrated-phase-guides/1",
+  "phases": [
+    {
+      "slug": "native-integration-13-14",
+      "title": "OpenCinema 13–14 · Native Cypher and convergence",
+      "source_commit": "b01e94b34ba33536d2083580e4015f227277e87d",
+      "source_guide": "integrations/OpenCinema13-14.md",
+      "evidence": "integrations/OpenCinema13-14.md",
+      "status": "published technical integration; historical"
+    },
+    {
+      "slug": "commercial-studio-15",
+      "title": "Pi Commercial Studio 15 · Native reproducible factory",
+      "source_commit": "76379fdb01ac185caea5a08deb492eba910281d3",
+      "source_guide": "opencinema/pilot/COMMERCIAL15.md",
+      "evidence": "integrations/PiCommercial15-evidence.json",
+      "status": "published technical control; historical"
+    },
+    {
+      "slug": "opencinema-16",
+      "title": "OpenCinema 16 · Atlas and root-motion convergence",
+      "source_commit": "d402c871f99e8ed8294b2a87f995f04505272b6b",
+      "source_guide": "integrations/OpenCinema16.md",
+      "evidence": "integrations/OpenCinema16-evidence.json",
+      "status": "published candidate; historical"
+    },
+    {
+      "slug": "opencinema-16-1",
+      "title": "OpenCinema 16.1 · Reproducible reference evidence",
+      "source_commit": "70649c6dc527e98b8946fb664094be489e730d58",
+      "source_guide": "integrations/OpenCinema16-1.md",
+      "evidence": "integrations/OpenCinema16-1-evidence.json",
+      "status": "published candidate; historical"
+    },
+    {
+      "slug": "opencinema-16-2",
+      "title": "OpenCinema 16.2 · Exact recipe and payload provenance",
+      "source_commit": "ea63ad07e5078319a562c4a6aa9a59698f19cc92",
+      "source_guide": "integrations/OpenCinema16-2.md",
+      "evidence": "integrations/OpenCinema16-2-evidence.json",
+      "status": "published candidate; historical"
+    },
+    {
+      "slug": "production-002",
+      "title": "Production 002 · Reusable commercial factory",
+      "source_commit": "9c24a01d2ce3295c28b3644990346f93f803461e",
+      "source_guide": "integrations/PiProduction002.md",
+      "evidence": "integrations/PiProduction002-evidence.json",
+      "status": "published technical control"
+    },
+    {
+      "slug": "companion-17",
+      "title": "Companion 17 · Revision-aware preview and export",
+      "source_commit": "bbaff4ab0f8ea9698bc703873f790f39753eab81",
+      "source_guide": "integrations/Companion17.md",
+      "evidence": "integrations/Companion17.md",
+      "status": "published; live acceptance pending"
+    },
+    {
+      "slug": "companion-17-1",
+      "title": "Companion 17.1 · Revision-bound exports",
+      "source_commit": "bc0702c7859053d72d96ef0706fe0794c483a4fa",
+      "source_guide": "integrations/Companion17-1.md",
+      "evidence": "integrations/Companion17-1-evidence.json",
+      "status": "published; live UI review pending"
+    },
+    {
+      "slug": "director-graduation-03",
+      "title": "Director Graduation 03 · Blinded workflow",
+      "source_commit": "7001ea88e6e5a8f2bcc80f157cbd048a6840bce5",
+      "source_guide": "integrations/PiDirectorGraduation03.md",
+      "evidence": "integrations/PiDirectorGraduation03-replay-evidence.json",
+      "status": "published controller; student result pending"
+    },
+    {
+      "slug": "convergence-18",
+      "title": "Convergence 18 · Reviewed technical lanes",
+      "source_commit": "66e6b4c0f36e9e2ed0f9a097a7fdb5938d84f03e",
+      "source_guide": "integrations/PiConvergence18.md",
+      "evidence": "integrations/PiConvergence18-evidence.json",
+      "status": "published technical integration"
+    },
+    {
+      "slug": "localized-replay-18",
+      "title": "Atlas Graduation Replay 18 · Localized replay candidate",
+      "source_commit": "bf412d6e615367aed0a53f02ad4d2df4bf13eabf",
+      "source_guide": "integrations/AtlasGraduationReplay18.md",
+      "evidence": "integrations/AtlasGraduationReplay18-evidence.json",
+      "status": "integrated optional synthetic module; sealed exam unchanged",
+      "branch": "devin-a/graduation-localized-18",
+      "base_commit": "66e6b4c0f36e9e2ed0f9a097a7fdb5938d84f03e",
+      "integration_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111"
+    },
+    {
+      "slug": "gait-loop-18",
+      "title": "Gait Loop Transition 18 · Loop evidence candidate",
+      "source_commit": "3663cefea66bc0c92b2501a297e1720532d3b08f",
+      "source_guide": "integrations/GaitLoopTransition18.md",
+      "evidence": "integrations/GaitLoopTransition18-evidence.json",
+      "status": "integrated diagnostic evidence; continuous clearance undetermined",
+      "branch": "devin-b/gait-loop-18",
+      "base_commit": "66e6b4c0f36e9e2ed0f9a097a7fdb5938d84f03e",
+      "integration_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111"
+    },
+    {
+      "slug": "clearance-renderer-19",
+      "title": "Clearance Renderer 19 · Native-motion correction",
+      "source_commit": "084450d9da1d7bec7168de5f0fa17e1a172252a2",
+      "source_guide": "integrations/PiClearanceRenderer19.md",
+      "evidence": "integrations/PiClearanceRenderer19-evidence.json",
+      "status": "published; independent acceptance pending"
+    },
+    {
+      "slug": "phase-handoff-20",
+      "title": "Integration 20 — Illustrated, scoped convergence",
+      "source_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111",
+      "source_guide": "integrations/phase-guides/phase-handoff-20/README.md",
+      "evidence": "integrations/PiPhaseHandoff20-evidence.json",
+      "status": "published technical integration; independent release and student acceptance pending"
+    },
+    {
+      "slug": "phase-documentation-20",
+      "title": "Documentation 20 · Illustrated phase delivery contract",
+      "source_commit": "9759b31ca6254b09333d5dbe7d1edde5dfdcb3c0",
+      "source_guide": "integrations/PhaseDocumentation20.md",
+      "evidence": "integrations/PhaseDocumentation20-evidence.json",
+      "status": "published documentation standard"
+    }
+  ]
+}

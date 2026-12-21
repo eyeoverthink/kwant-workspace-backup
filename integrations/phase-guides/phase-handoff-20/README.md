@@ -1,11 +1,17 @@
 # Integration 20 — Illustrated, scoped convergence
 
-**Status:** Technical integration; independent release and student graduation acceptance pending.  
-**Source:** Base [Integration 19 `084450d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2), exact reviewed [atlas `bf412d6`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/bf412d6e615367aed0a53f02ad4d2df4bf13eabf), [gait `3663cef`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/3663cefea66bc0c92b2501a297e1720532d3b08f) and [illustrated guide source `b7d1080`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/b7d1080dc1d8ad03b6008e67021b10731ed7037a). See the [combined evidence](../../PiPhaseHandoff20-evidence.json).
+**Status:** published technical integration; independent release and student acceptance pending.  
+**Source:** [Exact integrated commit `1454dd3`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/1454dd37b20677ec8b9224a430785b4a0c45f111) · [Technical guide](https://github.com/eyeoverthink/kwant-workspace-backup/blob/1454dd37b20677ec8b9224a430785b4a0c45f111/integrations/phase-guides/phase-handoff-20/README.md) · [Recorded evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/1454dd37b20677ec8b9224a430785b4a0c45f111/integrations/PiPhaseHandoff20-evidence.json)
+
+**Original delivery pins:** Base [Integration 19 `084450d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2), exact reviewed [atlas `bf412d6`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/bf412d6e615367aed0a53f02ad4d2df4bf13eabf), [gait `3663cef`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/3663cefea66bc0c92b2501a297e1720532d3b08f) and [illustrated guide source `b7d1080`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/b7d1080dc1d8ad03b6008e67021b10731ed7037a). See the [combined evidence](../../PiPhaseHandoff20-evidence.json).
 
 ![Two separated evidence lanes: exact 8 by 8 pixel windows and loop-frame sampling; neither promotes the sealed graduation.](additions.svg)
 
 *Explanatory visualization. The noise and attack counts refer to the lane's synthetic calibration, and the sampling numbers refer to the permitted reference take. This is not a screenshot or a new physical measurement.*
+
+## Before this phase
+
+The two optional diagnostics and phase guides were delivered on separate candidate branches; neither had been integrated into the corrected native renderer-state base.
 
 ## What changed
 
@@ -25,7 +31,7 @@ The Atlas module thresholds mean absolute RGB error at 45 and refuses where an 8
 - The 29 fetched candidate, base-delta and documentation files matched their GitHub Git blob hashes before integration edits. The source examination files and permitted reference remain unchanged.
 - Phase-guide validation is an offline structural check for indexed documentation, not proof of Git remote publication or evidence authenticity. The canonical release manifest is refreshed after all additions.
 
-## How to reproduce
+## Reproduce and verify
 
 Use the existing project's Python requirements and FFmpeg/ffprobe. From `opencinema`:
 
