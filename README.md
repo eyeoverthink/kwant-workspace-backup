@@ -49,6 +49,10 @@ The actual OpenCinema source now imports validated Flow Cypher bundles as editab
 
 From `opencinema`, run `node --no-warnings --test tests/convergence_gate.test.cjs`. Use the actual local Relay DB path for a read-only snapshot; no Relay data is bundled. This repository is the canonical project destination for these source changes. Live Apex intake, complete cross-lane integration, and human commercial acceptance remain pending.
 
+### Pi Commercial Studio 15
+
+Rebuild the original 16-second Pi commercial directly from the brief, authorized recordings and native OpenCinema compositor. The [reproduction and local Apex handoff guide](opencinema/pilot/COMMERCIAL15.md) and [measured release evidence](integrations/PiCommercial15-evidence.json) document the exact review boundary. The archived commercial matches both fresh builds byte-for-byte. Independent acceptance and live intake remain pending.
+
 ### Apex voice cypher
 
 From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179](http://127.0.0.1:5179/cypher/). This directory contains the Apex code and assets used by the avatar and voice pipeline. The optional MCP renderer needs `npm ci` and `npx playwright install chromium` from **apex-studio/fraymus**. See the [Apex voice guide](apex-studio/fraymus/README.md) and the [original integration patch](integrations/apex-voice-cypher.patch).

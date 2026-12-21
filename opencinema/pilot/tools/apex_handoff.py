@@ -35,6 +35,60 @@ def prepare(report_path):
             "dataBase64": base64.b64encode(data).decode("ascii")}, digest
 
 
+COMMERCIAL_CHECKS = {"widescreen_mp4_with_audio", "duration_12_to_20_seconds", "frame_and_audio_timing",
+                     "audible_track", "visible_host_and_speech", "visible_product", "brand_and_offer",
+                     "usable_call_to_action"}
+
+
+def prepare_commercial(receipt_path):
+    """Validate local product and examiner bindings before any local library action.
+
+    Hash agreement is consistency, not independent acceptance or identity provenance.
+    """
+    path = Path(receipt_path)
+    receipt = json.loads(path.read_bytes())
+    if (receipt.get("schema") != "pi-commercial-production/1" or
+        receipt.get("status") != "local-technical-pass-review-pending" or receipt.get("simulation") is not True):
+        raise ValueError("Expected a simulated commercial review candidate.")
+    manifest = receipt["asset_manifest"]
+    required = {"commercial-r3.mp4", "commercial-r3.json", "commercial-r3.srt", "commercial-r3.truth.jsonl",
+                "recipe.json", "exam-r3.json", "tool-recipe.json", "component.json"}
+    if not required <= manifest.keys():
+        raise ValueError("Incomplete production manifest.")
+    for name in required:
+        f = path.parent / name
+        if not f.is_file() or f.stat().st_size > 64_000_000:
+            raise ValueError(f"Missing or oversized commercial asset: {name}")
+        if hashlib.sha256(f.read_bytes()).hexdigest() != manifest[name]:
+            raise ValueError(f"Commercial asset hash mismatch: {name}")
+    exam = json.loads((path.parent / "exam-r3.json").read_bytes())
+    checks = exam.get("checks", {})
+    if (exam.get("verdict") != "pass" or set(checks) != COMMERCIAL_CHECKS or
+        any(v is not True for v in checks.values()) or receipt.get("exam_total") != 8 or receipt.get("exam_passes") != 8):
+        raise ValueError("Commercial examination incomplete or failed.")
+    for key, name in (("movie_sha256", "commercial-r3.mp4"), ("project_sha256", "commercial-r3.json"),
+                      ("truth_sha256", "commercial-r3.truth.jsonl")):
+        if exam.get(key) != manifest[name]:
+            raise ValueError("Commercial examination binding mismatch.")
+    timing = receipt.get("timing", {})
+    if timing.get("frame_pts_exact") is not True or timing.get("both_start_at_zero") is not True:
+        raise ValueError("Commercial timing gate did not pass.")
+    from run_commercial import verify_container
+    movie = path.parent / "commercial-r3.mp4"
+    project = json.loads((path.parent / "commercial-r3.json").read_bytes())
+    measured = verify_container(movie, project)
+    if measured != timing:
+        raise ValueError("Commercial timing receipt differs from actual media.")
+    data = movie.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != manifest["commercial-r3.mp4"]:
+        raise ValueError("Commercial movie changed during validation.")
+    return {"kind": "video", "surface": "opencinema", "ext": "mp4",
+            "prompt": "Pi commercial / simulated client / review candidate",
+            "provenance": "OpenCinema simulated commercial; sha256=" + digest + "; local technical checks passed; independent acceptance pending; no commercial promotion",
+            "dataBase64": base64.b64encode(data).decode("ascii")}, digest
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         raise ValueError("Apex Library must not redirect the upload.")
@@ -67,8 +121,9 @@ def main():
     p.add_argument("report", type=Path)
     p.add_argument("--apex", default="http://127.0.0.1:5189")
     p.add_argument("--send", action="store_true")
+    p.add_argument("--commercial", action="store_true", help="Validate a commercial production receipt instead of a Cypher rehearsal report.")
     a = p.parse_args()
-    payload, digest = prepare(a.report)
+    payload, digest = (prepare_commercial if a.commercial else prepare)(a.report)
     if a.send:
         result = submit(payload, digest, a.apex)
     else:

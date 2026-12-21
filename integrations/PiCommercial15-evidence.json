@@ -1,0 +1,27 @@
+{
+  "schema": "pi-commercial-production/1",
+  "status": "local-technical-pass-review-pending",
+  "simulation": true,
+  "source_kind": "approved-recorded-project",
+  "timing": {
+    "frames": 401,
+    "frame_pts_exact": true,
+    "fps": 25,
+    "video_seconds": "16.040000",
+    "audio_seconds": "16.040000",
+    "both_start_at_zero": true
+  },
+  "exam_passes": 8,
+  "exam_total": 8,
+  "gate": "hold",
+  "limits": "Template-specific synthetic product; acoustic viseme estimator; independent review and live service intake pending.",
+  "movie_sha256": "1b80807f2527aa2d28c67d9dd42d31bca075bf2b2453554ef971adba6b4eda5d",
+  "project_sha256": "9dabf72a8493ecff20f5a4339d645158bf62f3f3e36cdc67da135ea0d778c4dc",
+  "archive_movie_byte_match": true,
+  "repeat_render_byte_match": true,
+  "academy_stills": 6,
+  "simulated_balance_credits": 72,
+  "sales": 0,
+  "local_handoff": "receipt validation passed; live local intake not confirmed",
+  "independent_review": "pending"
+}
