@@ -12,6 +12,7 @@ An illustrated index of public, pinned phase evidence. A candidate ref, a publis
 | [Gait Loop Transition 18 · Loop evidence candidate](gait-loop-18/README.md) | Integrated evidence; continuous clearance undetermined | [`3663cef`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/3663cefea66bc0c92b2501a297e1720532d3b08f) |
 | [Clearance Renderer 19 · Native-motion correction](clearance-renderer-19/README.md) | Published; independent acceptance pending | [`084450d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2) |
 | [Phase Handoff 20 · Illustrated convergence and verification](phase-handoff-20/README.md) | Technical integration; independent acceptance pending | [`084450d` parent](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2) |
+| [Clearance Clipspan 20 · Clip-boundary span correction](clearance-clipspan-20/README.md) | Candidate branch; independent review pending | [`a2f8a0d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/a2f8a0d73da4cc44a9bb527e458e9ea9789846f1) |
 
 ## Required handoff for every new phase
 
