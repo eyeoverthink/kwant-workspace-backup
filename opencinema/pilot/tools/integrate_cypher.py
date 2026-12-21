@@ -30,7 +30,7 @@ def main():
     os.environ["OPENCINEMA_EXPORTS_DIR"] = str(out)
     from main import api_parse_scene, api_import_cypher, api_get_project, api_render_mp4, RenderRequest
     original = json.loads(a.project.read_bytes())
-    recipe = a.bundle.read_text(encoding="utf-8")
+    recipe = a.bundle.read_bytes().decode("utf-8")
     parsed = validate_source(recipe)
 
     original_saved = api_parse_scene(original)["project"]
@@ -44,6 +44,8 @@ def main():
     binding = new["scenes"][-1]["expressions"]["pi"]["reference_binding"]
     assert binding["source_sha256"] == sha256(recipe.encode()).hexdigest()
     assert binding["source_json"] == recipe
+    assert binding["trusted_reference"] == parsed["trusted_reference"]
+    assert imported["timing"]["trusted_reference"] == parsed["trusted_reference"]
     assert new["scenes"][-1]["voice_wav"] is None
     broken = json.loads(recipe)
     broken["sprite_manifest"]["cells"]["A1"]["label"] = "wrong expression"

@@ -61,6 +61,10 @@ The actual OpenCinema source now includes the two audited Cypher and gait adapte
 
 The [coordinated verification follow-up](integrations/OpenCinema16-1.md) publishes the owner-authorized derived gait fixture, replays native pixel evidence before Apex handoff, and records the expanded cross-platform regression results. The original commercial, source GLB, live Relay state, and independent acceptance boundary are unchanged.
 
+### OpenCinema Integration 16.2
+
+The [provenance convergence follow-up](integrations/OpenCinema16-2.md) pins the exact reviewed Cypher recipe, distinguishes general imports from canonical recipes in the native UI and receipts, and hardens the existing gait payload metadata. Independent production acceptance is still pending.
+
 ### Apex voice cypher
 
 From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179](http://127.0.0.1:5179/cypher/). This directory contains the Apex code and assets used by the avatar and voice pipeline. The optional MCP renderer needs `npm ci` and `npx playwright install chromium` from **apex-studio/fraymus**. See the [Apex voice guide](apex-studio/fraymus/README.md) and the [original integration patch](integrations/apex-voice-cypher.patch).

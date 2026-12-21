@@ -1,7 +1,7 @@
 """Append a Cypher reference rehearsal to a copy of the real OpenCinema project."""
 from uuid import uuid4
 
-from .cypher_contract import PI_REFERENCE_SHA256, ReferenceBinding, sha256, timing_report, validate_source
+from .cypher_contract import PI_REFERENCE_SHA256, ReferenceBinding, sha256, timing_report, validate_source, trusted_reference_for
 from .expression import decode_embedded
 from .schema import normalize_scene_language
 
@@ -30,6 +30,7 @@ def append_cypher_scene(raw, source_json, actor_id):
     binding = ReferenceBinding(
         actor_id=actor_id, scene_id=scene_id, reference_atlas_sha256=PI_REFERENCE_SHA256,
         source_sha256=sha256(source_json.encode("utf-8")), source_json=source_json,
+        trusted_reference=trusted_reference_for(source_json),
     )
     template = original.scenes[-1]
     project["scenes"].append({

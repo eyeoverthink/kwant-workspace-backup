@@ -111,6 +111,7 @@ export interface SceneSpec {
   expressions?: Record<string, { cypher: string; reference_binding?: {
       schema_version: 'opencinema/cypher-reference/1';
       source_sha256: string;
+      trusted_reference?: 'fraymus-pi-cypher12-reference/1' | null;
       source_atlas: 'not-carried';
       source_audio: 'not-carried';
       speech_alignment: 'unverified';

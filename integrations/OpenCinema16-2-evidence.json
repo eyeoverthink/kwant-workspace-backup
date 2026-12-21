@@ -1,0 +1,147 @@
+{
+  "schema": "opencinema-integration-evidence/1",
+  "status": "coordinator-local-review-candidate",
+  "base_remote": "70649c6dc527e98b8946fb664094be489e730d58",
+  "atlas_lane": {
+    "fleet_commit": "2ed707c7647da20b965df7d0607cce53d83a33ba",
+    "lane_commit": "10fd3c90eee8d9c134bec333722caacbe1b4df38",
+    "restored_patch_sha256": "5549f53a7abc9e464fb9732e032a57d32f008f9804d6eef526e102324b52f7bd",
+    "note": "Restored line endings to advertised hash and applied contract/import only, retaining existing strengthened verifier and tests. Corrected machine-specific fixture path and ensured coherent test changes reach the trust root."
+  },
+  "gait_lane": {
+    "relay_offer_revision": 6,
+    "challenge_script_local_sha256": "1f3c11e7b9e591c51494421099f620a082603b0dd2afc01f73ea25442ed6cc1c",
+    "challenge_replay_passed": 19,
+    "challenge_replay_total": 19,
+    "descriptive_suffix_retains_pin": false,
+    "extra_approval_fields": "rejected",
+    "pinned_fixture_sha256": "8bd6aeee928026d274a3ae1fdc4ba0222075a0621f5d6fbd87c09414b9f47942",
+    "canonical_payload_record_sha256": "447d32e922c747ef38805a6374752a9889f858005fdebaa9ed3e04bb7259898d",
+    "source_clearance_scope": "fixed-take only, not current scene"
+  },
+  "tests": {
+    "targeted_python_passed": 98,
+    "node_passed": 18,
+    "typecheck": "passed",
+    "frontend_build": "passed (bundle-size warning)",
+    "broader_python": "stopped after existing Blender sandbox test; default temp access also prevented initial run; no full-suite pass",
+    "runtime": "Windows CPython 3.14.9 with local compatible cached wheels"
+  },
+  "native_reference": {
+    "input_recipe_sha256": "7d46c58d9245297d1346ecdc40df50512bfbad47d80435154a4e45dd76840d2d",
+    "rest_handlers_in_process": "passed",
+    "stdio_mcp_subprocess": "passed",
+    "original_unchanged": true,
+    "bad_semantic_mapping": "rejected",
+    "timing": {
+      "trusted_reference": "fraymus-pi-cypher12-reference/1",
+      "recipe_provenance": "exact-reviewed-recipe",
+      "fps": 25,
+      "scene_start_ms": 16040,
+      "cue_count": 17,
+      "duration_ms": 3660,
+      "off_grid_boundaries_ms": [
+        500,
+        650,
+        710,
+        970,
+        1130,
+        1370,
+        1730,
+        1910,
+        2170,
+        2430,
+        2730,
+        2870,
+        3020,
+        3660
+      ],
+      "unsampled_cue_indices": [],
+      "exact_frame_boundaries": false,
+      "zero_vision": "missing",
+      "source_atlas": "not-carried",
+      "source_audio": "not-carried",
+      "speech_alignment": "unverified"
+    },
+    "render": {
+      "truth_sha256": "2f423a188b180ac3b1b96da4a2575402321bac231267c52a9ef08c1ad275b1cf",
+      "project_sha256": "cb32ec1e64eb8cbca78aab66b368cfc2cad66be43e2ae035745d58e6b2b8cc21",
+      "frames": 493,
+      "frame_pts": "exact at native fps",
+      "duration_s": "19.720000",
+      "reference_sample_checks": 92,
+      "reference_visible": 92,
+      "movie_sha256": "2123fee22eff7969dc7e5c0c3b87f96f3ffabbfb6e099f7aceee53cf4257e13f",
+      "scope": "native sampled expression selection, timing and bounded decoded pixel verification; no source-actor or phoneme claim",
+      "reference_evidence": {
+        "scope": "complete single Pi reference rehearsal; bounded comparison against a maximally different challenger; no source identity, unique-cell discrimination, speech or capture proof",
+        "status": "complete-reference-pixel-coverage",
+        "container": {
+          "fps": "25",
+          "frames": 493,
+          "duration_s": "493/25",
+          "pts": "exact"
+        },
+        "timing": {
+          "trusted_reference": "fraymus-pi-cypher12-reference/1",
+          "recipe_provenance": "exact-reviewed-recipe",
+          "fps": 25,
+          "scene_start_ms": 16040,
+          "cue_count": 17,
+          "duration_ms": 3660,
+          "off_grid_boundaries_ms": [
+            500,
+            650,
+            710,
+            970,
+            1130,
+            1370,
+            1730,
+            1910,
+            2170,
+            2430,
+            2730,
+            2870,
+            3020,
+            3660
+          ],
+          "unsampled_cue_indices": [],
+          "exact_frame_boundaries": false,
+          "zero_vision": "missing",
+          "source_atlas": "not-carried",
+          "source_audio": "not-carried",
+          "speech_alignment": "unverified"
+        },
+        "reference_sample_checks": 92,
+        "reference_visible": 92,
+        "pixel_checked_frames": 92,
+        "pixel_verified_frames": 92,
+        "pixel_error_max": 6.25,
+        "pixel_error_median": 5.557,
+        "pixel_separation_min": 2.165,
+        "used_cells": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "C1",
+          "C2",
+          "C3",
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ]
+      }
+    },
+    "apex": "ready-local-only; receipt replayed; no upload"
+  },
+  "limits": [
+    "reviewer acceptance of combined latest revision pending",
+    "no raw motion GLB or generated rehearsal media published",
+    "no live Apex intake, live Ollama or browser behavior validated",
+    "no new physical-force, continuous headroom, collision or skeletal claim"
+  ]
+}

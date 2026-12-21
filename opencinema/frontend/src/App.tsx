@@ -136,7 +136,8 @@ export function App() {
       setSelectedIdx(index);
       setCurrentTimeS(result.project.scenes[index].start_s);
       const t = result.timing;
-      setNotice(`Imported ${t.cue_count} cues (${t.duration_ms} ms) into a new project copy. ${t.off_grid_boundaries_ms.length} boundaries are off the ${t.fps} fps frame grid; ${t.unsampled_cue_indices.length} cues have no rendered frame sample. Source speech is unverified.`);
+      const recipe = t.trusted_reference ? " Exact reviewed recipe; local rehearsal only." : " General recipe; no canonical provenance.";
+      setNotice(`Imported ${t.cue_count} cues (${t.duration_ms} ms) into a new project copy. ${t.off_grid_boundaries_ms.length} boundaries are off the ${t.fps} fps frame grid; ${t.unsampled_cue_indices.length} cues have no rendered frame sample. Source speech is unverified.${recipe}`);
     } catch (error) {
       setNotice((error as Error).message);
     } finally {

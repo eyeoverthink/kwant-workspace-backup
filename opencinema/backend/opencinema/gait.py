@@ -28,6 +28,12 @@ from pydantic import BaseModel, ConfigDict, Field
 MAX_PAYLOAD_CHARS = 400_000
 GAIT_SCHEMA = "opencinema/gait-reference/1"
 MAX_KEYS = 4096
+PAYLOAD_FIELDS = frozenset({
+    "schema_version", "source_take_sha256", "units", "world_transform", "anchor_node",
+    "anchor_convention", "envelope_convention", "playback_convention", "skeletal_playback",
+    "doorway_guard", "reference_clearance", "duration_s", "key_count", "keys",
+    "keys_sha256", "canonical_convention",
+})
 
 # Trusted external pin — the only authority for verified physical acceptance. Values are
 # pinned here, in the reviewed adapter, not in project JSON: the measured-world lane's
@@ -39,6 +45,8 @@ TRUSTED_REFERENCES: dict[str, dict[str, Any]] = {
         "take_sha256": "2bebf0eab32f27fd42e89431222e45cb0d060b60932665e796378a78bfe06eb6",
         "keys_sha256": "d28cd4500c035eeb06c88ae0f3f4f7afc9b181bd39a0035704e7afa95b0fab14",
         "duration_s": 10.0,
+        # Canonical JSON record (formatting independent); also pins descriptive metadata.
+        "payload_record_sha256": "447d32e922c747ef38805a6374752a9889f858005fdebaa9ed3e04bb7259898d",
         "doorway_guard": {"width_m": 0.88, "height_m": 2.1, "exposure_z_m": 0.067, "guard_mm": 17},
         "sampled_clearance": {
             "min_side_mm": 42.602, "side_at_s": 5.425,
@@ -58,6 +66,23 @@ def require(condition, message):
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _payload_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "Duplicate gait payload field.")
+        result[key] = value
+    return result
+
+
+def _nonfinite(value):
+    raise ValueError("Non-finite gait payload value.")
+
+
+def payload_record_sha256(parsed: dict[str, Any]) -> str:
+    return sha256(json.dumps(parsed, sort_keys=True, separators=(",", ":"),
+                             ensure_ascii=False, allow_nan=False).encode("utf-8"))
 
 
 def canonical_keys(keys: list[dict[str, Any]]) -> str:
@@ -109,10 +134,15 @@ def _validate_payload_cached(payload_json: str) -> dict[str, Any]:
     require(isinstance(payload_json, str) and 0 < len(payload_json) <= MAX_PAYLOAD_CHARS,
             f"Choose a gait payload JSON under {MAX_PAYLOAD_CHARS} characters.")
     try:
-        payload = json.loads(payload_json)
+        payload = json.loads(payload_json, object_pairs_hook=_payload_pairs, parse_constant=_nonfinite)
     except json.JSONDecodeError as exc:
         raise ValueError("Invalid gait payload JSON.") from exc
     require(isinstance(payload, dict), "Expected gait payload object.")
+    require(set(payload) <= PAYLOAD_FIELDS, "Unexpected gait payload fields.")
+    for field in ("anchor_node", "anchor_convention", "playback_convention", "canonical_convention"):
+        if field in payload:
+            require(isinstance(payload[field], str) and 0 < len(payload[field]) <= 512,
+                    f"Invalid gait metadata: {field}.")
     require(payload.get("schema_version") == GAIT_SCHEMA, "Unsupported gait payload schema.")
     require(isinstance(payload.get("source_take_sha256"), str)
             and len(payload["source_take_sha256"]) == 64
@@ -130,6 +160,9 @@ def _validate_payload_cached(payload_json: str) -> dict[str, Any]:
     require(_clearance_valid(payload.get("reference_clearance")), "Invalid or missing reference clearance record.")
     keys = payload.get("keys")
     require(isinstance(keys, list) and 2 <= len(keys) <= MAX_KEYS, "Invalid gait key count.")
+    if "key_count" in payload:
+        require(type(payload["key_count"]) is int and payload["key_count"] == len(keys),
+                "Gait key_count differs from actual keys.")
     previous = -math.inf
     for index, key in enumerate(keys):
         require(isinstance(key, dict) and set(key) == {"t", "pos", "bbox"}, f"Unexpected fields at gait key {index}.")
@@ -196,7 +229,8 @@ def matches_trusted_reference(parsed: dict[str, Any], reference_id: str) -> bool
             and keys_sha256(parsed["keys"]) == pin["keys_sha256"]
             and parsed.get("duration_s") == pin["duration_s"]
             and parsed.get("doorway_guard") == pin["doorway_guard"]
-            and parsed.get("reference_clearance") == pin["sampled_clearance"])
+            and parsed.get("reference_clearance") == pin["sampled_clearance"]
+            and payload_record_sha256(parsed) == pin["payload_record_sha256"])
 
 
 def clearance_report(payload_json: str) -> dict[str, Any]:
@@ -267,6 +301,8 @@ def verify_gait_binding(binding: GaitReferenceBinding, payload_json: str, actor_
             "Doorway guard scope altered — the verified clearance scope is fixed and pinned.")
     require(parsed["reference_clearance"] == pin["sampled_clearance"],
             "Reference clearance record altered — acceptance evidence is pinned, never user-supplied.")
+    require(payload_record_sha256(parsed) == pin["payload_record_sha256"],
+            "Trusted gait record metadata differs from the fixed-take pin.")
     return parsed
 
 

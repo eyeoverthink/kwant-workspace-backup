@@ -19,6 +19,23 @@ MANIFEST_SCHEMA = "1.0-flipbook-sprite-cypher"
 REFERENCE_MAP = "fraymus-pi-16-reference/1"
 # Exact pilot/assets/pi-256.png from OpenCinema aa9a9fc.
 PI_REFERENCE_SHA256 = "204fe775bce553d5c4608750bb8feb8d58106070aafaa05d3c0925fb077350d5"
+
+# Trusted performance references — the sole verification authority for canonical
+# provenance claims. A binding may name one of these references; the embedded
+# source must then hash-match the pin exactly. Acceptance is derived here, never
+# declared in project metadata: naming a reference the content does not match
+# fails closed by construction, because the pin does not move.
+TRUSTED_CYPHER_REFERENCES = {
+    # PiCypher12 canonical reference performance, independently reviewed and
+    # accepted at rev 3 (fleet harmonicus/pi-atlas/picypher12-evidence/).
+    # sha256 of Cypher12 fixtures/flow-bundle.json, the exact verified source.
+    "fraymus-pi-cypher12-reference/1": {
+        "source_sha256": "7d46c58d9245297d1346ecdc40df50512bfbad47d80435154a4e45dd76840d2d",
+        "duration_ms": 3660,
+        "cue_count": 17,
+        "reviewed_in": "PiCypher12@199c7b2e",
+    }
+}
 LABELS = (
     "Blink: Neutral", "Blink: Half-Drop", "Blink: Closed", "Blink: Soft Squint",
     "Cheek: Subtle Lift", "Cheek: Warm Smile", "Cheek: Joyful Grin", "Cheek: Smirk Flux",
@@ -126,7 +143,8 @@ def validate_source(source_json: str) -> dict[str, Any]:
             and _matches(seq.get("step_count"), len(cues)), "Invalid sequence totals.")
     require(" ".join(steps) == code, "Use canonical space-separated source cues.")
     return {"cypher": code, "duration_ms": clock, "cues": cues, "source_cell_px": size,
-            "zero_vision": "missing" if bundle.get("zero_vision_blueprint") is None else "present-unvalidated"}
+            "zero_vision": "missing" if bundle.get("zero_vision_blueprint") is None else "present-unvalidated",
+            "trusted_reference": trusted_reference_for(source_json)}
 
 
 class ReferenceBinding(BaseModel):
@@ -142,6 +160,9 @@ class ReferenceBinding(BaseModel):
     source_audio: Literal["not-carried"] = "not-carried"
     speech_alignment: Literal["unverified"] = "unverified"
     scope: Literal["local-reference-only"] = "local-reference-only"
+    # Optional canonical-provenance claim: names an entry in TRUSTED_CYPHER_REFERENCES.
+    # The claim is verified against the in-code pin, never trusted as declared.
+    trusted_reference: Literal["fraymus-pi-cypher12-reference/1"] | None = None
 
 
 def verify_binding(binding, code, atlas_bytes, actor_id, scene_id):
@@ -153,7 +174,19 @@ def verify_binding(binding, code, atlas_bytes, actor_id, scene_id):
             "Cypher source recipe integrity mismatch.")
     parsed = validate_source(binding.source_json)
     require(parsed["cypher"] == code, "Cypher track no longer matches source recipe.")
+    if binding.trusted_reference is not None:
+        require(binding.trusted_reference == parsed["trusted_reference"],
+                "Trusted cypher reference content mismatch.")
     return parsed
+
+
+def trusted_reference_for(source_json: str) -> str | None:
+    """Derive canonical provenance from content, never from declaration."""
+    actual = sha256(source_json.encode("utf-8"))
+    for name, reference in TRUSTED_CYPHER_REFERENCES.items():
+        if actual == reference["source_sha256"]:
+            return name
+    return None
 
 
 def has_reference_binding(project):
@@ -169,7 +202,9 @@ def timing_report(parsed, fps, start_ms):
     skipped = [i for i, c in enumerate(parsed["cues"])
                if ceil_frame(start_ms + c["startMs"]) ==
                ceil_frame(start_ms + c["startMs"] + c["durationMs"])]
-    return {"fps": fps, "scene_start_ms": start_ms, "cue_count": len(parsed["cues"]),
+    return {"trusted_reference": parsed.get("trusted_reference"),
+            "recipe_provenance": "exact-reviewed-recipe" if parsed.get("trusted_reference") else "general-unpinned-recipe",
+            "fps": fps, "scene_start_ms": start_ms, "cue_count": len(parsed["cues"]),
             "duration_ms": parsed["duration_ms"], "off_grid_boundaries_ms": off_grid,
             "unsampled_cue_indices": skipped, "exact_frame_boundaries": not off_grid,
             "zero_vision": parsed["zero_vision"], "source_atlas": "not-carried",

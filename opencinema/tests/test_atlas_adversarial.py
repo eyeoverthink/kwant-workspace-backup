@@ -340,3 +340,100 @@ def test_unsampled_cue_cannot_receive_full_render_receipt(movie,rendered):
     project,_=import_json(movie,make_bundle([('A1',25),('A2',25),('A3',25),('A1',80)]))
     with pytest.raises(ValueError,match='unsampled cues'):
         verify_reference_render(project.model_dump(),rendered['mp4'],rendered['truth'])
+
+
+# ---------- canonical recipe provenance ----------
+CANONICAL_BUNDLE = ROOT.parent / "flow" / "original" / "flipbook_project_bundle.json"
+CANONICAL_ID = "fraymus-pi-cypher12-reference/1"
+CANONICAL_HASH = "7d46c58d9245297d1346ecdc40df50512bfbad47d80435154a4e45dd76840d2d"
+
+
+def canonical_recipe():
+    from hashlib import sha256
+    raw = CANONICAL_BUNDLE.read_bytes()
+    assert sha256(raw).hexdigest() == CANONICAL_HASH, "Reviewed exact source fixture changed"
+    return raw.decode("utf-8")
+
+
+def replace_recipe(project, source):
+    """An honest re-sign changes all content-derived fields but never the reference name."""
+    from hashlib import sha256
+    data = copy.deepcopy(project)
+    parsed = validate_source(source)
+    take = data["scenes"][-1]["expressions"]["pi"]
+    take["reference_binding"]["source_json"] = source
+    take["reference_binding"]["source_sha256"] = sha256(source.encode("utf-8")).hexdigest()
+    take["cypher"] = parsed["cypher"]
+    return data
+
+
+def test_general_import_resign_carries_no_canonical_claim(movie):
+    proj, _ = import_json(movie, make_bundle(cues_spec=[("A1", 1000), ("D1", 400)]))
+    source = json.dumps(make_bundle(cues_spec=[("B3", 500), ("D2", 500), ("A3", 400)]))
+    data = replace_recipe(proj.model_dump(), source)
+    checked = MovieProject.model_validate(data)
+    assert checked.scenes[-1].expressions["pi"].reference_binding.trusted_reference is None
+    assert validate_source(source)["trusted_reference"] is None
+
+
+def test_exact_canonical_bundle_auto_derives_reference(movie):
+    raw = canonical_recipe()
+    project, timing = append_cypher_scene(movie, raw, "pi")
+    binding = project.scenes[-1].expressions["pi"].reference_binding
+    assert binding.trusted_reference == CANONICAL_ID
+    assert timing["trusted_reference"] == CANONICAL_ID
+    assert timing["recipe_provenance"] == "exact-reviewed-recipe"
+    assert timing["cue_count"] == 17 and timing["duration_ms"] == 3660
+    MovieProject.model_validate(project.model_dump())
+
+
+def test_coherent_false_claim_reaches_trust_root(movie):
+    canonical, _ = append_cypher_scene(movie, canonical_recipe(), "pi")
+    source = json.dumps(make_bundle(cues_spec=[("B3", 1000), ("D2", 1000), ("A3", 1660)]))
+    edited = replace_recipe(canonical.model_dump(), source)
+    binding = edited["scenes"][-1]["expressions"]["pi"]["reference_binding"]
+    assert binding["trusted_reference"] == CANONICAL_ID
+    # Prove structural and semantic validity reaches the trust-root check by
+    # clearing only the false claim in an otherwise identical candidate.
+    general = copy.deepcopy(edited)
+    general["scenes"][-1]["expressions"]["pi"]["reference_binding"]["trusted_reference"] = None
+    MovieProject.model_validate(general)
+    with pytest.raises(ValueError, match="Trusted cypher reference content mismatch"):
+        MovieProject.model_validate(edited)
+
+
+def test_unknown_reference_rejected_at_structure(movie):
+    from backend.opencinema.cypher_contract import ReferenceBinding
+    project, _ = import_json(movie, make_bundle())
+    binding = project.scenes[-1].expressions["pi"].reference_binding.model_dump()
+    binding["trusted_reference"] = "fraymus-pi-cypher99-forged/1"
+    with pytest.raises(ValueError, match="trusted_reference"):
+        ReferenceBinding.model_validate(binding)
+
+
+def test_single_byte_whitespace_edit_invalidates_canonical_claim(movie):
+    raw = canonical_recipe()
+    canonical, _ = append_cypher_scene(movie, raw, "pi")
+    # Format-only one-byte change: parses identically, no invalid timing/cue excuse.
+    mutated = raw + " "
+    assert len(mutated.encode()) == len(raw.encode()) + 1
+    assert json.loads(mutated) == json.loads(raw)
+    edited = replace_recipe(canonical.model_dump(), mutated)
+    assert validate_source(mutated)["trusted_reference"] is None
+    with pytest.raises(ValueError, match="Trusted cypher reference content mismatch"):
+        MovieProject.model_validate(edited)
+    general, timing = append_cypher_scene(movie, mutated, "pi")
+    assert general.scenes[-1].expressions["pi"].reference_binding.trusted_reference is None
+    assert timing["recipe_provenance"] == "general-unpinned-recipe"
+
+
+def test_provenance_is_content_derived_for_preexisting_binding(movie):
+    raw = canonical_recipe()
+    canonical, _ = append_cypher_scene(movie, raw, "pi")
+    old = canonical.model_dump()
+    old["scenes"][-1]["expressions"]["pi"]["reference_binding"].pop("trusted_reference")
+    project = MovieProject.model_validate(old)
+    binding = project.scenes[-1].expressions["pi"].reference_binding
+    parsed = validate_source(binding.source_json)
+    assert parsed["trusted_reference"] == CANONICAL_ID
+    assert parsed["duration_ms"] == 3660

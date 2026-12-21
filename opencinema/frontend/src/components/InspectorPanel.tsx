@@ -111,7 +111,7 @@ export const InspectorPanel: React.FC<Props> = ({
       setVideoUrl(resp.render.download_url);
       setSrtUrl(resp.render.srt_url || '');
       const evidence = resp.render.reference_evidence;
-      const referenceNotice = includesReference ? (evidence?.status === 'complete-reference-pixel-coverage' ? ' Reference: complete pixel coverage (local reference only).' : ` Reference unverified: ${evidence?.reason || 'no complete receipt'}.`) : '';
+      const referenceNotice = includesReference ? (evidence?.status === 'complete-reference-pixel-coverage' ? (evidence.timing?.trusted_reference ? ' Reference: complete pixel coverage; exact reviewed recipe (local rehearsal only).' : ' Reference: complete pixel coverage; general recipe, no canonical provenance.') : ` Reference unverified: ${evidence?.reason || 'no complete receipt'}.`) : '';
       const movementNotice = includesMovement ? ' Root-motion proxy only; scene clearance and skeletal playback unverified.' : '';
       setStatus(`Rendered ${resp.render.filename} (${resp.render.duration_s}s, ${(resp.render.size_bytes / 1024).toFixed(0)} KB, TTS lines: ${resp.render.tts_lines}).${referenceNotice}${movementNotice}`);
     } catch (err) {

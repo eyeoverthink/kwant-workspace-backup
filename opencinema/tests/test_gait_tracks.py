@@ -357,3 +357,41 @@ def test_pin_report_cannot_mutate_registry():
     assert again['doorway_guard']['width_m']==0.88
     assert again['sampled_clearance']['min_side_mm']==42.602
     assert validate_payload(REFERENCE_JSON)['keys'][0]['pos'][2]!=999
+
+
+def test_approval_looking_payload_fields_rejected():
+    """Do not allow a naive downstream consumer to mistake injected approval fields for proof."""
+    for field in ("verified", "acceptance", "status"):
+        altered = copy.deepcopy(REFERENCE)
+        altered[field] = "verified"
+        with pytest.raises(ValueError, match="Unexpected gait payload fields"):
+            validate_payload(json.dumps(altered))
+
+
+def test_edited_envelope_description_cannot_inherit_reference():
+    altered = copy.deepcopy(REFERENCE)
+    altered["envelope_convention"] = "interval-union-conservative: fabricated 999 subdivisions"
+    source = json.dumps(altered)
+    validate_payload(source)  # usable only as an unverified general payload
+    assert clearance_report(source)["status"] == "unverified"
+    with pytest.raises(ValueError, match="Trusted gait record metadata differs"):
+        verify_gait_binding(GaitReferenceBinding(actor_id="pi", scene_id="S01"), source, "pi", "S01")
+
+
+def test_other_descriptive_metadata_is_pinned_and_formatting_is_not():
+    formatted = json.dumps(REFERENCE, indent=4, sort_keys=True)
+    assert clearance_report(formatted)["status"] == "verified"
+    altered = copy.deepcopy(REFERENCE)
+    altered["anchor_node"] = "different-node"
+    assert clearance_report(json.dumps(altered))["status"] == "unverified"
+
+
+def test_duplicate_fields_and_wrong_key_count_rejected():
+    duplicate = REFERENCE_JSON.replace('"key_count":', '"key_count": 889, "key_count":', 1)
+    assert duplicate != REFERENCE_JSON
+    with pytest.raises(ValueError, match="Duplicate gait payload field"):
+        validate_payload(duplicate)
+    altered = copy.deepcopy(REFERENCE)
+    altered["key_count"] = 888
+    with pytest.raises(ValueError, match="key_count"):
+        validate_payload(json.dumps(altered))
