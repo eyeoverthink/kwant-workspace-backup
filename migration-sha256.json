@@ -346,7 +346,7 @@
   "integrations/SceneClearance17-CoordinatorReview.json": "8a5beddc638f22b9114b5e5bdb462abc36e86cbeaad500f623cfc7a78acec001",
   "integrations/apex-voice-cypher.patch": "cf56665aba0f65022164eb7e88037349e2c148292c902e5eefb8f954fece3b57",
   "integrations/phase-guides/README.md": "0ea68c03e745a3e2a5bb35f149ab5f845829c7efb85019d81132fb589468dc3d",
-  "integrations/phase-guides/atlas-calibration-21/README.md": "6567dbdbc5449c4ce249379c6da42c4cf76a8d7d490a733174387cb3866d8aa8",
+  "integrations/phase-guides/atlas-calibration-21/README.md": "b2a96e2e145d24bddf919676d54f48eb762e9bdf618b1d363549948f15a8d8a5",
   "integrations/phase-guides/atlas-calibration-21/additions.svg": "dc51eab36c96aaff468126a157ee9f535b19e5e1a5585606114d41f6dcdfb746",
   "integrations/phase-guides/catalog.json": "9ea3309b8f5320f1607b904567ee0e3a1db0ce511ca0d5b8f21ef98f066d23a1",
   "integrations/phase-guides/clearance-renderer-19/README.md": "e234262fd47c650c9099b15df7015a56aa6c03057341dc0be38b2e61ec73669c",

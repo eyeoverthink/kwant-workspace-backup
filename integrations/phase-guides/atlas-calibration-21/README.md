@@ -29,7 +29,7 @@ python pilot/graduation/multiscene_calibration.py --out report.json
 
 ## Evidence at this pin
 
-Recorded measurement at native 1280x720 libx264: 75 frames across three scenes with hard cuts and camera motion, worst dense-window count 5 against the verifier budget of 12 (2.4x margin), 74 of 75 frames exactly zero dense noise, the entire tail isolated to the initial keyframe, and no dense noise measured within two frames of either cut boundary. Lane battery 5/5 passed at the pin. These are published run records, not fresh test runs by the documentation reviewer.
+Recorded measurement at native 1280x720 libx264: 75 frames across three scenes with hard cuts and camera motion, worst dense-window count 5 against the verifier budget of 12 (2.4x margin), 74 of 75 frames exactly zero dense noise, the entire tail isolated to the initial keyframe, and no dense noise measured within two frames of either cut boundary. Lane battery 5/5 passed at the pin. The detection side of that boundary is unchanged: dense-window tampering at a count of 16 or more is refused, a boundary measured in the integrated [`localized-replay-18`](../localized-replay-18/README.md) phase — this measurement confirms the clean side of the same margin survives multi-scene content. These are published run records, not fresh test runs by the documentation reviewer.
 
 ## What this does not prove
 
