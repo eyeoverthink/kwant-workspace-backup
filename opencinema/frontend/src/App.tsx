@@ -13,6 +13,7 @@ const DEFAULT_PROMPT =
 export function App() {
   const voiceRef = useRef<HTMLAudioElement>(null);
   const [notice, setNotice] = useState('');
+  const [importingCypher, setImportingCypher] = useState(false);
   const viewportRef = useRef<Viewport3DHandle>(null);
   const [health, setHealth] = useState<HealthInfo | null>(null);
   const [project, setProject] = useState<MovieProject | null>(null);
@@ -120,6 +121,49 @@ export function App() {
     }
   }
 
+  async function importCypher(file?: File) {
+    if (!file || !project || importingCypher) return;
+    setImportingCypher(true);
+    try {
+      if (file.size > 1_000_000) throw new Error('Choose a small Cypher project bundle JSON.');
+      const result = await api.importCypher(project, 'pi', await file.text());
+      const index = result.project.scenes.length - 1;
+      setIsPlaying(false);
+      setProject(result.project);
+      const url = new URL(location.href);
+      url.searchParams.set('project', result.project.project_id);
+      history.replaceState(null, '', url);
+      setSelectedIdx(index);
+      setCurrentTimeS(result.project.scenes[index].start_s);
+      const t = result.timing;
+      setNotice(`Imported ${t.cue_count} cues (${t.duration_ms} ms) into a new project copy. ${t.off_grid_boundaries_ms.length} boundaries are off the ${t.fps} fps frame grid; ${t.unsampled_cue_indices.length} cues have no rendered frame sample. Source speech is unverified.`);
+    } catch (error) {
+      setNotice((error as Error).message);
+    } finally {
+      setImportingCypher(false);
+    }
+  }
+  const hasPiAtlas = !!project?.characters.some(c => c.id === 'pi' && c.expression_atlas);
+  const currentReference = Object.values(activeScene?.expressions || {}).find(t => t.reference_binding);
+  const currentReferenceTiming = (() => {
+    if (!currentReference || !project || !activeScene) return null;
+    let ms = Math.round(activeScene.start_s * 1000);
+    const boundaries = [ms];
+    for (const token of currentReference.cypher.split(' ')) {
+      ms += Number(token.split(':')[1]);
+      boundaries.push(ms);
+    }
+    return boundaries.filter(t => t * project.fps % 1000 !== 0).length;
+  })();
+
+  function downloadProject() {
+    if (!project) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(project, null, 2)], {type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url; link.download = project.project_id + '.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
   return (
     <div className="studio-shell">
       <audio ref={voiceRef} src={voiceSrc || undefined} preload="auto" />
@@ -181,6 +225,22 @@ export function App() {
         {/* Left Panel: Persistent World & Cast */}
         <aside className="side-panel">
           <CharacterLibrary project={project} onUploadAvatar={handleUploadAvatar} />
+          <div className="card cypher-import">
+            <h4>Cypher performance</h4>
+            <p className="hint">Append a reference rehearsal to a new project copy. Requires the approved Pi atlas.</p>
+            <label className={`btn project-open ${!hasPiAtlas || importingCypher ? 'disabled' : ''}`}>
+              {importingCypher ? 'Importing…' : 'Import Cypher bundle'}
+              <input type="file" aria-label="Import Cypher bundle" accept=".json,application/json"
+                     disabled={!hasPiAtlas || importingCypher}
+                     onChange={event => { void importCypher(event.target.files?.[0]); event.target.value = ''; }} />
+            </label>
+            {currentReference && <>
+              <p className="hint reference-warning">Local reference only · source atlas and audio absent · speech alignment unverified</p>
+              <p className="hint">{currentReferenceTiming} off-grid boundaries at {project?.fps} fps. Original millisecond cues retained.</p>
+            </>}
+            {project?.scenes.some(s => Object.values(s.expressions || {}).some(t => t.reference_binding)) &&
+              <button className="btn" onClick={downloadProject}>Export editable project</button>}
+          </div>
           <div className="card">
             <h4>Persistent World Objects</h4>
             {project?.objects.map((o) => (

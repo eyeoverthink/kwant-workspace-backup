@@ -21,7 +21,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from .expression import ExpressionAtlas, ExpressionTake, compile_cypher, voice_duration, MAX_EMBEDDED
+from .expression import ExpressionAtlas, ExpressionTake, compile_cypher, voice_duration, MAX_EMBEDDED, decode_embedded
+from .cypher_contract import verify_binding
 from .asset_sheets import generate_asset_sheet
 from .camera_vault import (
     bake_camera_keyframes,
@@ -203,6 +204,14 @@ class MovieProject(BaseModel):
             for actor_id, take in scene.expressions.items():
                 if actor_id not in actors or actors[actor_id].expression_atlas is None:
                     raise ValueError(f"Expression track has no atlas for actor {actor_id!r}.")
+                if take.reference_binding is not None:
+                    verified = verify_binding(take.reference_binding, take.cypher,
+                                              decode_embedded(actors[actor_id].expression_atlas.png, "image/png"),
+                                              actor_id, scene.id)
+                    if verified["duration_ms"] / 1000 != scene.duration:
+                        raise ValueError("Reference rehearsal must preserve its source duration.")
+                    if scene.voice_wav is not None or scene.dialogue:
+                        raise ValueError("Reference rehearsal has no verified source speech. Use a separate voice scene.")
                 if compile_cypher(take.cypher)[0][-1] > duration_ms:
                     raise ValueError("Expression cues extend beyond the scene.")
             if scene.voice_wav is not None:

@@ -173,3 +173,6 @@ label.lbl { display: flex; flex-direction: column; gap: 3px; font-size: 10px; co
 .status-box { background: #0a0f17; border: 1px solid rgba(34,211,238,0.35); border-radius: 4px; padding: 7px; font-family: var(--mono); font-size: 10px; color: #a5f3fc; word-break: break-word; white-space: pre-wrap; }
 .inspect-img { width: 100%; border-radius: 4px; border: 1px solid var(--border); display: block; }
 video.preview-vid { width: 100%; border-radius: 4px; border: 1px solid var(--border); background: #000; display: block; }
+
+.cypher-import .disabled { opacity: .5; cursor: not-allowed; }
+.cypher-import .reference-warning { color: #fbbf24; }

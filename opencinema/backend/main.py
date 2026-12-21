@@ -65,6 +65,8 @@ from opencinema.render.compositor import (
     start_frame_session,
 )
 from opencinema.render.software_3d import render_frame_pil
+from opencinema.cypher_import import append_cypher_scene
+from opencinema.cypher_contract import has_reference_binding
 from opencinema.sandbox import CodeSandbox, PathSandbox, SandboxViolationError
 from opencinema.schema import (
     ENVIRONMENT_DEFAULTS,
@@ -281,6 +283,8 @@ def api_get_project(project_id: str) -> dict[str, Any]:
     data = db.get_project(project_id)
     if not data:
         raise HTTPException(status_code=404, detail=f"Project not found: {project_id}")
+    if has_reference_binding(data):
+        MovieProject.model_validate(data)
     return {"ok": True, "project": data}
 
 
@@ -322,6 +326,15 @@ def api_parse_scene(payload: dict[str, Any]) -> dict[str, Any]:
     proj = normalize_scene_language(payload)
     saved = db.save_project(proj.model_dump())
     return {"ok": True, "project": saved}
+
+
+@app.post("/api/import/cypher")
+def api_import_cypher(payload: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(payload.get("project"), dict) or not isinstance(payload.get("actor_id"), str):
+        raise ValueError("A native movie project and actor ID are required.")
+    project, report = append_cypher_scene(payload["project"], payload.get("source_json"), payload["actor_id"])
+    saved = db.save_project(project.model_dump())
+    return {"ok": True, "project": saved, "timing": report}
 
 
 @app.post("/api/projects/{project_id}/crew")

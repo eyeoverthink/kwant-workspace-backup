@@ -28,6 +28,9 @@ export const api = {
   getProject: (id: string) => jsonFetch<{ project: MovieProject }>(`/api/projects/${encodeURIComponent(id)}`),
   parseScene: (raw: Record<string, unknown>) =>
     jsonFetch<{ project: MovieProject }>('/api/parse-scene', { method: 'POST', body: JSON.stringify(raw) }),
+  importCypher: (project: MovieProject, actorId: string, sourceJson: string) =>
+    jsonFetch<{ project: MovieProject; timing: { fps: number; cue_count: number; duration_ms: number; off_grid_boundaries_ms: number[]; unsampled_cue_indices: number[] } }>(
+      '/api/import/cypher', { method: 'POST', body: JSON.stringify({ project, actor_id: actorId, source_json: sourceJson }) }),
   updateProject: (project: MovieProject) =>
     jsonFetch<{ project: MovieProject }>(`/api/projects/${project.project_id}`, {
       method: 'PUT',

@@ -11,6 +11,8 @@ import wave
 from PIL import Image
 from pydantic import BaseModel, Field, field_validator
 
+from .cypher_contract import ReferenceBinding
+
 CELLS = tuple(f"{row}{col}" for row in "ABCD" for col in range(1, 5))
 MAX_EMBEDDED = 4_000_000
 
@@ -83,6 +85,7 @@ class ExpressionAtlas(BaseModel):
 
 class ExpressionTake(BaseModel):
     cypher: str = Field(min_length=1, max_length=10000)
+    reference_binding: ReferenceBinding | None = None
 
     @field_validator("cypher")
     @classmethod

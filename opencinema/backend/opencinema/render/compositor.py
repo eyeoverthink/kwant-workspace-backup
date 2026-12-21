@@ -7,6 +7,9 @@ Outputs verified H.264 Rec.709 (bt709 TV range) MP4 + AAC -14 LUFS audio
 from __future__ import annotations
 
 from contextlib import nullcontext
+from fractions import Fraction
+from math import ceil
+from ..cypher_contract import has_reference_binding
 import json
 import shutil
 import subprocess
@@ -51,6 +54,11 @@ def render_project_mp4(
     progress_cb: Callable[[int, int], None] | None = None,
     ground_truth: bool = False,
 ) -> dict[str, Any]:
+    bound = has_reference_binding(project)
+    if bound:
+        # Revalidate at the render boundary rather than trusting a saved badge.
+        from ..schema import MovieProject
+        MovieProject.model_validate(project)
     ffmpeg = find_ffmpeg()
     if not ffmpeg:
         raise RuntimeError("FFmpeg not found on PATH.")
@@ -68,7 +76,11 @@ def render_project_mp4(
     use_fps = int(fps or project.get("fps", 24))
     proj_dur = float(project.get("total_duration_s", 10.0))
     dur_s = min(float(max_duration_s), proj_dur) if (max_duration_s and max_duration_s > 0) else proj_dur
-    total_frames = max(1, int(round(dur_s * use_fps)))
+    requested_duration = dur_s
+    # Retain every frame sample before the requested endpoint for reference scenes.
+    # Off-grid endpoints may require <1 frame of container padding, never silently
+    # round down and omit the last legal sample.
+    total_frames = max(1, ceil(Fraction(str(dur_s))*use_fps) if bound else int(round(dur_s * use_fps)))
     dur_s = total_frames / use_fps
 
     wav_path = work_dir / "soundtrack.wav"
@@ -190,6 +202,9 @@ def render_project_mp4(
         "output_path": str(out_path),
         "download_url": f"/exports/{out_path.name}",
         "ground_truth_url": f"/exports/{truth_path.name}" if truth_path else None,
+        "requested_duration_s": requested_duration,
+        "reference_frame_policy": "ceil-sample-coverage" if bound else "legacy-round",
+        "container_rounding_s": dur_s - requested_duration,
         "srt_url": f"/exports/{srt_export_path.name}" if srt_count > 0 else None,
         "size_bytes": size_bytes,
         "duration_s": round(dur_s, 2),
@@ -213,6 +228,8 @@ def start_frame_session(
     exports_dir: Path = EXPORTS_DIR,
     renders_dir: Path = RENDERS_DIR,
 ) -> dict[str, Any]:
+    if has_reference_binding(project):
+        raise ValueError("Use native rendering for frame-evidenced Cypher reference rehearsals.")
     sid = uuid.uuid4().hex[:12]
     sdir = renders_dir / f"sess_{sid}"
     fdir = sdir / "frames"

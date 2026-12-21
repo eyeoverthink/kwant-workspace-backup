@@ -39,6 +39,7 @@ export const InspectorPanel: React.FC<Props> = ({
 
   const includesTitles = project?.scenes.some(s => s.screen_title);
   const includesAtlas = project?.characters.some(c => c.expression_atlas);
+  const includesReference = project?.scenes.some(s => Object.values(s.expressions || {}).some(t => t.reference_binding));
   useEffect(() => {
     if (project) {
       setRenderDur(project.total_duration_s);
@@ -104,7 +105,7 @@ export const InspectorPanel: React.FC<Props> = ({
     setStatus('Rendering shaded 3D + SAPI voice + SFX + SRT via FFmpeg…');
     try {
       const resp = await api.renderBackendMp4(project.project_id, includesTitles ? 1280 : 640,
-        includesTitles ? 720 : 360, renderDur, true, exportTruth);
+        includesTitles ? 720 : 360, renderDur, true, exportTruth || !!includesReference);
       setTruthUrl(resp.render.ground_truth_url || '');
       setVideoUrl(resp.render.download_url);
       setSrtUrl(resp.render.srt_url || '');
@@ -319,7 +320,7 @@ export const InspectorPanel: React.FC<Props> = ({
             </label>
             <label className="hint"><input type="checkbox" checked={exportTruth} onChange={e => setExportTruth(e.target.checked)} /> Export renderer ground truth</label>
             <button className="btn btn-primary" disabled={busy} onClick={handleRenderBackend}>Render Native MP4</button>
-            {!includesTitles && <button className="btn" disabled={busy} onClick={handleRenderThree}>Render Three.js WebGL → MP4</button>}
+            {!includesTitles && !includesReference && <button className="btn" disabled={busy} onClick={handleRenderThree}>Render Three.js WebGL → MP4</button>}
             {videoUrl && (
               <>
                 <video className="preview-vid" src={videoUrl} controls playsInline />

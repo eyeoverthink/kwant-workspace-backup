@@ -108,7 +108,14 @@ export interface SceneSpec {
   ambience: string;
   scene_description: string;
   combined_prompt: string;
-  expressions?: Record<string, { cypher: string }>;
+  expressions?: Record<string, { cypher: string; reference_binding?: {
+      schema_version: 'opencinema/cypher-reference/1';
+      source_sha256: string;
+      source_atlas: 'not-carried';
+      source_audio: 'not-carried';
+      speech_alignment: 'unverified';
+      scope: 'local-reference-only';
+    } | null }> ;
   voice_wav?: string | null;
   screen_title?: { brand: string; headline: string; detail: string; action: string } | null;
 }
