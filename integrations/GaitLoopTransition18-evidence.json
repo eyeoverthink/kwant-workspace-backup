@@ -1,0 +1,118 @@
+{
+  "schema_version": "kwant/gait-loop-transition-evidence/1",
+  "assignment": "GaitLoopTransition18",
+  "base_commit": "66e6b4c0f36e9e2ed0f9a097a7fdb5938d84f03e",
+  "generated_by": "devin-b lane \u2014 measurement artifact, no private material, reference payload untouched",
+  "determination": "cut-consistent loop-closure encoding \u2014 evidence only, not a verdict",
+  "reference_analysis": {
+    "schema_version": "opencinema/loop-transition/1",
+    "consequence": "evidence only \u2014 full-span separation remains undetermined until independently proved; not a cut verdict, sweep verdict, collision, clearance, or skeletal claim",
+    "detected": true,
+    "signature": {
+      "final_pos_equals_initial": true,
+      "final_t_equals_duration": true,
+      "transition_interval": [
+        9.983334,
+        10.0
+      ],
+      "transition_ms": 16.666,
+      "displacement_m": 2.6,
+      "implied_speed_mps": 156.01,
+      "performed_speed_max_mps": 0.7317
+    },
+    "extraction_evidence": {
+      "transition_midpoint": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "midpoint_inside_final_bbox": false,
+      "final_bbox_overlaps_loop_start_region": true,
+      "reading": "final key bbox does not cover the interpolated sweep and overlaps the loop-start region \u2014 consistent with wrap-aware extraction treating the transition as a cut; the backward sweep was never measured as performed content"
+    },
+    "medium_truth": {
+      "position_at_interpolates": true,
+      "reading": "piecewise-linear playback mathematically traverses the transition backward through the scene \u2014 encoding reality, not evidence of production intent",
+      "sampled_at_standard_fps": true
+    },
+    "frame_sampling": {
+      "method": "exact fraction arithmetic \u2014 frame i at exactly i/fps",
+      "by_fps": {
+        "24": {
+          "fps": 24,
+          "total_frames": 240,
+          "inside_count": 0,
+          "inside": [],
+          "boundary": []
+        },
+        "25": {
+          "fps": 25,
+          "total_frames": 250,
+          "inside_count": 0,
+          "inside": [],
+          "boundary": []
+        },
+        "30": {
+          "fps": 30,
+          "total_frames": 300,
+          "inside_count": 0,
+          "inside": [],
+          "boundary": []
+        },
+        "50": {
+          "fps": 50,
+          "total_frames": 500,
+          "inside_count": 0,
+          "inside": [],
+          "boundary": []
+        },
+        "60": {
+          "fps": 60,
+          "total_frames": 600,
+          "inside_count": 0,
+          "inside": [],
+          "boundary": []
+        },
+        "120": {
+          "fps": 120,
+          "total_frames": 1200,
+          "inside_count": 1,
+          "inside": [
+            {
+              "frame": 1199,
+              "t": 9.991666666666667
+            }
+          ],
+          "boundary": []
+        }
+      }
+    },
+    "classification": "cut-consistent loop-closure encoding",
+    "limits": [
+      "detection types the encoding, never the intent \u2014 a performed return to start is indistinguishable structurally",
+      "frame sampling evidence depends on fps/scene-duration alignment; nonstandard rates are outside the standard set",
+      "even where unsampled, the continuous medium contains the interpolation \u2014 physical continuity claims are outside this layer"
+    ]
+  },
+  "key_measurements": {
+    "transition": "[9.983334, 10]",
+    "displacement_m": 2.6,
+    "implied_speed_mps": 156.01,
+    "performed_speed_max_mps": 0.7317,
+    "superhuman_factor": 213.2,
+    "frame_samples_inside": {
+      "24": 0,
+      "25": 0,
+      "30": 0,
+      "50": 0,
+      "60": 0,
+      "120": 1
+    }
+  },
+  "constraints_honored": [
+    "pinned reference payload unmodified \u2014 analysis is read-only",
+    "full-span separation remains undetermined-nonconservative-coverage \u2014 composition unchanged, test-pinned",
+    "no collision claim, no clearance claim, no skeletal claim, no cut/sweep verdict",
+    "scene clearance integration is additive evidence only"
+  ]
+}

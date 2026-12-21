@@ -306,6 +306,8 @@ def evaluate_scene_clearance(payload_json: str, project: dict[str, Any], scene_i
                             "min_separation_mm": round(min_sep, 3), "at_t": min_at,
                             "record_trust": "unproven-record"})
     status = "evaluated" if results and not abstain else ("abstained" if not results else "partial")
+    from .gait_loop import analyze_loop_transition
+    loop_evidence = analyze_loop_transition(parsed)
     return {
         "schema_version": SCENE_CLEARANCE_SCHEMA,
         "status": status,
@@ -321,5 +323,6 @@ def evaluate_scene_clearance(payload_json: str, project: dict[str, Any], scene_i
         "renderer_conventions": "renderer-rounded static transforms; dynamic and bobbing objects excluded; scale=full dimensions; rotation X-then-Y radians; z-rotation not rendered; non-ring geometry renders as box including sphere literal",
         "objects": results,
         "abstentions": abstain,
+        "loop_transition": loop_evidence,
         "scope": "rendered proxy envelope geometry vs static rendered object enclosures — measurement distinct from the trusted fixed-take source proof; no skeleton, no force, no contact dynamics, no graduation claim",
     }

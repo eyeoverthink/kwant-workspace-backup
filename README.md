@@ -97,3 +97,7 @@ The [director examination](integrations/PiDirectorGraduation03.md) separates stu
 ### Pi convergence 18
 
 The [integrated atlas, movement and companion technical review](integrations/PiConvergence18.md) preserves the sealed graduation examination and its separate acceptance gates. [Independent replay evidence](integrations/PiConvergence18-evidence.json) records exact pins, counterexamples and scope.
+
+## Illustrated phase guides
+
+See the [canonical phase index](integrations/phase-guides/README.md) for detailed phase READMEs, exact source pins, reproduction commands, accessible additions diagrams and verification limits. Run `python tools/verify-phase-guides.py` before handing off a new phase. Technical evidence is not independent graduation.

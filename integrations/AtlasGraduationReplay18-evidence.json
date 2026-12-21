@@ -1,0 +1,66 @@
+{
+  "schema": "opencinema/atlasgraduationreplay18-evidence/1",
+  "base": "66e6b4c0f36e9e2ed0f9a097a7fdb5938d84f03e",
+  "status": "candidate-independent-review-pending",
+  "relay_ticket": "AtlasGraduationReplay18",
+  "verifier": {
+    "module": "opencinema/pilot/graduation/localized_replay.py",
+    "schema": "opencinema/graduation-localized-replay/1",
+    "version": 1,
+    "threshold": 45.0,
+    "window": 8,
+    "window_budget": 12,
+    "statistic": "exact summed-area-table maximum over all window offsets; not strided, not a fixed grid",
+    "optional": true,
+    "imported_by_sealed_controller": false
+  },
+  "python": {
+    "localized_battery_passed": 12,
+    "localized_battery_failed": 0,
+    "suite_passed": 220,
+    "suite_skipped": 4,
+    "suite_deselected": 1,
+    "suite_failed": 0,
+    "skip_reason": "optional fresh-commercial replay fixtures; live Ollama deselected"
+  },
+  "noise_floor_exact": {
+    "720_static_x264": {"frames": 12, "worst_w8": 5, "worst_global": 5},
+    "720_pan_x264": {"frames": 12, "worst_w8": 5, "worst_global": 5},
+    "720_dolly_x264": {"frames": 12, "worst_w8": 5, "worst_global": 5},
+    "720_static_x265": {"frames": 12, "worst_w8": 2, "worst_global": 4},
+    "720_static_mpeg4": {"frames": 12, "worst_w8": 4, "worst_global": 7},
+    "720_x264_crf18": {"frames": 12, "worst_w8": 4, "worst_global": 4},
+    "720_x264_crf28": {"frames": 12, "worst_w8": 2, "worst_global": 11},
+    "720_x264_gen2_reencode": {"frames": 12, "worst_w8": 3, "worst_global": 6},
+    "320_static_x264": {"frames": 12, "worst_w8": 1, "worst_global": 1},
+    "720_x264_long_run": {"frames": 100, "worst_w8": 5, "worst_w8_frame": 0, "zero_density_frames": 99, "worst_global": 5}
+  },
+  "detection_matrix_encode_level": {
+    "positions": ["center", "corner", "low-edge", "text-zone"],
+    "position_invariance": "confirmed empirically: statistically identical counts at every position class",
+    "floor_class_4x4_solid_or_40pct": 16,
+    "class_8x8_solid_or_40pct": 64,
+    "class_checkerboard_50pct_density": 32,
+    "subthreshold_25pct_any_size": 6,
+    "separation": "detection floor 16 vs noise worst 5; budget 12 false-positive margin 2.4x"
+  },
+  "measurement_integrity": {
+    "strided_underestimate_caught": "early stride-2 window probe proven to underestimate true maxima on synthetic masks; all pinned numbers use the exact statistic",
+    "long_run_tail": "dense noise isolates to keyframes in this fixture class; 99/100 frames exactly zero"
+  },
+  "honest_exclusions": [
+    "renderer consistency not renderer independence",
+    "sub-threshold alteration (25 percent blend documented passing, test-enforced)",
+    "sparse, diffuse and thin-line alteration below window density",
+    "codec scope native libx264 yuv420p; x265 and mpeg4 tails measured different",
+    "synthetic fixtures only; not validated on examination material",
+    "not graduation scoring, promotion, delivery or authentication"
+  ],
+  "sealed_exam": "untouched; no graduation controller file imports the optional verifier (test-enforced)",
+  "files_added": [
+    "opencinema/pilot/graduation/localized_replay.py",
+    "opencinema/tests/test_graduation_localized.py",
+    "integrations/AtlasGraduationReplay18.md",
+    "integrations/AtlasGraduationReplay18-evidence.json"
+  ]
+}

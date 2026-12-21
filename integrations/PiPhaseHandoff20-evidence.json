@@ -1,0 +1,41 @@
+{
+  "schema_version": "kwant/illustrated-phase-handoff/1",
+  "status": "technical-integration-independent-acceptance-pending",
+  "base_commit": "084450d9da1d7bec7168de5f0fa17e1a172252a2",
+  "reviewed_heads": {
+    "AtlasGraduationReplay18": "bf412d6e615367aed0a53f02ad4d2df4bf13eabf",
+    "GaitLoopTransition18": "3663cefea66bc0c92b2501a297e1720532d3b08f",
+    "illustrated_phase_guides": "b7d1080dc1d8ad03b6008e67021b10731ed7037a"
+  },
+  "incoming_git_blob_readback": {"verified": 29, "mismatches": 0},
+  "combined_replay": {
+    "passed": 166,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      "test_graduation_localized.py", "test_gait_loop.py", "test_scene_clearance.py",
+      "test_graduation_replay.py", "test_director_graduation.py", "test_render_project_revision.py",
+      "test_atlas_adversarial.py", "test_convergence_safeguards.py", "test_gait_tracks.py",
+      "test_gait_portable.py", "test_cypher_import.py", "test_expression_tracks.py"
+    ],
+    "environment_note": "Initial test run had Windows pytest temporary-directory permission errors; rerun in a fresh writable basetemp completed successfully."
+  },
+  "documentation_gate": {
+    "indexed_phase_guides": 8,
+    "accessible_explanatory_images": 8,
+    "negative_and_positive_controls": 8,
+    "scope": "offline documentation structure, not proof of publication, author identity, or measured accuracy"
+  },
+  "merge_scope": {
+    "atlas": "optional synthetic-calibrated diagnostic module; no sealed controller imports or exam promotion",
+    "gait": "additive diagnostic block merged into the Integration 19 evaluator without replacing its motion, trust, ID, or rounded-state corrections",
+    "reference_and_exam_source": "unchanged",
+    "privacy": "only public source, synthetic tests and sanitized documentation/evidence; no private packet, plan, rubric, model credentials, or runtime data"
+  },
+  "remaining": [
+    "actual blinded student attempt and independently scored first and revised cuts",
+    "live real-device readability and accessibility review",
+    "actual Apex receiver byte readback",
+    "independent release acceptance and physical continuous clearance"
+  ]
+}
