@@ -1,0 +1,44 @@
+{
+  "schema_version": "kwant/scene-clearance-renderer-regression/1",
+  "status": "candidate-independent-review-pending",
+  "base_commit": "66e6b4c0f36e9e2ed0f9a097a7fdb5938d84f03e",
+  "lane_commit": "38e3ffb97496b465cd8e7bbe2fb95f7427ebd543",
+  "pre_fix_replay": {
+    "atlas_passed": 32,
+    "clearance_passed": 18,
+    "other_convergence_and_graduation_passed": 35,
+    "bobbing_control": {
+      "trusted_reference": true,
+      "scene_duration_s": 0.5,
+      "sample_t_s": 0.3,
+      "dynamic": false,
+      "bob_amplitude_m": 0.1,
+      "candidate_class": "separated",
+      "candidate_gap_mm": 10.0,
+      "renderer_y_m": 0.04,
+      "actual_recorded_envelope_signed_gap_mm": -90.0,
+      "interpretation": "overlapping AABBs only, no physical contact determination"
+    }
+  },
+  "post_fix": {
+    "targeted_pytest_passed": 113,
+    "failed": 0,
+    "skipped": 0,
+    "new_regression_controls": [
+      "direct-trust-escalation",
+      "non-dynamic-bobbing",
+      "underwater-default-bobbing",
+      "renderer-rounded-face-touch",
+      "duplicate-object-identifiers"
+    ],
+    "positive_controls": [
+      "exact-reference trust",
+      "disabled bobbing in underwater scene",
+      "previous narrowed-doorway and loop-closure controls"
+    ]
+  },
+  "scope": "recorded extraction-envelope evidence against static native renderer enclosures only; no continuous or physical collision claim",
+  "private_exam_opened": false,
+  "live_apex_readback": false,
+  "student_graduation_evaluated": false
+}

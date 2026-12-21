@@ -48,7 +48,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from .gait import validate_payload, position_at
+from .gait import validate_payload, position_at, clearance_report
+from .physics import simulate_world_at_time
 
 SCENE_CLEARANCE_SCHEMA = "opencinema/scene-clearance/2"
 SUPPORTED_BOX_GEOMETRIES = {"monolith", "box", "pillar", "sphere", "submersible"}
@@ -185,6 +186,9 @@ def evaluate_scene_clearance(payload_json: str, project: dict[str, Any], scene_i
     frame-lattice sampling. Intervals failing containment contribute no separation
     evidence and leave contact undetermined."""
     parsed = validate_payload(payload_json)
+    # Caller authorization is necessary but not sufficient: the helper also checks
+    # the immutable reference pin so a direct caller cannot promote a fabricated record.
+    trusted = bool(trusted and clearance_report(payload_json).get("status") == "verified")
     scene = next((s for s in project.get("scenes", []) if s.get("id") == scene_id), None)
     if scene is None:
         return {"schema_version": SCENE_CLEARANCE_SCHEMA, "status": "abstained",
@@ -200,12 +204,27 @@ def evaluate_scene_clearance(payload_json: str, project: dict[str, Any], scene_i
     containment_failures = interval_containment_failures(parsed, duration)
     nonconservative_index_set = {f["interval_index"] for f in containment_failures}
 
+    world = scene.get("world") or {}
+    env = str(world.get("environment", "deep_ocean"))
+    underwater = env == "deep_ocean" or float(world.get("fluid_density", 1.025 if env == "deep_ocean" else 0.0)) > 0.2
     abstain = []
     evaluations = []
+    object_ids = [o.get("id") for o in objects]
     for obj in objects:
         oid = obj.get("id") or "<unnamed>"
-        if (obj.get("physics") or {}).get("dynamic"):
+        if not obj.get("id") or object_ids.count(obj.get("id")) != 1:
+            abstain.append({"object_id": oid, "reason": "missing or duplicate object id — renderer state cannot be uniquely bound"})
+            continue
+        physics = obj.get("physics") or {}
+        if physics.get("dynamic"):
             abstain.append({"object_id": oid, "reason": "dynamic physics object — its own swept envelope is unevaluated"})
+            continue
+        # The renderer also bobs non-dynamic objects; a missing amplitude has
+        # an underwater default in the raw simulation contract. No swept enclosure
+        # is computed here, so refuse any positive/invalid amplitude.
+        bob = physics.get("bob_amplitude", 0.08 if underwater else 0.0)
+        if not isinstance(bob, (int, float)) or not math.isfinite(bob) or bob > 0:
+            abstain.append({"object_id": oid, "reason": "bobbing or invalid amplitude — object swept envelope is unevaluated"})
             continue
         geom = obj.get("geometry", "monolith")
         if geom == "ring":
@@ -221,7 +240,14 @@ def evaluate_scene_clearance(payload_json: str, project: dict[str, Any], scene_i
         if abs(rot[2]) > 1e-12:
             abstain.append({"object_id": oid, "reason": "nonzero z-rotation is not rendered (unsupported transform) — authorial intent ambiguous"})
             continue
-        evaluations.append((oid, obj))
+        # With dynamic, bobbing and ring motion excluded, renderer state is
+        # constant. Bind the enclosure to the actual four-decimal native state,
+        # not the unrounded project transform.
+        state = simulate_world_at_time([obj], [], world, 0.0)["objects"][oid]
+        if not _valid_box_object(state):
+            abstain.append({"object_id": oid, "reason": "invalid or degenerate renderer-rounded transform"})
+            continue
+        evaluations.append((oid, {**obj, **state}))
 
     results = []
     for oid, obj in evaluations:
@@ -292,7 +318,7 @@ def evaluate_scene_clearance(payload_json: str, project: dict[str, Any], scene_i
             "nonconservative_interval_count": len(containment_failures),
             "failures": containment_failures[:8],
         },
-        "renderer_conventions": "scale=full dimensions; rotation X-then-Y radians; z-rotation not rendered; non-ring geometry renders as box including sphere literal",
+        "renderer_conventions": "renderer-rounded static transforms; dynamic and bobbing objects excluded; scale=full dimensions; rotation X-then-Y radians; z-rotation not rendered; non-ring geometry renders as box including sphere literal",
         "objects": results,
         "abstentions": abstain,
         "scope": "rendered proxy envelope geometry vs static rendered object enclosures — measurement distinct from the trusted fixed-take source proof; no skeleton, no force, no contact dynamics, no graduation claim",

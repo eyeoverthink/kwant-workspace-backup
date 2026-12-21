@@ -13,7 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from backend.opencinema.gait import keys_sha256, validate_payload
+from backend.opencinema.gait import keys_sha256, validate_payload, envelope_at
+from backend.opencinema.physics import simulate_world_at_time
 from backend.opencinema.scene_clearance import (
     evaluate_scene_clearance, object_enclosure_aabb, box_separation_mm,
     interval_containment_failures,
@@ -167,7 +168,8 @@ def test_unproven_record_downgraded_even_when_disjoint():
 
 def test_trusted_record_supports_separation_measurement():
     far = {"id": "farbox", "geometry": "box", "position": [5.0, 1.0, 5.0], "scale": [0.5, 0.5, 0.5]}
-    result = evaluate_scene_clearance(honest_tiny_payload(), tiny_project(honest_tiny_payload(), far), "S01", trusted=True)
+    proj = doorway_project(extra_objects=[far]); proj["scenes"][0]["duration"] = 9.5
+    result = evaluate_scene_clearance(REFERENCE_JSON, proj, "S01", trusted=True)
     entry = next(o for o in result["objects"] if o["object_id"] == "farbox")
     assert entry["class"] == "separated"
     assert entry["record_trust"] == "trusted-reference"
@@ -179,9 +181,9 @@ def test_measurement_numbers_identical_across_trust_but_claims_differ():
     """Measurement is content; claims need provenance. Same record, same scene: identical
     numbers, different claim strength."""
     far = {"id": "farbox", "geometry": "box", "position": [5.0, 1.0, 5.0], "scale": [0.5, 0.5, 0.5]}
-    proj = tiny_project(honest_tiny_payload(), far)
-    trusted_result = evaluate_scene_clearance(honest_tiny_payload(), proj, "S01", trusted=True)
-    unproven_result = evaluate_scene_clearance(honest_tiny_payload(), proj, "S01", trusted=False)
+    proj = doorway_project(extra_objects=[far]); proj["scenes"][0]["duration"] = 9.5
+    trusted_result = evaluate_scene_clearance(REFERENCE_JSON, proj, "S01", trusted=True)
+    unproven_result = evaluate_scene_clearance(REFERENCE_JSON, proj, "S01", trusted=False)
     t_entry = next(o for o in trusted_result["objects"] if o["object_id"] == "farbox")
     u_entry = next(o for o in unproven_result["objects"] if o["object_id"] == "farbox")
     assert t_entry["min_separation_mm"] == u_entry["min_separation_mm"]
@@ -330,3 +332,57 @@ def test_units_and_distinction_explicit():
     assert result["units"] == "millimeters"
     assert "distinct from the trusted fixed-take source proof" in result["scope"]
     assert "no skeleton" in result["scope"]
+
+
+# Coordinator replay on published PiConvergence18: renderer state is the trust boundary.
+def test_direct_trusted_flag_cannot_promote_synthetic_payload():
+    far = {"id": "farbox", "geometry": "box", "position": [5.0, 1.0, 5.0], "scale": [0.5, 0.5, 0.5]}
+    r = evaluate_scene_clearance(honest_tiny_payload(), tiny_project(honest_tiny_payload(), far), "S01", trusted=True)
+    assert r["record_trust"] == "unproven-record"
+    assert r["objects"][0]["class"] == "indicated-separated-unproven"
+
+
+def test_nondynamic_bobbing_must_abstain_even_with_authentic_reference():
+    parsed = validate_payload(REFERENCE_JSON)
+    t = .3
+    b = envelope_at(parsed, t)
+    low = min(k["bbox"][1] for k in parsed["keys"] if k["t"] <= .5)
+    obj = {"id": "bobbing", "geometry": "box", "position": [(b[0]+b[3])/2, low-.06, (b[2]+b[5])/2],
+           "scale": [.1,.1,.1], "rotation": [0,0,0],
+           "physics": {"dynamic": False, "bob_amplitude": .1, "bob_freq": math.pi/(2*t)}}
+    world = {"environment": "gray_asset_stage", "fluid_density": 0}
+    project = {"scenes": [{"id": "S01", "duration": .5, "world": world}], "objects": [obj]}
+    state = simulate_world_at_time([obj], [], world, t)["objects"]["bobbing"]
+    assert box_separation_mm(b, object_enclosure_aabb({**obj, **state})) < 0
+    r = evaluate_scene_clearance(REFERENCE_JSON, project, "S01", trusted=True)
+    assert r["status"] == "abstained" and not r["objects"]
+    assert "bobbing" in r["abstentions"][0]["reason"]
+
+
+def test_underwater_default_bobbing_is_not_static_in_raw_renderer_contract():
+    obj = {"id": "ocean", "geometry": "box", "position": [5., 1., 5.], "scale": [.5,.5,.5], "physics": {"dynamic": False}}
+    p = tiny_project(honest_tiny_payload(), obj)
+    p["scenes"][0]["world"] = {"environment": "deep_ocean"}
+    r = evaluate_scene_clearance(honest_tiny_payload(), p, "S01")
+    assert r["status"] == "abstained" and "bobbing" in r["abstentions"][0]["reason"]
+    # Explicitly disabled bobbing remains static, even in an underwater scene.
+    obj["physics"]["bob_amplitude"] = 0
+    assert evaluate_scene_clearance(honest_tiny_payload(), p, "S01")["objects"][0]["class"] == "indicated-separated-unproven"
+
+
+def test_renderer_rounding_turns_positive_raw_gap_into_face_touch():
+    obj = {"id": "rounded", "geometry": "box", "position": [.37501,.5,0], "scale": [.25,.25,.25]}
+    p = tiny_project(touching_payload(), obj)
+    envelope = validate_payload(touching_payload())["keys"][0]["bbox"]
+    assert box_separation_mm(envelope, object_enclosure_aabb(obj)) > 0
+    state = simulate_world_at_time([obj], [], p["scenes"][0]["world"], 0)["objects"]["rounded"]
+    assert box_separation_mm(envelope, object_enclosure_aabb({**obj, **state})) == 0
+    assert evaluate_scene_clearance(touching_payload(), p, "S01")["objects"][0]["class"] == "envelope-overlap"
+
+
+def test_duplicate_renderer_object_ids_abstain():
+    obj = {"id": "duplicate", "geometry": "box", "position": [5.,1.,5.], "scale": [.5,.5,.5]}
+    p = tiny_project(honest_tiny_payload(), obj)
+    p["objects"].append({**obj, "position": [0.,1.,0.]})
+    r = evaluate_scene_clearance(honest_tiny_payload(), p, "S01")
+    assert r["status"] == "abstained" and len(r["abstentions"]) == 2
