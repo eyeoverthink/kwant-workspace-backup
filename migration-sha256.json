@@ -315,7 +315,7 @@
   "integrations/Companion17-1-evidence.json": "2ca937828ecff29fbebe0ec0fa20a138c98e7eeb4908be4651a0a6f3872b8afa",
   "integrations/Companion17-1.md": "d1462fb87f2617ef6eb513131f51140d6d4b6207588775ddc5b45d4c90056a8c",
   "integrations/Companion17.md": "07c5e933a4447567cc195f3024a7b988ab22a1de1907d3cf8f58da005c4c196f",
-  "integrations/GitDelivery17.md": "0093c67a94ef014659c41ca05cf52cf584008c09a5a7b9021088f8e483c67cb5",
+  "integrations/GitDelivery17.md": "be78835cfec4f9423180ef3686e2911968957450a43af09e9552c06d28f27721",
   "integrations/OpenCinema16-1-evidence.json": "9d5ac8c6683b7070fbf7f88228b4e3fa96fa3e65937b489e92cc869ff25031e3",
   "integrations/OpenCinema16-1.md": "4e19196276f0eb8a8c7e7714e415bc8b64abee21bea117455334339343f38946",
   "integrations/OpenCinema16-2-evidence.json": "1112065c08abfb94a76ab80cdc215d11a298001813526c92ed3d9a5daf92fb5f",
@@ -326,6 +326,7 @@
   "integrations/PiDirectorGraduation03.md": "326fc30e929282c507443ceb33543b9519fda7bf0b494dae4bb94ca2056120d0",
   "integrations/PiProduction002-evidence.json": "17d0292e289c438a351b92cb60086db9f55c45ebe69838344d34243f24c65f6f",
   "integrations/PiProduction002.md": "676e3e47a8135d01e4d1d1a740122abbfd1242b9c7a7cf45934158d986e76ce6",
+  "integrations/SceneClearance17-CoordinatorReview.json": "8a5beddc638f22b9114b5e5bdb462abc36e86cbeaad500f623cfc7a78acec001",
   "integrations/apex-voice-cypher.patch": "cf56665aba0f65022164eb7e88037349e2c148292c902e5eefb8f954fece3b57",
   "opencinema/.gitignore": "125585c409412dc0fa6451bae8f7d32d204ea6e4194c6f7274d82dc2ae12bf99",
   "opencinema/LICENSE": "7ca66fffa10f48efa7ea9ae793703b31ae9bf3a749c4d93b0f1fa889d580130d",
@@ -425,5 +426,6 @@
   "opencinema/tests/test_product_assignment.py": "c87133ba65012841bbed1c24f7bee8a33f192dd33dde2d0afd1864cf99a0eb45",
   "opencinema/tests/test_render_project_revision.py": "beb7c389330e29c370b839e443c5f2257733bdd9d5f7a050138c57aecc5382b3",
   "tools/lane-delivery-gate.mjs": "14040b44632dda7c4d61becb4971c205b144d323718479de4371daf3de979984",
-  "tools/lane-delivery-gate.test.mjs": "337cee8ce35a4252ecc86958d12f4f127553f0aa66dce35be7ff09e71ffe0cc5"
+  "tools/lane-delivery-gate.test.mjs": "337cee8ce35a4252ecc86958d12f4f127553f0aa66dce35be7ff09e71ffe0cc5",
+  "tools/scene-clearance-counterexamples.py": "81ef33227f8a311cd272742dcbbe6afac5e4fecdaae7ec7de33b40513ab265e6"
 }

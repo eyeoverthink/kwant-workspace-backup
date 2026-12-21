@@ -1,0 +1,37 @@
+{
+  "schema": "kwant.independent-convergence-replay/v1",
+  "current_main": "7001ea88e6e5a8f2bcc80f157cbd048a6840bce5",
+  "atlas": "3ab158f815c88ba46cbb65aad586c0c118f55ac7",
+  "clearance": "249b358e757bd45d79f95b5aadca0c569af37080",
+  "clearance_parent": "7001ea88e6e5a8f2bcc80f157cbd048a6840bce5",
+  "method": "Isolated prior-base checkout; verified exact remote file Git blob hashes from both candidate branches and current main changes. Not a released merge.",
+  "tests": {
+    "passed": 82,
+    "elapsed_seconds": 21.21,
+    "files": [
+      "test_atlas_adversarial.py",
+      "test_director_graduation.py",
+      "test_graduation_replay.py",
+      "test_scene_clearance.py",
+      "test_convergence_safeguards.py",
+      "test_render_project_revision.py"
+    ]
+  },
+  "new_negative_controls": [
+    {
+      "id": "inter-key-anchor-crossing",
+      "expected": "abstention or undetermined: the interpolated anchor crosses the object; supplied per-key bbox cannot claim swept separation",
+      "actual": "separated, 237.5 mm",
+      "passed": false
+    },
+    {
+      "id": "exact-face-touch",
+      "expected": "undetermined, not separated at zero gap",
+      "actual": "separated, -0.0 mm",
+      "passed": false
+    }
+  ],
+  "reproduce": "python tools/scene-clearance-counterexamples.py PATH/TO/opencinema",
+  "disposition": "hold clearance integration pending revised branch and independently replayed controls; atlas candidate narrowly accepted in Relay; graduation and Apex live receipt not evaluated",
+  "privacy": "synthetic counterexamples only; no examination materials"
+}

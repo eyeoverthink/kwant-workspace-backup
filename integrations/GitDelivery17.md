@@ -46,3 +46,7 @@ The direct instructions to Devin A and Devin B were sent in their existing sessi
 ## Independent candidate replay
 
 The exact four remote blobs were checked against local Git blob hashes in an isolated prior-base checkout; **49 tests passed** (32 atlas adversarial and 17 director regressions). See [the independent replay receipt](Atlas13-r6-CoordinatorReview.json). This is narrow candidate evidence, not a merged-release verdict. Concurrent main advanced to `7001ea8`; combined replay is pending.
+
+## Combined candidate replay and clearance hold
+
+Both Devin branches have been observed on GitHub. The exact atlas and clearance candidates, with current main 7001ea8, passed **82 existing tests** in an isolated checkout. Two independent synthetic negative controls nevertheless failed: an inter-key anchor crossing falsely reported 237.5 mm separation, and exact AABB contact reported separated at -0.0 mm. See [review receipt](SceneClearance17-CoordinatorReview.json) and [counterexample script](../tools/scene-clearance-counterexamples.py). The clearance branch is held for the author fix and an independent replay; it is not a physical-continuity proof. Both authors received direct follow-ups.
