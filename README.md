@@ -53,6 +53,10 @@ From `opencinema`, run `node --no-warnings --test tests/convergence_gate.test.cj
 
 Rebuild the original 16-second Pi commercial directly from the brief, authorized recordings and native OpenCinema compositor. The [reproduction and local Apex handoff guide](opencinema/pilot/COMMERCIAL15.md) and [measured release evidence](integrations/PiCommercial15-evidence.json) document the exact review boundary. The archived commercial matches both fresh builds byte-for-byte. Independent acceptance and live intake remain pending.
 
+### OpenCinema Integration 16
+
+The actual OpenCinema source now includes the two audited Cypher and gait adapters, strengthened native export evidence checks, and an honest root-motion preview scope. See the [integration guide](integrations/OpenCinema16.md) and [measured results](integrations/OpenCinema16-evidence.json). The commercial and original assets remain preserved; independent review and live intake are still pending.
+
 ### Apex voice cypher
 
 From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179](http://127.0.0.1:5179/cypher/). This directory contains the Apex code and assets used by the avatar and voice pipeline. The optional MCP renderer needs `npm ci` and `npx playwright install chromium` from **apex-studio/fraymus**. See the [Apex voice guide](apex-studio/fraymus/README.md) and the [original integration patch](integrations/apex-voice-cypher.patch).
@@ -62,7 +66,7 @@ From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179
 - Character Studio and the approved 3D portrait room were imported from `c991e4225f4aa4da7101f4b20aafff4435095fb4`.
 - Apex’s voice and render integration and its runtime files were imported from `8e594851638e77d8c248604ef00de2ec165e5afb`.
 - OpenCinema and the commercial pilot source were imported from `aa9a9fcdfb00571a57e33bea2eaa4aac583f2042`; source deltas for native Cypher integration and the convergence gate are consolidated here from `4212eee48e688ba74e2c1c48b18e325a3f72eede` and `3b4f96514a3acda7695172375bdad1260281b071`.
-- The commercial passed the local automated examination. Pi’s storefront uses simulated credits. Commercial acceptance and Academy promotion require human review. The [historical pilot board snapshot](deliverables/pi-director/board-reconciliation.json) recorded a 0.9432 mm ankle separation. The subsequently corrected gait was independently accepted at PiLanding07 r5; native gait integration and physical-force verification remain separate and unfinished.
+- The commercial passed the local automated examination. Pi’s storefront uses simulated credits. Commercial acceptance and Academy promotion require human review. The [historical pilot board snapshot](deliverables/pi-director/board-reconciliation.json) recorded a 0.9432 mm ankle separation. The subsequently corrected gait was independently accepted at PiLanding07 r5; native root-motion integration is implemented in the review candidate, while skeletal playback, scene clearance and physical-force verification remain unfinished.
 - Run `python tools/verify-migration.py` after cloning to verify the imports, the 17-cue Flow timeline, and the shipped commercial examination.
 
 ![Pi introducing Juniper & Rail Coffee](deliverables/pi-director/commercial-poster.jpg)

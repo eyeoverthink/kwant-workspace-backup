@@ -39,6 +39,7 @@ export const InspectorPanel: React.FC<Props> = ({
 
   const includesTitles = project?.scenes.some(s => s.screen_title);
   const includesAtlas = project?.characters.some(c => c.expression_atlas);
+  const includesMovement = project?.scenes.some(s => Object.keys(s.movements || {}).length > 0);
   const includesReference = project?.scenes.some(s => Object.values(s.expressions || {}).some(t => t.reference_binding));
   useEffect(() => {
     if (project) {
@@ -109,7 +110,10 @@ export const InspectorPanel: React.FC<Props> = ({
       setTruthUrl(resp.render.ground_truth_url || '');
       setVideoUrl(resp.render.download_url);
       setSrtUrl(resp.render.srt_url || '');
-      setStatus(`Rendered ${resp.render.filename} (${resp.render.duration_s}s, ${(resp.render.size_bytes / 1024).toFixed(0)} KB, TTS lines: ${resp.render.tts_lines}).`);
+      const evidence = resp.render.reference_evidence;
+      const referenceNotice = includesReference ? (evidence?.status === 'complete-reference-pixel-coverage' ? ' Reference: complete pixel coverage (local reference only).' : ` Reference unverified: ${evidence?.reason || 'no complete receipt'}.`) : '';
+      const movementNotice = includesMovement ? ' Root-motion proxy only; scene clearance and skeletal playback unverified.' : '';
+      setStatus(`Rendered ${resp.render.filename} (${resp.render.duration_s}s, ${(resp.render.size_bytes / 1024).toFixed(0)} KB, TTS lines: ${resp.render.tts_lines}).${referenceNotice}${movementNotice}`);
     } catch (err) {
       setStatus(`Render error: ${(err as Error).message}`);
     } finally {
@@ -320,7 +324,8 @@ export const InspectorPanel: React.FC<Props> = ({
             </label>
             <label className="hint"><input type="checkbox" checked={exportTruth} onChange={e => setExportTruth(e.target.checked)} /> Export renderer ground truth</label>
             <button className="btn btn-primary" disabled={busy} onClick={handleRenderBackend}>Render Native MP4</button>
-            {!includesTitles && !includesReference && <button className="btn" disabled={busy} onClick={handleRenderThree}>Render Three.js WebGL → MP4</button>}
+            {includesMovement && <p className="hint" role="status">Native root-motion proxy only. The live Three.js preview does not play this gait. Current scene clearance is unverified.</p>}
+            {!includesTitles && !includesReference && !includesMovement && <button className="btn" disabled={busy} onClick={handleRenderThree}>Render Three.js WebGL → MP4</button>}
             {videoUrl && (
               <>
                 <video className="preview-vid" src={videoUrl} controls playsInline />
@@ -337,8 +342,8 @@ export const InspectorPanel: React.FC<Props> = ({
             <h4>Engine Adapters</h4>
             <button
               className="btn btn-xs"
-              disabled={includesAtlas}
-              title={includesAtlas ? 'Use a Fraymus animated GLB for Blender performances' : undefined}
+              disabled={includesAtlas || includesMovement}
+              title={includesAtlas || includesMovement ? 'Use a Fraymus animated GLB for Blender performances' : undefined}
               onClick={async () => {
                 if (!project) return;
                 const r = await api.exportBlender(project.project_id, '8k');

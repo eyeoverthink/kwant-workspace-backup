@@ -10,6 +10,7 @@ from contextlib import nullcontext
 from fractions import Fraction
 from math import ceil
 from ..cypher_contract import has_reference_binding
+from ..gait import has_movement_tracks
 import json
 import shutil
 import subprocess
@@ -55,7 +56,8 @@ def render_project_mp4(
     ground_truth: bool = False,
 ) -> dict[str, Any]:
     bound = has_reference_binding(project)
-    if bound:
+    movement = has_movement_tracks(project)
+    if bound or movement:
         # Revalidate at the render boundary rather than trusting a saved badge.
         from ..schema import MovieProject
         MovieProject.model_validate(project)
@@ -63,8 +65,8 @@ def render_project_mp4(
     if not ffmpeg:
         raise RuntimeError("FFmpeg not found on PATH.")
 
-    if engine == "blender" and any(c.get("expression_atlas") for c in project.get("characters", [])):
-        raise ValueError("Use the native OpenCinema renderer for expression-atlas projects.")
+    if engine == "blender" and (movement or any(c.get("expression_atlas") for c in project.get("characters", []))):
+        raise ValueError("Use the native OpenCinema renderer for atlas or root-motion proxy projects.")
 
     exports_dir.mkdir(parents=True, exist_ok=True)
     renders_dir.mkdir(parents=True, exist_ok=True)
@@ -197,11 +199,23 @@ def render_project_mp4(
 
     shutil.rmtree(work_dir, ignore_errors=True)
     size_bytes = out_path.stat().st_size
+    reference_evidence = {"status": "not-applicable", "scope": "no reference-bound expression track"}
+    if bound:
+        reference_evidence = {"status": "unverified", "reason": "complete native truth and original timing required"}
+        if truth_path and use_fps == project["fps"] and requested_duration == proj_dur:
+            from ..cypher_evidence import verify_reference_render
+            try:
+                reference_evidence = verify_reference_render(project, out_path, truth_path)
+            except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                # The preview still exists, but it cannot carry a verified label.
+                reference_evidence = {"status": "unverified", "reason": str(exc)}
     return {
         "filename": out_path.name,
         "output_path": str(out_path),
         "download_url": f"/exports/{out_path.name}",
         "ground_truth_url": f"/exports/{truth_path.name}" if truth_path else None,
+        "reference_evidence": reference_evidence,
+        "movement_evidence": {"status": "root-motion-proxy-only", "scene_clearance": "unverified", "skeletal_playback": "unsupported"} if movement else {"status": "not-applicable"},
         "requested_duration_s": requested_duration,
         "reference_frame_policy": "ceil-sample-coverage" if bound else "legacy-round",
         "container_rounding_s": dur_s - requested_duration,
@@ -228,8 +242,8 @@ def start_frame_session(
     exports_dir: Path = EXPORTS_DIR,
     renders_dir: Path = RENDERS_DIR,
 ) -> dict[str, Any]:
-    if has_reference_binding(project):
-        raise ValueError("Use native rendering for frame-evidenced Cypher reference rehearsals.")
+    if has_reference_binding(project) or has_movement_tracks(project):
+        raise ValueError("Use native rendering for frame-evidenced Cypher or root-motion proxy rehearsals.")
     sid = uuid.uuid4().hex[:12]
     sdir = renders_dir / f"sess_{sid}"
     fdir = sdir / "frames"

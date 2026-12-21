@@ -116,6 +116,7 @@ export interface SceneSpec {
       speech_alignment: 'unverified';
       scope: 'local-reference-only';
     } | null }> ;
+  movements?: Record<string, { payload: string; reference_binding?: { reference_id: string; scope: string } | null }>;
   voice_wav?: string | null;
   screen_title?: { brand: string; headline: string; detail: string; action: string } | null;
 }

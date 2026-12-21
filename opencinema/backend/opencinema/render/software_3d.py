@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from ..expression import CELLS, atlas_cells, cell_at
 from ..camera_vault import interpolate_keyframes
+from ..gait import position_at, validate_payload
 from ..physics import simulate_world_at_time
 from ..schema import ENVIRONMENT_DEFAULTS
 
@@ -294,9 +295,14 @@ def render_frame_pil(
         cid = ch.get("id", "explorer_01")
         st = phys["characters"].get(cid, {"position": ch.get("base_position", [-1.15, 0.0, 1.65])})
         cx, cy, cz = st["position"]
+        movement = (active_sc.get("movements") or {}).get(cid)
+        if movement:
+            cx, cy, cz = position_at(validate_payload(movement["payload"]), local_t)
         atlas = ch.get("expression_atlas")
         if atlas:
-            if not any(beat["id"] == cid for beat in active_sc.get("characters", [])) and cid not in active_sc.get("expressions", {}):
+            if (not any(beat["id"] == cid for beat in active_sc.get("characters", []))
+                    and cid not in active_sc.get("expressions", {})
+                    and cid not in (active_sc.get("movements") or {})):
                 continue
             take = active_sc.get("expressions", {}).get(cid)
             cell = cell_at(take["cypher"], math.floor(local_t * 1000 + 1e-7)) if take else "A1"

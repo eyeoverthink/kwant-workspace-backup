@@ -75,6 +75,9 @@ def main():
     if a.render:
         delivery = api_render_mp4(new_id, RenderRequest(width=320,height=180,max_duration_s=new["total_duration_s"],
              enable_tts=False,ground_truth=True))["render"]
+        evidence = delivery.get("reference_evidence", {})
+        if evidence.get("status") != "complete-reference-pixel-coverage":
+            raise ValueError(f"Reference preview unverified: {evidence.get('reason', 'missing receipt')}")
         movie = out / delivery["filename"]
         truth_path = out / Path(delivery["ground_truth_url"]).name
         probe = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0",
@@ -108,7 +111,7 @@ def main():
                             "frame_pts": "exact at native fps", "duration_s": stream["duration"],
                             "reference_sample_checks":exact, "reference_visible":visible,
                             "movie_sha256":sha256(movie.read_bytes()).hexdigest(),
-                            "scope": "native sampled expression selection and timing; no source-actor or phoneme claim"}
+                            "scope": "native sampled expression selection and timing; no source-actor or phoneme claim", "reference_evidence": evidence}
     (out / "integration-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report,indent=2))
 
