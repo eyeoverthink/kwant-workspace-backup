@@ -20,7 +20,8 @@ def probe(movie):
     ]))["streams"]
 
 
-def examine(folder, revision, brief):
+def examine(folder, revision, brief, *, product_ids=None, offer_terms=("tasting box",)):
+    """Examine a cut with the original coffee defaults or explicit product requirements."""
     stem = f"commercial-r{revision}"
     project_path = folder / f"{stem}.json"
     movie = folder / f"{stem}.mp4"
@@ -35,12 +36,18 @@ def examine(folder, revision, brief):
     for scene in cuts:
         samples = [frame for frame in frames if frame["scene_id"] == scene["id"]]
         presented = [entity for f in samples for entity in f["entities"] if entity["id"] == "pi"]
-        product = [entity for f in samples for entity in f["entities"] if entity["id"].startswith("box-")]
+        product = [entity for frame in samples for entity in frame["entities"]
+                   if (entity["id"] in product_ids if product_ids else entity["id"].startswith("box-"))]
+        product_visibility = {
+            part: sum(entity["id"] == part and entity["visible_pixels"] >= 200 for entity in product)
+            for part in (product_ids or ())
+        }
         measurements[scene["id"]] = {
             "frames": len(samples),
             "pi_visible_samples": sum(entity["visible_pixels"] >= 1500 for entity in presented),
             "visible_expressions": sorted({entity["expression"] for entity in presented if entity["visible_pixels"] > 0}),
             "visible_product_samples": sum(entity["visible_pixels"] >= 200 for entity in product),
+            **({"product_part_frames": product_visibility} if product_ids else {}),
         }
     wav = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(movie), "-vn", "-ac", "1",
                                    "-ar", "8000", "-f", "s16le", "-"])
@@ -54,14 +61,18 @@ def examine(folder, revision, brief):
     region = pixels[round(video["height"]*.75):round(video["height"]*.83), :round(video["width"]*.43)].astype(int)
     cta_pixels = int(((region[:,:,0] > 150) & (region[:,:,0] > region[:,:,1] + 20)).sum())
     show = measurements[cuts[0]["id"]]
+    pack_shot = measurements[cuts[1]["id"]]
+    complete_product = (all(n >= .8 * pack_shot["frames"] for n in pack_shot["product_part_frames"].values())
+                        if product_ids else pack_shot["visible_product_samples"] >= pack_shot["frames"])
+    pack_title = " ".join(cuts[1]["screen_title"]["headline"].casefold().split())
     checks = {
         "widescreen_mp4_with_audio": (video["codec_name"], audio["codec_name"], video["width"], video["height"]) == ("h264","aac",1280,720),
         "duration_12_to_20_seconds": 12 <= float(video["duration"]) <= 20,
         "frame_and_audio_timing": count == header["frames"] == len(frames) and abs(float(video["duration"]) - float(audio["duration"])) <= 1 / fps,
         "audible_track": rms > .025,
         "visible_host_and_speech": show["pi_visible_samples"] >= int(.9 * show["frames"]) and len(set(show["visible_expressions"]) & {"D1", "D2", "D3", "D4"}) >= 3,
-        "visible_product": measurements[cuts[1]["id"]]["visible_product_samples"] >= measurements[cuts[1]["id"]]["frames"],
-        "brand_and_offer": cuts[0]["screen_title"]["brand"].casefold() == brief["client"].casefold() and "tasting box" in cuts[1]["screen_title"]["headline"].casefold(),
+        "visible_product": complete_product,
+        "brand_and_offer": cuts[0]["screen_title"]["brand"].casefold() == brief["client"].casefold() and all(term.casefold() in pack_title for term in offer_terms),
         "usable_call_to_action": cuts[-1]["screen_title"]["action"] == brief["call_to_action"] and measurements[cuts[-1]["id"]]["frames"] / fps >= 2.5 and cta_pixels >= 50,
     }
     return {

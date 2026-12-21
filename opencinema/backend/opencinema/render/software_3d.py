@@ -374,16 +374,21 @@ def render_frame_pil(
     if title:
         # An opaque title panel also masks world entities for visibility measurements.
         panel = (0, 0, round(width * .43), height - 1)
-        draw.rectangle(panel, fill="#101e1b")
+        panel_color, accent, heading, secondary, action = (
+            ("#141c2c", "#f7aa76", "#f3f6ff", "#ced9e6", "#ffbc8a")
+            if title.get("theme") == "slate" else
+            ("#101e1b", "#e6a270", "#f6efdf", "#c8d8cc", "#ffbc8a")
+        )
+        draw.rectangle(panel, fill=panel_color)
         if label_draw is not None:
             label_draw.rectangle(panel, fill=0)
         margin = round(width * .05)
-        draw.rectangle((margin, height * .20, margin + width * .048, height * .212), fill="#e6a270")
+        draw.rectangle((margin, height * .20, margin + width * .048, height * .212), fill=accent)
         for key, fraction, vertical, color in (
-            ("brand", .032, .25, "#e6a270"),
-            ("headline", .093, .34, "#f6efdf"),
-            ("detail", .044, .63, "#c8d8cc"),
-            ("action", .040, .76, "#ffbc8a"),
+            ("brand", .032, .25, accent),
+            ("headline", .093, .34, heading),
+            ("detail", .044, .63, secondary),
+            ("action", .040, .76, action),
         ):
             value = title.get(key, "")
             if not value:

@@ -1,0 +1,370 @@
+{
+  "profile": {
+    "id": "pi",
+    "name": "Pi",
+    "profession": "Commercial director",
+    "appearance": "Fedora, warm brown complexion, trimmed goatee",
+    "voice": "Microsoft David Desktop",
+    "curriculum": "Creative Academy commercial production",
+    "promotion": "Independent human sign-off pending",
+    "mode": "simulation"
+  },
+  "storefront": {
+    "name": "Pi Commercial Studio",
+    "listing": "Original 15-second commercial",
+    "price_credits": 40,
+    "fulfillment": "MP4 with captions, editable OpenCinema project and one revision",
+    "mode": "simulation",
+    "sales": 0,
+    "currency": "studio credits"
+  },
+  "balance_credits": 46,
+  "ledger": [
+    {
+      "entry": "opening",
+      "delta_credits": 100
+    },
+    {
+      "entry": "juniper-rail-001:brief",
+      "delta_credits": -4
+    },
+    {
+      "entry": "juniper-rail-001:first-cut",
+      "delta_credits": -12
+    },
+    {
+      "entry": "juniper-rail-001:revision",
+      "delta_credits": -8
+    },
+    {
+      "entry": "juniper-rail-001:mix-fix",
+      "delta_credits": -4
+    },
+    {
+      "entry": "morrow-desk-002:direction",
+      "delta_credits": -4
+    },
+    {
+      "entry": "morrow-desk-002:voice",
+      "delta_credits": -5
+    },
+    {
+      "entry": "morrow-desk-002:production",
+      "delta_credits": -12
+    },
+    {
+      "entry": "morrow-desk-002:examination",
+      "delta_credits": -5
+    }
+  ],
+  "inventory": {
+    "commercial-tool": "Brief → local voice → editable OpenCinema project → MP4",
+    "desktop-product-commercial": "Reusable three-shot desk accessory recipe",
+    "examiner": "Read-only decoded-media and renderer-evidence checks",
+    "pi-256": "16-cell Fraymus expression atlas",
+    "portrait-stage": "Approved Pi Blender portrait room",
+    "voice": "Microsoft David Desktop local speech"
+  },
+  "memory": {
+    "juniper-rail-001:revision": "Preserve product framing and hold the market call to action on the final card.",
+    "morrow-desk-002": "Match the spoken invitation and the on-screen call to action. Check that every named product part is visible in the product shot."
+  },
+  "education": [
+    {
+      "skill": "Compile and animate an expression track",
+      "status": "Technical checks passed",
+      "evidence": "1b80807f2527aa2d28c67d9dd42d31bca075bf2b2453554ef971adba6b4eda5d"
+    },
+    {
+      "skill": "Present a modular desk accessory",
+      "status": "Technical checks passed",
+      "evidence": "842e60e772947c7df1909b54e264bef2022055997857307ce24c4ac72ae73d6d"
+    },
+    {
+      "skill": "Produce a voiced commercial",
+      "status": "Technical checks passed",
+      "evidence": "1b80807f2527aa2d28c67d9dd42d31bca075bf2b2453554ef971adba6b4eda5d"
+    },
+    {
+      "skill": "Revise against an examination",
+      "status": "Technical checks passed",
+      "evidence": "1b80807f2527aa2d28c67d9dd42d31bca075bf2b2453554ef971adba6b4eda5d"
+    }
+  ],
+  "production_history": [
+    {
+      "schema": "creative-academy/commercial-exam-1",
+      "reviewer": "Read-only automated examiner",
+      "project": "juniper-rail-001-r1",
+      "movie_sha256": "743df5126739e7809c8cc907769d514f1dd065645588086c1c21de91ac430593",
+      "project_sha256": "d788aa2e5cbce0f8d028bf206992b39c1198e451b582cf6ca83a252b59675640",
+      "truth_sha256": "b1f387873382eb09816f065d50d4b87bc8aba3bf91201c96b5dad686a1aaa07f",
+      "verdict": "revise",
+      "checks": {
+        "widescreen_mp4_with_audio": true,
+        "duration_12_to_20_seconds": true,
+        "frame_and_audio_timing": false,
+        "audible_track": true,
+        "visible_host_and_speech": true,
+        "visible_product": false,
+        "brand_and_offer": true,
+        "usable_call_to_action": false
+      },
+      "revision": 1,
+      "observed": {
+        "frames": 394,
+        "duration_s": 15.76,
+        "audio_rms": 0.1178,
+        "cta_pixels": 0,
+        "scenes": {
+          "S01": {
+            "frames": 141,
+            "pi_visible_samples": 141,
+            "visible_expressions": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 141
+          },
+          "S02": {
+            "frames": 147,
+            "pi_visible_samples": 0,
+            "visible_expressions": [],
+            "visible_product_samples": 39
+          },
+          "S03": {
+            "frames": 113,
+            "pi_visible_samples": 113,
+            "visible_expressions": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 113
+          }
+        }
+      },
+      "customer_evaluation": {
+        "status": "simulated",
+        "decision": "revision requested"
+      }
+    },
+    {
+      "schema": "creative-academy/commercial-exam-1",
+      "reviewer": "Read-only automated examiner",
+      "project": "juniper-rail-001-r2",
+      "movie_sha256": "4ddd3427c6940e8aa33980a5a52b831cc0f1b5686efd67456585179d5a62dc91",
+      "project_sha256": "ca0ef706bd5a3be19c67b9e29a9d4b57622913d0ad7aca78841b8ff5ae12b9f9",
+      "truth_sha256": "ded9baa91db3b34df39e830e49fdc579e801b5193987e7ab1b64a371eb252df0",
+      "verdict": "revise",
+      "checks": {
+        "widescreen_mp4_with_audio": true,
+        "duration_12_to_20_seconds": true,
+        "frame_and_audio_timing": false,
+        "audible_track": true,
+        "visible_host_and_speech": true,
+        "visible_product": true,
+        "brand_and_offer": true,
+        "usable_call_to_action": true
+      },
+      "revision": 2,
+      "observed": {
+        "frames": 401,
+        "duration_s": 16.04,
+        "audio_rms": 0.1173,
+        "cta_pixels": 1656,
+        "scenes": {
+          "S01": {
+            "frames": 141,
+            "pi_visible_samples": 141,
+            "visible_expressions": [
+              "A2",
+              "A3",
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 423
+          },
+          "S02": {
+            "frames": 147,
+            "pi_visible_samples": 0,
+            "visible_expressions": [],
+            "visible_product_samples": 441
+          },
+          "S03": {
+            "frames": 113,
+            "pi_visible_samples": 113,
+            "visible_expressions": [
+              "A2",
+              "A3",
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 339
+          }
+        }
+      },
+      "customer_evaluation": {
+        "status": "simulated",
+        "decision": "revision requested"
+      }
+    },
+    {
+      "schema": "creative-academy/commercial-exam-1",
+      "reviewer": "Read-only automated examiner",
+      "project": "juniper-rail-001-r3",
+      "movie_sha256": "1b80807f2527aa2d28c67d9dd42d31bca075bf2b2453554ef971adba6b4eda5d",
+      "project_sha256": "861afaa78590ad03935ebf95dbf8921fbdb483bf79b259b828dae7ca4695b705",
+      "truth_sha256": "c59547e81d5a09794020e7fc2425773b18c138e3fd5b26dfd141e3796ad48718",
+      "verdict": "pass",
+      "checks": {
+        "widescreen_mp4_with_audio": true,
+        "duration_12_to_20_seconds": true,
+        "frame_and_audio_timing": true,
+        "audible_track": true,
+        "visible_host_and_speech": true,
+        "visible_product": true,
+        "brand_and_offer": true,
+        "usable_call_to_action": true
+      },
+      "revision": 3,
+      "observed": {
+        "frames": 401,
+        "duration_s": 16.04,
+        "audio_rms": 0.1175,
+        "cta_pixels": 1652,
+        "scenes": {
+          "S01": {
+            "frames": 141,
+            "pi_visible_samples": 141,
+            "visible_expressions": [
+              "A2",
+              "A3",
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 423
+          },
+          "S02": {
+            "frames": 147,
+            "pi_visible_samples": 0,
+            "visible_expressions": [],
+            "visible_product_samples": 441
+          },
+          "S03": {
+            "frames": 113,
+            "pi_visible_samples": 113,
+            "visible_expressions": [
+              "A2",
+              "A3",
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 339
+          }
+        }
+      },
+      "customer_evaluation": {
+        "status": "simulated",
+        "decision": "ready for portfolio review"
+      }
+    },
+    {
+      "schema": "creative-academy/commercial-exam-1",
+      "reviewer": "Read-only automated examiner",
+      "project": "morrow-desk-002-r3",
+      "movie_sha256": "842e60e772947c7df1909b54e264bef2022055997857307ce24c4ac72ae73d6d",
+      "project_sha256": "3a3e025301199e6e933868b9cfc2e3cf01564eb517d35c269a30f3705973c0bc",
+      "truth_sha256": "dd1839698c526459ba55abd635bc7652effa8bf4900ab2d1a9a3afed51c4b0bc",
+      "verdict": "pass",
+      "checks": {
+        "widescreen_mp4_with_audio": true,
+        "duration_12_to_20_seconds": true,
+        "frame_and_audio_timing": true,
+        "audible_track": true,
+        "visible_host_and_speech": true,
+        "visible_product": true,
+        "brand_and_offer": true,
+        "usable_call_to_action": true
+      },
+      "revision": 3,
+      "observed": {
+        "frames": 359,
+        "duration_s": 14.36,
+        "audio_rms": 0.1142,
+        "cta_pixels": 1859,
+        "scenes": {
+          "S01": {
+            "frames": 116,
+            "pi_visible_samples": 116,
+            "visible_expressions": [
+              "A2",
+              "A3",
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 348,
+            "product_part_frames": {
+              "dock-catchall": 116,
+              "dock-pen-rest": 116,
+              "dock-cable": 116
+            }
+          },
+          "S02": {
+            "frames": 143,
+            "pi_visible_samples": 0,
+            "visible_expressions": [],
+            "visible_product_samples": 429,
+            "product_part_frames": {
+              "dock-catchall": 143,
+              "dock-pen-rest": 143,
+              "dock-cable": 143
+            }
+          },
+          "S03": {
+            "frames": 100,
+            "pi_visible_samples": 100,
+            "visible_expressions": [
+              "A2",
+              "A3",
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "visible_product_samples": 300,
+            "product_part_frames": {
+              "dock-catchall": 100,
+              "dock-pen-rest": 100,
+              "dock-cable": 100
+            }
+          }
+        }
+      },
+      "customer_evaluation": {
+        "status": "simulated",
+        "decision": "ready for portfolio review"
+      }
+    }
+  ],
+  "selected_skills": [
+    "product-led",
+    "overview",
+    "audio-driven-cypher",
+    "native-cinema",
+    "decoded-media-review"
+  ]
+}

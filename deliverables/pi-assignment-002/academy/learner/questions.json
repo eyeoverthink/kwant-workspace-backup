@@ -1,0 +1,50 @@
+[
+  {
+    "image": "still-01.png",
+    "questions": [
+      "Is the fedora presenter visible? If so, are the eyes closed?",
+      "Mark the visible bounds of the presenter and each visible organizer module.",
+      "When an entity is unobservable, answer unknown and explain why."
+    ]
+  },
+  {
+    "image": "still-02.png",
+    "questions": [
+      "Is the fedora presenter visible? If so, are the eyes closed?",
+      "Mark the visible bounds of the presenter and each visible organizer module.",
+      "When an entity is unobservable, answer unknown and explain why."
+    ]
+  },
+  {
+    "image": "still-03.png",
+    "questions": [
+      "Is the fedora presenter visible? If so, are the eyes closed?",
+      "Mark the visible bounds of the presenter and each visible organizer module.",
+      "When an entity is unobservable, answer unknown and explain why."
+    ]
+  },
+  {
+    "image": "still-04.png",
+    "questions": [
+      "Is the fedora presenter visible? If so, are the eyes closed?",
+      "Mark the visible bounds of the presenter and each visible organizer module.",
+      "When an entity is unobservable, answer unknown and explain why."
+    ]
+  },
+  {
+    "image": "still-05.png",
+    "questions": [
+      "Is the fedora presenter visible? If so, are the eyes closed?",
+      "Mark the visible bounds of the presenter and each visible organizer module.",
+      "When an entity is unobservable, answer unknown and explain why."
+    ]
+  },
+  {
+    "image": "still-06.png",
+    "questions": [
+      "Is the fedora presenter visible? If so, are the eyes closed?",
+      "Mark the visible bounds of the presenter and each visible organizer module.",
+      "When an entity is unobservable, answer unknown and explain why."
+    ]
+  }
+]

@@ -118,7 +118,7 @@ export interface SceneSpec {
     } | null }> ;
   movements?: Record<string, { payload: string; reference_binding?: { reference_id: string; scope: string } | null }>;
   voice_wav?: string | null;
-  screen_title?: { brand: string; headline: string; detail: string; action: string } | null;
+  screen_title?: { brand: string; headline: string; detail: string; action: string; theme?: 'forest' | 'slate' } | null;
 }
 
 export interface MulticamMarker {

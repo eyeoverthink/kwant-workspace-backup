@@ -1,0 +1,11 @@
+{
+  "schema": "pi-commercial-component/1",
+  "files": {
+    "pilot/tools/assignment002.py": "bd6161ce3bf0dab963325bb15600d0fbf4ed7895880114fc886684b5dd2806fa",
+    "pilot/tools/direct_assignment.py": "7b3f6bff5987fc3df20e3761b12ef8ab08978f18c50fda575530415ebbcef0bf",
+    "pilot/tools/voice.mjs": "562c7ae8e1604c5e5922f139b1c99a673457abf3a762a428f15ea30e79492387",
+    "pilot/tools/examine.py": "1b318659e980e2f06ea3730429e9225f6fc30747e6cca4ffdb8ab70e418118dd",
+    "pilot/tools/academy.py": "9c4c9317a6770d954c2d45ff8b3ce9f166587932e4012aca680f06c47d3dd8d2",
+    "backend/opencinema/render/compositor.py": "7ecf23838dae55a8e993f83f28405f4a829a93c583d901439e33712962a84bbb"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "pi-commercial-production/1",
+  "status": "local-technical-pass-review-pending",
+  "assignment": "002",
+  "simulation": true,
+  "customer_sales": 0,
+  "timing": {
+    "frames": 359,
+    "frame_pts_exact": true,
+    "fps": 25,
+    "video_seconds": "14.360000",
+    "audio_seconds": "14.360000",
+    "both_start_at_zero": true
+  },
+  "exam_passes": 8,
+  "exam_total": 8,
+  "voice_sources": {
+    "S01": {
+      "kind": "local-tts",
+      "sha256": "a4df79be977ccedd9e8c9e633819f252d4de8ffaf5332e17dd8c9c3b7f05c848",
+      "sample_rate_hz": 22050,
+      "samples": 94568
+    },
+    "S02": {
+      "kind": "local-tts",
+      "sha256": "0e9f131a79ceddb8cbe38659b36fe0a0e8db825b3958af0403eec6a7a5e90826",
+      "sample_rate_hz": 22050,
+      "samples": 118267
+    },
+    "S03": {
+      "kind": "local-tts",
+      "sha256": "42ad7a188991f8c66a17e1f5423f81b79f9390163d5212739070597311f05b2a",
+      "sample_rate_hz": 22050,
+      "samples": 60506
+    }
+  },
+  "direction_mode": "replayed-direction",
+  "editorial_attempts": 2,
+  "asset_manifest": {
+    "commercial-r3.mp4": "842e60e772947c7df1909b54e264bef2022055997857307ce24c4ac72ae73d6d",
+    "commercial-r3.json": "3a3e025301199e6e933868b9cfc2e3cf01564eb517d35c269a30f3705973c0bc",
+    "commercial-r3.srt": "ce4473f9ec2c0a420e55824994bbd88d65645767b4fbf0606660e866eec1f571",
+    "commercial-r3.truth.jsonl": "dd1839698c526459ba55abd635bc7652effa8bf4900ab2d1a9a3afed51c4b0bc",
+    "recipe.json": "e4e4e2c7163eef457eca1f0219e8873323baca433857747ce63d3981a2a793b0",
+    "exam-r3.json": "058e655c5d95f98fdb12cbb5151cc2669d2b86f2efa132466ec503c54cc3418c",
+    "tool-recipe.json": "683d317a1d832ce4738b52ec4ddad176fa8821b0f4e18280b7300825b9344ed0",
+    "component.json": "f8a0bda5ae87cfada41056cec91f172a1fd944144d73d7f6a13b5cb792c57e3e",
+    "creative-direction.json": "9a818d83bb48044b25d26341c10ccb39ab114507fed2c29bd7487c82eb1a011d",
+    "pi-business.json": "4d14ff01037c531a0f7641a52478dffbbfe47a04702048084970a72236aeac04",
+    "academy/learner/questions.json": "bd1221dadcd52c0e581189935da864443a625aa2ef15c4f5ff9858a1d084553f"
+  },
+  "gate": "hold",
+  "apex": {
+    "status": "byte-match",
+    "scope": "local review candidate",
+    "sha256": "842e60e772947c7df1909b54e264bef2022055997857307ce24c4ac72ae73d6d"
+  }
+}

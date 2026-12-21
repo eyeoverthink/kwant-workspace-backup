@@ -61,6 +61,10 @@ The actual OpenCinema source now includes the two audited Cypher and gait adapte
 
 The [coordinated verification follow-up](integrations/OpenCinema16-1.md) publishes the owner-authorized derived gait fixture, replays native pixel evidence before Apex handoff, and records the expanded cross-platform regression results. The original commercial, source GLB, live Relay state, and independent acceptance boundary are unchanged.
 
+### Pi Commercial Studio — Assignment 002
+
+Pi rehearses a new Morrow Desk commission from local model direction through fresh speech, native OpenCinema, automated examination and a local Apex Library readback. Open the [voiced spot](deliverables/pi-assignment-002/commercial-r3.mp4), [editable project](deliverables/pi-assignment-002/commercial-r3.json), or [reproduction guide](opencinema/pilot/assignment002/README.md). The fictional commission awaits independent review.
+
 ### Apex voice cypher
 
 From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179](http://127.0.0.1:5179/cypher/). This directory contains the Apex code and assets used by the avatar and voice pipeline. The optional MCP renderer needs `npm ci` and `npx playwright install chromium` from **apex-studio/fraymus**. See the [Apex voice guide](apex-studio/fraymus/README.md) and the [original integration patch](integrations/apex-voice-cypher.patch).

@@ -1,0 +1,65 @@
+{
+  "model": "llama3.2:latest",
+  "engine": "ollama",
+  "plan": {
+    "strategy": "product-led",
+    "framing": "overview",
+    "rationale": "Lead with the organizer and show all three parts in one shot for people fitting it onto a compact desk.",
+    "script": [
+      {
+        "headline": "A place to land",
+        "detail": "Room for the everyday",
+        "line": "Introducing the Dock Set, a versatile desk organizer."
+      },
+      {
+        "headline": "The Dock Set",
+        "detail": "Cork, blue and mint",
+        "line": "Our desk organizer features a cork catchall, pen rest, and cable dock."
+      },
+      {
+        "headline": "See it on your desk",
+        "detail": "Meet Morrow Desk",
+        "line": "See the Dock Set at the design fair."
+      }
+    ],
+    "cta": "See the Dock Set at the design fair"
+  },
+  "editorial_history": [
+    {
+      "pass": "first model draft",
+      "direction": {
+        "strategy": "product-led",
+        "framing": "overview",
+        "rationale": "widescreen",
+        "script": [
+          {
+            "headline": "Morrow Desk",
+            "detail": "A modular desk organizer for compact desks and a",
+            "line": "Introducing the Dock Set, a versatile desk organizer"
+          },
+          {
+            "headline": "The Dock Set",
+            "detail": "A modular desk organizer with a",
+            "line": "The Dock Set features a low, open cork catchall"
+          },
+          {
+            "headline": "The Dock Set",
+            "detail": "A modular desk organizer with a",
+            "line": "The Dock Set also includes a blue pen rest with two pens"
+          }
+        ],
+        "cta": "Discover the Dock Set at the design fair"
+      },
+      "feedback": [
+        "Complete the on-screen phrases and punctuate the spoken lines.",
+        "Cover all three modules and use the exact design-fair invitation."
+      ]
+    },
+    {
+      "pass": "copy revision",
+      "model_product_line": "Our desk organizer features a cork catchall, pen rest, and cable dock.",
+      "editorial_changes": "Kept Pi's opening strategy and framing. Codex completed the titles, punctuated Pi's opening line, and aligned the spoken close with the brief."
+    }
+  ],
+  "mode": "replayed-direction"
+}

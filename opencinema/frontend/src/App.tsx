@@ -291,7 +291,7 @@ export function App() {
               }}
             />
             {activeScene?.screen_title && (
-              <div className="screen-title">
+              <div className="screen-title" data-theme={activeScene.screen_title.theme}>
                 <small>{activeScene.screen_title.brand}</small>
                 <strong>{activeScene.screen_title.headline}</strong>
                 <span>{activeScene.screen_title.detail}</span>

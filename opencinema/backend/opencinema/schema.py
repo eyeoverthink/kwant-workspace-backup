@@ -141,6 +141,7 @@ class ScreenTitle(BaseModel):
     headline: str = Field(max_length=48)
     detail: str = Field(default="", max_length=48)
     action: str = Field(default="", max_length=40)
+    theme: Literal["forest", "slate"] = "forest"
 
 
 class SceneSpec(BaseModel):

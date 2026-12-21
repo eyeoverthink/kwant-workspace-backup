@@ -1,0 +1,19 @@
+{
+  "id": "morrow-desk-002",
+  "simulation": true,
+  "client": "Morrow Desk",
+  "product": "The Dock Set",
+  "offer": "A modular desk organizer with a cork catchall, pen rest, and cable dock.",
+  "must_show": [
+    "A low, open cork catchall for small items",
+    "A blue pen rest with two pens",
+    "A mint-green cable dock"
+  ],
+  "audience": "Design-conscious people working at compact desks",
+  "call_to_action": "See the Dock Set at the design fair",
+  "budget_credits": 30,
+  "format": "A 12–20 second widescreen spot. Keep the invitation on screen for at least 2.5 seconds.",
+  "prohibited_claims": [
+    "Prices, discounts, dates, endorsements, environmental certifications, or productivity guarantees"
+  ]
+}

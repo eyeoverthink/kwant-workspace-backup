@@ -1,0 +1,16 @@
+{
+  "schema": "pi-commercial-tool/1",
+  "recipe": "recipe.json",
+  "direction": "creative-direction.json",
+  "entrypoint": "opencinema/pilot/tools/assignment002.py",
+  "skill_status": "technical-review-pending",
+  "skills": [
+    "product-led",
+    "overview",
+    "audio-driven-cypher",
+    "native-cinema",
+    "decoded-media-review"
+  ],
+  "pattern": "introduce the organizer, demonstrate the three parts, invite the viewer",
+  "review_rule": "Keep the organizer parts visible and preserve the client's spoken and on-screen invitation."
+}
