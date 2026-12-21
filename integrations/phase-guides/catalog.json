@@ -108,6 +108,14 @@
       "source_guide": "integrations/PiClearanceRenderer19.md",
       "evidence": "integrations/PiClearanceRenderer19-evidence.json",
       "status": "published; independent acceptance pending"
+    },
+    {
+      "slug": "phase-documentation-20",
+      "title": "Documentation 20 · Illustrated phase delivery contract",
+      "source_commit": "9759b31ca6254b09333d5dbe7d1edde5dfdcb3c0",
+      "source_guide": "integrations/PhaseDocumentation20.md",
+      "evidence": "integrations/PhaseDocumentation20-evidence.json",
+      "status": "published documentation standard"
     }
   ]
 }

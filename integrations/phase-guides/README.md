@@ -17,6 +17,7 @@ The source tree, tests and evidence of every phase are linked to immutable GitHu
 | [Atlas Graduation Replay 18 · Localized replay candidate](localized-replay-18/README.md) | candidate branch; not canonical | [`bf412d6`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/bf412d6e615367aed0a53f02ad4d2df4bf13eabf) | [Diagram](localized-replay-18/additions.svg) |
 | [Gait Loop Transition 18 · Loop evidence candidate](gait-loop-18/README.md) | candidate branch; not canonical | [`3663cef`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/3663cefea66bc0c92b2501a297e1720532d3b08f) | [Diagram](gait-loop-18/additions.svg) |
 | [Clearance Renderer 19 · Native-motion correction](clearance-renderer-19/README.md) | published; independent acceptance pending | [`084450d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2) | [Diagram](clearance-renderer-19/additions.svg) |
+| [Documentation 20 · Illustrated phase delivery contract](phase-documentation-20/README.md) | published documentation standard | [`9759b31`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/9759b31ca6254b09333d5dbe7d1edde5dfdcb3c0) | [Diagram](phase-documentation-20/additions.svg) |
 
 ## Required handoff for every new phase
 
