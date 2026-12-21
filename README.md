@@ -71,6 +71,8 @@ The native project now accepts bounded data-driven product plans beyond the coff
 
 ### Companion 17 - revision-aware preview and export
 
+**17.1 follow-up:** [Accessible previous-export labels and concurrency verification](integrations/Companion17-1.md) | [Evidence](integrations/Companion17-1-evidence.json).
+
 The [companion integration](integrations/Companion17.md) places gait limitations beside the live viewport and binds native exports to the saved project JSON revision. Same-ID edits visibly retain previous renders rather than relabeling them current. Independent live-browser acceptance and current-scene clearance remain pending.
 
 ### Apex voice cypher

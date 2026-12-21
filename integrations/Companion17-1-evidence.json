@@ -1,0 +1,41 @@
+{
+  "schema": "opencinema/companion17-1-evidence/1",
+  "base": "bbaff4ab0f8ea9698bc703873f790f39753eab81",
+  "status": "candidate-independent-review-pending",
+  "python_targeted": {
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0,
+    "source": "10 test files named in companion guide; prior local product package supplied for real replay",
+    "native_receipt_tests": 4,
+    "broader_suite": "stalled; stopped",
+    "http_testclient_combined_attempt": "stalled; stopped; final race test direct API handlers with real FFmpeg and SQLite"
+  },
+  "node": {
+    "passed": 28,
+    "failed": 0,
+    "provenance_and_markup": 10,
+    "voice_and_convergence": 18
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "build": "passed",
+    "bundle_size_advisory": true,
+    "browser_script_syntax": "passed",
+    "browser_acceptance": "unverified; loopback EACCES; isolated Edge CDP pipe unavailable"
+  },
+  "new_controls": {
+    "same_id_edit": "previous video/MP4/SRT/truth accessible labels and original URLs in actual React markup",
+    "settings_changed": "previous",
+    "server_changed": "previous",
+    "different_project": "no previous artifact shown",
+    "malformed_digest": "unverified",
+    "real_concurrent_db_edit": "render retains original digest and persisted receipt; stale request refused; invalid request model refused; current-scene clearance unverified"
+  },
+  "scope": "editor JSON and saved snapshot at export; no external media authentication or dynamic collision proof",
+  "relay": {
+    "CompanionHonesty17": "previous revision independent review",
+    "PiSceneClearance17": "assigned r1",
+    "IntegrateAtlas13": "returned r5"
+  }
+}

@@ -11,20 +11,30 @@ export function projectSnapshot(project: unknown): string {
   return JSON.stringify(ordered(project));
 }
 
+export interface RenderSettings { maxDuration: number; groundTruth: boolean }
+
+export function isProjectDigest(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+}
+
 export interface RenderReceipt {
   projectId: string;
   snapshot: string;
   digest?: string;
   kind: 'native' | 'browser';
   serverMatch: 'matched' | 'changed' | 'unchecked';
+  settings?: RenderSettings;
 }
 
-export function renderStatus(receipt: RenderReceipt, projectId: string | undefined, snapshot: string) {
+export function renderStatus(receipt: RenderReceipt, projectId: string | undefined, snapshot: string, settings?: RenderSettings) {
   if (receipt.projectId !== projectId) return null;
   if (receipt.snapshot !== snapshot || receipt.serverMatch === 'changed') {
     return { previous: true, label: 'Previous render — project edited since export' };
   }
-  if (!receipt.digest || receipt.serverMatch !== 'matched') {
+  if (receipt.settings && settings && (receipt.settings.maxDuration !== settings.maxDuration || receipt.settings.groundTruth !== settings.groundTruth)) {
+    return { previous: true, label: 'Previous render — export settings changed' };
+  }
+  if (!isProjectDigest(receipt.digest) || receipt.serverMatch !== 'matched') {
     return { previous: false, label: 'Render revision unverified' };
   }
   return { previous: false, label: receipt.kind === 'native'

@@ -32,8 +32,9 @@ try {
   await page.getByText('Gait not played here',{exact:true}).waitFor();
   assert.match(await page.locator('.preview-limit').innerText(), /Scene clearance: Unverified/);
   await page.getByRole('button',{name:'Render',exact:true}).click();
-  await page.getByText('Previous render — project edited since export',{exact:true}).waitFor();
-  assert.equal(await link.getAttribute('href'), href);
+  await page.getByText(/^Previous render.*project edited since export$/).waitFor();
+  const previousLink = page.getByRole('link',{name:'Download previous MP4',exact:true});
+  assert.equal(await previousLink.getAttribute('href'), href);
   if (process.env.COMPANION_SCREENSHOT) await page.screenshot({path:process.env.COMPANION_SCREENSHOT});
   console.log('PASS: live preview warning and unverified clearance; real native receipt; same-ID edit retains previous MP4 link.');
 } finally { await browser.close(); }

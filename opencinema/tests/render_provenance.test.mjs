@@ -24,3 +24,15 @@ test('missing or unchecked receipts never imply verified revision', () => {
 test('browser capture identifies declared project only', () => {
   assert.match(renderStatus({...receipt,kind:'browser'}, 'pi', snapshot).label,/declared project only/);
 });
+
+test('same project with different export settings is previous', () => {
+  const r={...receipt,settings:{maxDuration:10,groundTruth:true}};
+  assert.equal(renderStatus(r,'pi',snapshot,{maxDuration:9,groundTruth:true}).previous,true);
+  assert.match(renderStatus(r,'pi',snapshot,{maxDuration:10,groundTruth:false}).label,/settings changed/);
+  assert.equal(renderStatus(r,'pi',snapshot,{maxDuration:10,groundTruth:true}).previous,false);
+});
+test('malformed digest cannot imply a matching receipt', () => {
+  for (const digest of ['fake','A'.repeat(64),'a'.repeat(63)]) {
+    assert.match(renderStatus({...receipt,digest},'pi',snapshot).label,/unverified/);
+  }
+});
