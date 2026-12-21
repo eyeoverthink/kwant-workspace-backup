@@ -32,6 +32,10 @@ def dummy_render(run,c,revision,monkeypatch):
     exam.write(f/"render.json",{"decision_sha256":exam.sha(f/"decision.json"),
                                "files":{n:exam.sha(f/n) for n in names},"timing":{"test":True}})
     monkeypatch.setattr(exam,"verify_container",lambda *a:{"test":True})
+    # Synthetic journal test only: explicitly mock the new independent replay.
+    monkeypatch.setattr(exam,"inspect_cut",lambda *a:{
+        "every_frame_consistent":True,"co_visibility_proxy_met":True,
+        "final_cta_title_hold_met":True,"scope":"synthetic test; no real media measurement"})
     # cut.json is read before calling verifier by score(). Keep it valid JSON.
     (f/"cut.json").write_bytes(b"{}")
     r=exam.read(f/"render.json"); r["files"]["cut.json"]=exam.sha(f/"cut.json")

@@ -21,6 +21,8 @@ from opencinema.schema import normalize_scene_language
 from opencinema.cypher_contract import PI_REFERENCE_SHA256
 from run_commercial import verify_container
 from apex_handoff import submit
+from frame_replay import full_replay
+import math
 
 SKILLS = {
     "bounded-product": {"capability": "Stage supplied box geometry and materials without inventing parts",
@@ -28,7 +30,14 @@ SKILLS = {
     "native-camera": {"capability": "Choose target, lens and native camera movement per shot",
                       "boundary": "Framing and visibility must be examined in the rendered cut"},
     "acoustic-cypher": {"capability": "Synthesized narration with acoustic mouth cues and blinks",
-                        "boundary": "Alternate synthetic voice; not phoneme-accurate or actor identity"},
+                        "boundary": "Alternate synthetic voice; not phoneme-accurate or actor identity",
+                        "recorded_education":"Compile and animate an expression track"},
+    "voiced-production": {"capability":"Produce voiced commercial with editable native project",
+                           "boundary":"Technical pass is not independent acceptance",
+                           "recorded_education":"Produce a voiced commercial"},
+    "revision-against-exam":{"capability":"Apply scored criticism in one separate revision",
+                             "boundary":"No score rewriting or automatically earned credit",
+                             "recorded_education":"Revise against an examination"},
     "screen-copy": {"capability": "Editable titles, spoken copy, final call to action",
                     "boundary": "Title alignment and small-screen legibility require examination"},
 }
@@ -54,36 +63,62 @@ def write(path, value):
         f.write(canonical(value) + b"\n")
 
 def code_pins():
-    paths = ["pilot/graduation/exam.py", "pilot/tools/product_plan.py", "pilot/tools/produce.py",
+    paths = ["pilot/graduation/exam.py", "pilot/graduation/frame_replay.py", "pilot/tools/product_plan.py", "pilot/tools/produce.py",
              "pilot/tools/voice.mjs", "pilot/tools/run_commercial.py", "pilot/tools/apex_handoff.py",
              "backend/opencinema/schema.py", "backend/opencinema/render/compositor.py",
-             "backend/opencinema/render/software_3d.py", "pilot/assets/pi-256.png"]
+             "backend/opencinema/render/software_3d.py", "pilot/assets/pi-256.png",
+             "../deliverables/pi-director/pi-business.json", "../deliverables/pi-director/exam-r3.json",
+             "../deliverables/pi-director/commercial-r3.mp4", "../integrations/PiProduction002-evidence.json"]
     return {p: sha(ROOT / p) for p in paths}
 
+def education_record():
+    base=ROOT.parent/"deliverables/pi-director"
+    exam=read(base/"exam-r3.json")
+    movie_hash=sha(base/"commercial-r3.mp4")
+    require(exam["movie_sha256"]==movie_hash and exam["verdict"]=="pass" and
+            all(v is True for v in exam["checks"].values()), "Archived commercial record mismatch")
+    rows=read(base/"pi-business.json")["education"]
+    require(all(r["evidence"]==movie_hash and r["status"]=="Technical checks passed" for r in rows),
+            "Archived education record mismatch")
+    product=read(ROOT.parent/"integrations/PiProduction002-evidence.json")
+    require(all(v is True for v in product["exam_checks"].values()), "Product technical evidence mismatch")
+    return {"recorded_education":rows,
+            "qualification_scope":"Archived technical checks only; independent promotion pending",
+            "factory_evidence":{"bounded-product":sha(ROOT.parent/"integrations/PiProduction002-evidence.json"),
+                "scope":"local technical factory evidence, not a separate Academy credential"}}
+
+
 def student_packet(brief):
-    require(isinstance(brief, dict) and set(brief) == BRIEF_FIELDS, "Brief must not carry a script, shot plan or answer key")
+    require(isinstance(brief,dict) and set(brief) in (BRIEF_FIELDS, BRIEF_FIELDS|{"co_visible_seconds"}),
+            "Brief must not carry a script, shot plan or answer key")
+    if "co_visible_seconds" in brief:
+        require(number(brief["co_visible_seconds"],1,4),"Co-visibility must be 1-4 continuous seconds")
     # Validate the product geometry before any student sees the packet; these
     # placeholder fields are only for validation and are NEVER in the packet.
-    check = dict(brief, schema="pi-commercial-brief/2", simulation=True,
+    check = dict({k:brief[k] for k in BRIEF_FIELDS}, schema="pi-commercial-brief/2", simulation=True,
                  palette={"background":"#223344","plinth":"#445566","accent":"#ffffff"},
                  script=[{"id": f"S0{i}", "headline": brief["product"], "detail": "validation",
                           "line":"validation"} for i in range(1,4)])
     validate(check)
     return {"schema":"pi-director-student/1","brief":brief,
-            "capabilities":SKILLS,"skill_status":"Technical capabilities, not independently earned credentials",
+            "capabilities":SKILLS,"education":education_record(),"skill_status":"Technical capabilities, not independently earned credentials",
             "engine_constraints":{"shot_slots":3,"middle_headline_contains_product_name":True,
                                   "duration_seconds":[12,20],"last_shot_min_seconds":2.5,
                                   "fps":25,"resolution":"720p","camera_moves":MOVES,
                                   "lens_mm":[25,40],"targets":["wall","pack-shot-aim"] +
                                      [p["id"] for p in brief["product_plan"]["parts"]],
                                   "voice":"local Flite alternate synthetic voice",
-                                  "no_gait_or_physics_claims":True},
+                                  "no_gait_or_physics_claims":True,
+                                  "explicit_actions":"co_visible_seconds" in brief,
+                                  "phone_proxy":"360px width; Pi bbox height >=30px; each critical part bbox width/height >=5px and visible ownership >=160 native pixels. Proxy only, inspect actual phone playback."},
             "instructions":"Select applicable capabilities and explain why and their limits before rendering. Choose your own copy, shot purposes, presenter visibility, camera and lighting. No example shot plan is supplied. Submit one first plan; after independently scored feedback submit one revision."}
 
 def init(run, brief, rubric, label):
     run = Path(run)
     require(label in ("control", "graduation"), "Unknown examination mode")
     packet = student_packet(brief)
+    if label=="graduation":
+        require("co_visible_seconds" in brief,"Graduation requires the new simultaneous phone-size co-visibility constraint")
     require(isinstance(rubric, dict) and set(rubric) == set(CRITERIA) and
             all(text(v, 2000) for v in rubric.values()), "Examiner must define five criteria in advance")
     run.mkdir(parents=True)
@@ -100,6 +135,8 @@ def init(run, brief, rubric, label):
                   "ambient_intensity":"number .5..2","rim_intensity":"number 0..5"}]},
         "revision_additional_fields":{"feedback_sha256":"exact feedback file hash","first_score_sha256":"exact first score hash"},
         "note":"Score criteria and prior answer keys are not carried."}
+    if packet["engine_constraints"]["explicit_actions"]:
+        contract["fields"]["shots"][0]["action"]="blank or exact customer CTA; choose which shots carry it"
     write(run / "student/plan-contract.json", contract)
     private = {"rubric":rubric,"salt":secrets.token_hex(32),"mode":label,
                "packet_sha256":sha(run/"student/packet.json"),"contract_sha256":sha(run/"student/plan-contract.json"),
@@ -139,13 +176,17 @@ def plan_recipe(packet, plan, packet_hash, revision):
             [s.get("id") for s in shots]==["S01","S02","S03"], "Require three shot slots")
     fields={"id","headline","detail","line","purpose","host_visible","lens","target","move_id",
             "key_intensity","ambient_intensity","rim_intensity"}
+    explicit=packet["engine_constraints"].get("explicit_actions",False)
+    if explicit: fields.add("action")
     for s in shots:
+        if explicit:
+            require(s.get("action") in ("",packet["brief"]["call_to_action"]),"Action must be blank or exact customer CTA")
         require(set(s)==fields and text(s["purpose"],1000) and type(s["host_visible"]) is bool and
                 number(s["lens"],25,40) and s["target"] in packet["engine_constraints"]["targets"] and
                 s["move_id"] in MOVES and number(s["key_intensity"],2,8) and
                 number(s["ambient_intensity"],.5,2) and number(s["rim_intensity"],0,5),
                 "Invalid explicit shot direction")
-    brief=dict(packet["brief"],schema="pi-commercial-brief/2",simulation=True,palette=plan["palette"],
+    brief=dict({k:packet["brief"][k] for k in BRIEF_FIELDS},schema="pi-commercial-brief/2",simulation=True,palette=plan["palette"],
                script=[{k:s[k] for k in ("id","headline","detail","line")} for s in shots])
     validate(brief)
     return brief
@@ -153,6 +194,11 @@ def plan_recipe(packet, plan, packet_hash, revision):
 def cut(run, revision):
     require(type(revision) is int and revision in (1,2), "Only first cut and one revision")
     return Path(run)/f"cut-{revision}"
+
+def direction_content(plan):
+    # Notes, feedback digests, and a renamed purpose alone do not constitute a revised film.
+    return {"palette":plan["palette"],"shots":[{k:v for k,v in s.items() if k!="purpose"} for s in plan["shots"]]}
+
 
 def bind_plan(run, commitment, revision, plan):
     verify_seal(run,commitment)
@@ -162,8 +208,7 @@ def bind_plan(run, commitment, revision, plan):
         feedback=verify_feedback(run)
         require(plan.get("feedback_sha256")==sha(run/"feedback.json") and
                 plan.get("first_score_sha256")==sha(cut(run,1)/"score.json"), "Revision must cite the frozen feedback and first score")
-        require(canonical({k:v for k,v in plan.items() if k not in ("feedback_sha256","first_score_sha256")})!=
-                canonical(read(cut(run,1)/"plan.json")), "Revision unchanged")
+        require(canonical(direction_content(plan))!=canonical(direction_content(read(cut(run,1)/"plan.json"))), "Revision unchanged")
     recipe=plan_recipe(read(run/"student/packet.json"),plan,sha(run/"student/packet.json"),revision)
     folder=cut(run,revision)
     folder.mkdir()  # Exclusive: no replacing a first attempt.
@@ -197,6 +242,8 @@ def directed_project(recipe, plan, voices, atlas, revision):
         scene["lighting"].update(**{k:shot[k] for k in ("key_intensity","ambient_intensity","rim_intensity")})
         scene["characters"]=[{"id":"pi","action":"present","emotion":"warm"}] if shot["host_visible"] else []
         scene["expressions"]={"pi":{"cypher":expressive_cypher(voices[shot["id"]]["take"])}} if shot["host_visible"] else {}
+        if "action" in shot:
+            scene["screen_title"]["action"]=shot["action"]
     result=normalize_scene_language(project).model_dump(mode="json")
     require(result["validation"]["valid"],"Directed project invalid")
     return result
@@ -244,16 +291,47 @@ def check_marks(marks):
                 0 <= m["points"] <= 4 and text(m["evidence"],2500),"Each score must cite observed evidence and use 0..4")
     return sum(m["points"] for m in marks.values())
 
+def inspect_cut(run,commitment,revision,checkpoint):
+    """Read-only measurement, never an independent creative/quality grade."""
+    folder=verify_cut(run,commitment,revision)
+    require(sha(folder/"render.json")==checkpoint,"Externally retained render checkpoint mismatch")
+    project=read(folder/"cut.json")
+    atlas=ROOT/"pilot/assets/pi-256.png"
+    require(sha(atlas)==PI_REFERENCE_SHA256,"Unexpected Pi atlas")
+    expected=directed_project(read(folder/"recipe.json"),read(folder/"plan.json"),
+                             read(folder/"voice-takes.json"),asset(atlas,"image/png"),revision)
+    require(expected==project,"Editable native project differs from frozen direction")
+    timing=verify_container(folder/"cut.mp4",project)
+    require(timing==read(folder/"render.json")["timing"],"Re-measured media does not match cut")
+    dimensions=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0",
+        "-show_entries","stream=width,height","-of","json",str(folder/"cut.mp4")]))
+    require(dimensions.get("streams")==[{"width":1280,"height":720}],"Native commercial must be 1280x720")
+    brief=read(Path(run)/"student/packet.json")["brief"]
+    result=full_replay(project,folder/"cut.mp4",folder/"cut.truth.jsonl",
+                       brief["product_plan"]["critical_parts"],timing["frames"])
+    result["every_frame_consistent"]=result["passed_frames"]==timing["frames"]
+    target=brief.get("co_visible_seconds")
+    result["required_co_visible_seconds"]=target
+    result["co_visibility_proxy_met"]=None if target is None else result["longest_co_visible_frames"]>=math.ceil(target*25)
+    result["final_cta_title_hold_met"]=(project["scenes"][-1]["screen_title"]["action"]==brief["call_to_action"]
+                                        and result["final_cta_frames"]>=math.ceil(2.5*25))
+    verify_cut(run,commitment,revision)
+    require(sha(folder/"render.json")==checkpoint,"Render changed during examination")
+    return result
+
+
 def score(run,commitment,revision,review,checkpoint):
     folder=verify_cut(run,commitment,revision)
     require(sha(folder/"render.json")==checkpoint,"Externally retained render checkpoint mismatch")
     require(isinstance(review,dict) and set(review)=={"reviewer","marks"} and text(review["reviewer"],100),
             "Provide examiner label and criterion evidence")
-    require(verify_container(folder/"cut.mp4",read(folder/"cut.json"))==read(folder/"render.json")["timing"],
-            "Re-measured media does not match cut")
+    if (folder/"score.json").exists():
+        raise FileExistsError("First or revised score already recorded")
+    native_replay=inspect_cut(run,commitment,revision,checkpoint)
     write(folder/"score.json",{"reviewer":review["reviewer"],"marks":review["marks"],"total":check_marks(review["marks"]),
                                "render_sha256":sha(folder/"render.json"),"movie_sha256":sha(folder/"cut.mp4"),
-                               "scope":"operator-supplied review; independence requires external confirmation"})
+                               "native_replay":native_replay,
+                               "scope":"operator-supplied review; same-renderer replay; independence requires external confirmation"})
 
 def feedback(run,commitment,message,checkpoint):
     folder=verify_cut(run,commitment,1,scored=True)
@@ -283,7 +361,7 @@ def status(run,commitment):
             state.update(phase="rendered",render_checkpoint=sha(folder/"render.json"),movie_sha256=sha(folder/"cut.mp4"),timing=read(folder/"render.json")["timing"]) # scope retained
         if (folder/"score.json").exists():
             verify_cut(run,commitment,rev,scored=True)
-            state.update(phase="scored",score=read(folder/"score.json")["total"],possible=20,score_checkpoint=sha(folder/"score.json"))
+            state.update(phase="scored",score=read(folder/"score.json")["total"],possible=20,score_checkpoint=sha(folder/"score.json"),native_replay=read(folder/"score.json")["native_replay"])
         result[key]=state
     if (Path(run)/"feedback.json").exists():
         verify_feedback(run)
@@ -303,11 +381,16 @@ def deliver(run,commitment,origin,checkpoint):
     require(verify_seal(run,commitment)["mode"]=="graduation","Control rehearsal must never be delivered")
     folder=verify_cut(run,commitment,2,scored=True)
     require(sha(folder/"score.json")==checkpoint,"Externally retained final-score checkpoint mismatch")
+    score_record=read(folder/"score.json")
+    replay=score_record["native_replay"]
+    require(replay.get("every_frame_consistent") is True and replay.get("co_visibility_proxy_met") is True and
+            replay.get("final_cta_title_hold_met") is True,"Revision lacks complete frame, co-visibility or CTA technical gate")
     if (Path(run)/"delivery-attempt.json").exists():
         raise ValueError("Inspect prior delivery attempt; refusing duplicate upload")
     data=(folder/"cut.mp4").read_bytes()
     require(0<len(data)<=64_000_000,"Apex media limit")
     h=digest(data)
+    require(h==score_record["movie_sha256"],"Movie changed after final score")
     write(Path(run)/"delivery-attempt.json",{"sha256":h,"origin":origin})
     payload={"kind":"video","surface":"opencinema","ext":"mp4","prompt":"Pi graduation: simulated client review",
              "provenance":"review candidate; independent graduation pending; sha256="+h,
@@ -320,7 +403,7 @@ def deliver(run,commitment,origin,checkpoint):
 def cli():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("run",type=Path)
-    p.add_argument("action",choices=["init","plan","render","score","feedback","status","deliver"])
+    p.add_argument("action",choices=["init","plan","render","inspect","score","feedback","status","deliver"])
     p.add_argument("--commitment")
     p.add_argument("--checkpoint",help="Externally retained checkpoint of the prior phase")
     p.add_argument("--revision",type=int,default=1)
@@ -337,6 +420,7 @@ def cli():
     c=a.commitment
     if a.action=="plan": bind_plan(run,c,a.revision,read(a.input))
     elif a.action=="render": render(run,c,a.revision,a.checkpoint)
+    elif a.action=="inspect": print(json.dumps(inspect_cut(run,c,a.revision,a.checkpoint),indent=2)); return
     elif a.action=="score": score(run,c,a.revision,read(a.input),a.checkpoint)
     elif a.action=="feedback": feedback(run,c,a.input.read_text(encoding="utf8"),a.checkpoint)
     elif a.action=="deliver": print(json.dumps(deliver(run,c,a.apex,a.checkpoint),indent=2))

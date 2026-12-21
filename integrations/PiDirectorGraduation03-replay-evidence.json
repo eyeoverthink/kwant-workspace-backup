@@ -1,0 +1,87 @@
+{
+  "schema": "pi-director-graduation-replay-evidence/1",
+  "status": "unified controller; independent examination pending",
+  "base": "bc0702c7859053d72d96ef0706fe0794c483a4fa",
+  "tests": {
+    "integrated_graduation_tests_passed": 23,
+    "preserved_controller_tests": 17,
+    "new_convergence_tests": 6,
+    "prior_prototype_only_targeted_passed": 134,
+    "prior_prototype_only_targeted_skipped": 4,
+    "final_broad_collection": "blocked by security review over potential telemetry; not claimed"
+  },
+  "calibration": {
+    "scope": "coordinator-authored familiar Arc recipe on pre-convergence prototype; NOT learner direction or integrated-controller independent score",
+    "first": {
+      "score": 7,
+      "total": 8,
+      "checks": {
+        "all_critical_parts_visible": true,
+        "audible_track": true,
+        "continuous_phone_proxy_co_visibility": true,
+        "duration": true,
+        "every_frame_consistent": true,
+        "exact_container_timing": true,
+        "final_cta": false,
+        "visible_presenter": true
+      },
+      "movie_sha256": "d08caf86d689381141ed2b871fdf73c8da465a28678407d135d815771197173e",
+      "score_sha256": "069eb595371260656a640933c5391bf2179e9fe4ff16c8406ae983c9dc9d29a7",
+      "timing": {
+        "audio_seconds": "14.480000",
+        "both_start_at_zero": true,
+        "fps": 25,
+        "frame_pts_exact": true,
+        "frames": 362,
+        "video_seconds": "14.480000"
+      },
+      "replay": {
+        "all_critical_parts_frames": 362,
+        "decoded_frames": 362,
+        "final_cta_frames": 0,
+        "first_failed_frames": [],
+        "longest_co_visible_frames": 139,
+        "longest_co_visible_seconds": 5.56,
+        "max_full_mae": 5.756,
+        "max_subject_region_mae": 5.631,
+        "max_title_mae": 5.97,
+        "passed_frames": 362,
+        "scope": "all decoded frames and visibility labels replayed against same renderer; bounded mean pixel differences, no local tamper guarantee or independent perception",
+        "visible_critical_part_frames": {
+          "product-base": 362,
+          "product-panel": 362,
+          "product-upright": 362
+        },
+        "visible_expressions": [
+          "A2",
+          "A3",
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "visible_presenter_frames": 258
+      }
+    },
+    "feedback_sha256": "95d0b74deab0610fc1ddb1331489d40dcb60864dc38ea716bc13c553c137331e",
+    "revision": {
+      "status": "rendered; score not saved before execution security review blocked process",
+      "movie_sha256": "cc8cdbea8b31008ff02463db022ffd2c4533bb946f9f368fb1cc76b7ad73e9d3",
+      "score": null
+    },
+    "revision_not_accepted": true,
+    "post_calibration_source_changes": "Complete frame replay incorporated in concurrent controller, external checkpoint compatibility, preserved private rubric; adequate focused tests passed. No full re-render of integrated unseen candidate."
+  },
+  "live_apex": "not-performed",
+  "independent_human_judgment": "pending",
+  "graduation": "not-granted",
+  "limits": [
+    "No unseen learner has been exercised by this harness.",
+    "Same-renderer consistency, not independent pixel authenticity or local alteration guarantee.",
+    "360px size proxy is not phone usability acceptance.",
+    "No model authorship, live sales, clearance or established voice-identity claims.",
+    "Execution security review blocked revised scoring over possible external telemetry; no bypass."
+  ],
+  "canonical_integration_base": "eba1ca46fe738de8638d83435f6032c8fb9d7800",
+  "existing_sealed_packet": "Keep original eba1ca pinned controller and examiner commitment; read-only supplemental replay, no retroactive change."
+}
