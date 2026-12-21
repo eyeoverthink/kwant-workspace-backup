@@ -1,0 +1,38 @@
+{
+  "schema": "opencinema/atlasmultiscenecalibration19-evidence/1",
+  "base": "1454dd37b20677ec8b9224a430785b4a0c45f111",
+  "status": "candidate-independent-review-pending",
+  "verifier_calibrated": "opencinema/graduation-localized-replay/1",
+  "synthetic_only": true,
+  "canonical_measurement": {
+    "resolution": "1280x720",
+    "codec": "libx264 yuv420p native pipeline",
+    "scenes": 3,
+    "frames": 75,
+    "cuts_at_frames": [25, 50],
+    "camera_moves": ["static_shot", "pan_right", "dolly_in"],
+    "worst_window_max": 5,
+    "worst_window_frame": 0,
+    "zero_density_frames": 74,
+    "zero_density_fraction": 0.9867,
+    "budget_margin_over_noise": 2.4,
+    "keyframe_tail_isolated": true,
+    "cut_adjacent_dense_noise": "none measured at any frame within two of either cut"
+  },
+  "harness": {
+    "module": "opencinema/pilot/graduation/multiscene_calibration.py",
+    "schema": "opencinema/multiscene-calibration/1",
+    "reuses_verifier_statistic": true,
+    "cli": "python pilot/graduation/multiscene_calibration.py --out report.json"
+  },
+  "limitations": [
+    "synthetic fixture class only; scenes share subject arrangement so inter-frame prediction is easy",
+    "violent content variation, lighting changes and fast occlusion unmeasured",
+    "native libx264 pipeline only; other codecs need separate calibration",
+    "noise behavior may drift across FFmpeg/libx264 versions; test assertions are margin-based not exact-pinned",
+    "measures verifier noise environment only; not examination material, not certification, not graduation evidence"
+  ],
+  "reproduce": "python -m pytest -q tests/test_multiscene_calibration.py",
+  "sealed_exam": "untouched",
+  "spend": "none"
+}
