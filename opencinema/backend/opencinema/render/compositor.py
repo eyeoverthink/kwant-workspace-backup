@@ -74,7 +74,19 @@ def render_project_mp4(
                         "basis": "unbound movement; no reference acceptance carried"}
                     tracks.append({"scene_id": scene.id, "actor_id": actor_id,
                                    "source_reference_clearance": source})
-            movement_evidence = {"status": "root-motion-proxy-only", "scene_clearance": "unverified",
+            from ..scene_clearance import evaluate_scene_clearance
+            scene_results = {}
+            for scene in validated.scenes:
+                for actor_id, take in scene.movements.items():
+                    key = f"{scene.id}:{actor_id}"
+                    try:
+                        scene_results[key] = evaluate_scene_clearance(take.payload, project, scene.id)
+                    except ValueError as exc:
+                        scene_results[key] = {"schema_version": "opencinema/scene-clearance/1",
+                                              "status": "abstained", "units": "millimeters",
+                                              "scene_id": scene.id, "reason": f"evaluation failed closed: {exc}"}
+            movement_evidence = {"status": "root-motion-proxy-only",
+                                 "scene_clearance": scene_results or "unverified",
                                  "skeletal_playback": "unsupported", "tracks": tracks}
     ffmpeg = find_ffmpeg()
     if not ffmpeg:

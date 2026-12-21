@@ -38,8 +38,41 @@ def test_render_distinguishes_source_clearance_from_new_simulation(gait_movie, t
     movement = result["movement_evidence"]
     entry = movement["tracks"][0]
     assert entry["source_reference_clearance"]["status"] == ("verified" if bound else "unverified")
-    assert movement["scene_clearance"] == "unverified"
+    # PiSceneClearance17: scene evidence is now measured per-scene — and must stay
+    # independent of binding provenance. The measurement is identical whether or not
+    # the reference binding exists: provenance never transfers into scene measurement.
+    scene_ev = movement["scene_clearance"]
+    assert isinstance(scene_ev, dict) and "S01:pi" in scene_ev
+    evaluation = scene_ev["S01:pi"]
+    assert evaluation["schema_version"] == "opencinema/scene-clearance/1"
+    assert evaluation["status"] == "evaluated"
+    assert evaluation["units"] == "millimeters"
+    jambs = {o["object_id"]: o for o in evaluation["objects"]}
+    assert jambs["jamb_l"]["class"] == "separated" and jambs["jamb_r"]["class"] == "separated"
+    # measured scene separation is a distinct number class from the source reference
+    # clearance — never the registry's fixed-take values
+    assert "distinct from fixed-take source reference clearance" in evaluation["scope"]
     assert movement["skeletal_playback"] == "unsupported"
+
+
+@pytest.mark.parametrize("bound", [True, False])
+def test_scene_measurement_identical_regardless_of_binding(gait_movie, tmp_path, bound):
+    """The decisive non-transfer control: scene measurement is a property of the scene
+    content only — stripping the reference binding must not change a single measured value."""
+    data = normalize_scene_language(gait_movie).model_dump()
+    if not bound:
+        data["scenes"][0]["movements"]["pi"]["reference_binding"] = None
+    result = render_project_mp4(data, width=160, height=90, fps=25, max_duration_s=.08,
+                               exports_dir=tmp_path, renders_dir=tmp_path / "renders", enable_tts=False)
+    evaluation = result["movement_evidence"]["scene_clearance"]["S01:pi"]
+    jambs = {o["object_id"]: o for o in evaluation["objects"]}
+    # measured against the implementation on eba1ca4: when the scene reproduces the fixed
+    # guard geometry the numbers coincide with fixed-take sampled values (physics, not
+    # provenance) — the distinction is what was measured, never the numerals themselves
+    expected = {"jamb_l": (42.602, 5.425), "jamb_r": (44.79, 5.116667)}
+    for oid, (sep, at) in expected.items():
+        assert jambs[oid]["min_separation_mm"] == pytest.approx(sep, abs=0.01)
+        assert jambs[oid]["at_t"] == pytest.approx(at, abs=0.01)
 
 
 def test_blender_cannot_silently_ignore_gait(gait_movie, tmp_path):

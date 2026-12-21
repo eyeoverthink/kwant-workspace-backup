@@ -1,0 +1,67 @@
+{
+  "schema_version": "kwant/scene-clearance-evidence/1",
+  "assignment": "PiSceneClearance17",
+  "base_commit": "eba1ca4",
+  "generated_by": "devin-b lane \u2014 measurement artifact, no private material",
+  "fixtures": {
+    "reference_doorway": {
+      "status": "evaluated",
+      "objects": {
+        "jamb_l": {
+          "class": "separated",
+          "min_separation_mm": 42.602,
+          "at_t": 5.425
+        },
+        "jamb_r": {
+          "class": "separated",
+          "min_separation_mm": 44.79,
+          "at_t": 5.116667
+        }
+      }
+    },
+    "narrowed_doorway": {
+      "status": "evaluated",
+      "objects": {
+        "jamb_l": {
+          "class": "envelope-overlap",
+          "overlap_interval_count": 112,
+          "meaning": "contact undetermined \u2014 bbox coarseness; NOT a collision finding, NOT a clearance"
+        },
+        "jamb_r": {
+          "class": "envelope-overlap",
+          "overlap_interval_count": 111,
+          "meaning": "contact undetermined \u2014 bbox coarseness; NOT a collision finding, NOT a clearance"
+        }
+      }
+    },
+    "center_obstruction": {
+      "status": "evaluated",
+      "objects": {
+        "jamb_l": {
+          "class": "separated"
+        },
+        "jamb_r": {
+          "class": "envelope-overlap"
+        }
+      }
+    },
+    "abstain_classes": {
+      "status": "partial",
+      "abstentions": [
+        {
+          "object_id": "dyn",
+          "reason": "dynamic physics object \u2014 its own swept envelope is unevaluated"
+        },
+        {
+          "object_id": "ring",
+          "reason": "ring geometry renders as distributed orbiting segments \u2014 unsupported enclosure"
+        },
+        {
+          "object_id": "zrot",
+          "reason": "nonzero z-rotation is not rendered (unsupported transform) \u2014 authorial intent ambiguous"
+        }
+      ]
+    }
+  },
+  "honesty_boundary": "measurement only: no physics simulation, no collision determination, no graduation claim; overlap is contact-undetermined forever in this layer; dynamic objects, ring geometry, nonzero z-rotation and missing data abstain"
+}
