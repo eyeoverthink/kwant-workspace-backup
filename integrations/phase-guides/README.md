@@ -19,6 +19,9 @@ The source tree, tests and evidence of every phase are linked to immutable GitHu
 | [Clearance Renderer 19 · Native-motion correction](clearance-renderer-19/README.md) | published; independent acceptance pending | [`084450d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/084450d9da1d7bec7168de5f0fa17e1a172252a2) | [Diagram](clearance-renderer-19/additions.svg) |
 | [Integration 20 — Illustrated, scoped convergence](phase-handoff-20/README.md) | published technical integration; independent release and student acceptance pending | [`1454dd3`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/1454dd37b20677ec8b9224a430785b4a0c45f111) | [Diagram](phase-handoff-20/additions.svg) |
 | [Documentation 20 · Illustrated phase delivery contract](phase-documentation-20/README.md) | published documentation standard | [`9759b31`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/9759b31ca6254b09333d5dbe7d1edde5dfdcb3c0) | [Diagram](phase-documentation-20/additions.svg) |
+| [Atlas Calibration 21 · Multi-scene synthetic noise floor](atlas-calibration-21/README.md) | candidate branch; not canonical | [`c8ddf9e`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe) | [Diagram](atlas-calibration-21/additions.svg) |
+| [Clearance Clipspan 20 · Clip-boundary span correction](clearance-clipspan-20/README.md) | candidate branch; not canonical | [`a2f8a0d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/a2f8a0d73da4cc44a9bb527e458e9ea9789846f1) | [Diagram](clearance-clipspan-20/additions.svg) |
+| [Companion Browser 21 - Native export and revision acceptance replay](companion-browser-21/README.md) | candidate branch; not canonical; controlled browser verified | [a204ec9](https://github.com/eyeoverthink/kwant-workspace-backup/commit/a204ec92f1322cca6e3d296ad35a9059b4c3af8e) | [Diagram](companion-browser-21/additions.svg) |
 
 ## Required handoff for every new phase
 

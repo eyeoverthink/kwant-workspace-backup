@@ -1,0 +1,36 @@
+{
+  "schema": "opencinema/companion-browser-evidence/1",
+  "runtime_commit": "5ff035fff0df55255225edefd07f2ebce8f4001d",
+  "scope": "isolated Windows Chromium against synthetic disposable project, no runtime edits",
+  "frontend_build": "passed",
+  "baseline": "native MP4, live gait and unverified-clearance warnings, same-ID lens edit retains original MP4 under previous label passed",
+  "extension": "export settings stale, original href retained, previous ground-truth link, fresh encode restores exact-revision label, separate project hides old artifact passed",
+  "viewport_results": [
+    {
+      "width": 320,
+      "document_scroll_width": 320,
+      "render_scroll_width": 320,
+      "enter_opens_focused_render_tab": true,
+      "max_seconds_focus": true
+    },
+    {
+      "width": 390,
+      "document_scroll_width": 390,
+      "render_scroll_width": 390,
+      "enter_opens_focused_render_tab": true,
+      "max_seconds_focus": true
+    },
+    {
+      "width": 1440,
+      "document_scroll_width": 1440,
+      "render_scroll_width": 1440,
+      "enter_opens_focused_render_tab": true,
+      "max_seconds_focus": true
+    }
+  ],
+  "limits": [
+    "Desktop Chromium viewport emulation, not real phone or screen-reader acceptance",
+    "Synthetic fixture; not Pi's student film or examiner score",
+    "Scene clearance, live delivery and promotion unverified"
+  ]
+}

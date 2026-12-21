@@ -199,7 +199,12 @@ def evaluate_scene_clearance(payload_json: str, project: dict[str, Any], scene_i
                 "units": "millimeters", "scene_id": scene_id,
                 "reason": "scene has no world objects — nothing to measure separation against"}
 
-    duration = float(scene.get("duration", 0.0))
+    # Renderer clip boundary truth: software_3d active-scene selection defaults a missing
+    # scene duration to 10 seconds (float(s.get("duration", 10.0))), so a durationless scene
+    # plays its movement over [start, start+10). The evidence span must match the renderer —
+    # a zero default would measure only the first interval and report separation over content
+    # the renderer never stops playing (independent-replay falsification, PiSceneClearance17 r5).
+    duration = float(scene.get("duration", 10.0))
     keys = parsed["keys"]
     containment_failures = interval_containment_failures(parsed, duration)
     nonconservative_index_set = {f["interval_index"] for f in containment_failures}

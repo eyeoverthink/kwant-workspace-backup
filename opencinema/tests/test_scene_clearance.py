@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from backend.opencinema.gait import keys_sha256, validate_payload, envelope_at
+from backend.opencinema.gait import keys_sha256, validate_payload, envelope_at, position_at
 from backend.opencinema.physics import simulate_world_at_time
 from backend.opencinema.scene_clearance import (
     evaluate_scene_clearance, object_enclosure_aabb, box_separation_mm,
@@ -386,3 +386,79 @@ def test_duplicate_renderer_object_ids_abstain():
     p["objects"].append({**obj, "position": [0.,1.,0.]})
     r = evaluate_scene_clearance(honest_tiny_payload(), p, "S01")
     assert r["status"] == "abstained" and len(r["abstentions"]) == 2
+
+
+# ---------- clip-boundary renderer-state correction — independent replay r5/r6 controls ----------
+# Independent replay falsification (PiSceneClearance17 r5 follow-up): software_3d active-scene
+# selection defaults a missing scene duration to 10 seconds, so a durationless scene plays its
+# movement over [start, start+10). The verifier defaulted the same span to ZERO — measuring only
+# the first key interval and reporting trusted `separated` over content the native renderer never
+# stops playing. Reproduced with the authentic reference: object on the actor's t=5 path read
+# `separated` 330.723mm while the rendered frame at gt=5 intersects it. These controls pin the
+# corrected binding; overlap remains UNDETERMINED, never a collision finding.
+
+def _midpath_object():
+    """Object straddling the authentic reference path at t=5.0, clear of the t=0 dwell."""
+    p5 = position_at(validate_payload(REFERENCE_JSON), 5.0)
+    return {"id": "midpath", "geometry": "box", "position": [round(p5[0], 4), 0.9, round(p5[2], 4)],
+            "scale": [1.0, 1.8, 0.6], "rotation": [0, 0, 0],
+            "physics": {"dynamic": False, "bob_amplitude": 0}}
+
+
+def _durationless_project(obj):
+    return {
+        "schema_version": "opencinema/v1", "project_id": "durationless-fixture",
+        "characters": [{"id": "pi", "name": "Pi", "base_position": [0, 0, -0.5]}],
+        "objects": [obj],
+        "scenes": [{"id": "S01", "fps": 25,
+                    "world": {"environment": "gray_asset_stage"},
+                    "camera": {"target": "pi", "move_id": "static_shot"},
+                    "movements": {"pi": {"payload": REFERENCE_JSON, "reference_binding": None}}}],
+    }
+
+
+def test_durationless_scene_span_matches_renderer_ten_second_default():
+    """Negative regression control for the independent-replay falsification: the durationless
+    scene renders the full 10s reference take, so the object on the t=5 path MUST read
+    envelope-overlap — never `separated`, and overlap remains undetermined, not collision."""
+    p = _durationless_project(_midpath_object())
+    assert "duration" not in p["scenes"][0]
+    r = evaluate_scene_clearance(REFERENCE_JSON, p, "S01", trusted=True)
+    classes = [o["class"] for o in r["objects"]]
+    assert classes == ["envelope-overlap"], f"renderer-state mismatch survived: {classes}"
+    assert "NOT a collision finding" in r["objects"][0]["meaning"]
+
+
+def test_durationless_scene_is_exactly_equivalent_to_explicit_ten_seconds():
+    """The renderer default binding is exact: a durationless scene must evaluate identically
+    to the same scene with duration 10.0 — object placement, classes and measurements alike."""
+    obj = _midpath_object()
+    a = evaluate_scene_clearance(REFERENCE_JSON, _durationless_project(obj), "S01", trusted=True)
+    p10 = _durationless_project(obj)
+    p10["scenes"][0]["duration"] = 10.0
+    b = evaluate_scene_clearance(REFERENCE_JSON, p10, "S01", trusted=True)
+    assert a["objects"] == b["objects"]
+    assert a["containment"]["nonconservative_interval_count"] == b["containment"]["nonconservative_interval_count"]
+
+
+def test_explicit_short_duration_truncation_is_honest_not_a_regression():
+    """Positive control: a scene that REALLY ends at 0.5s never renders the actor at t=5 —
+    `separated` there is honest truncation, and the correction must not disturb it."""
+    obj = _midpath_object()
+    p = _durationless_project(obj)
+    p["scenes"][0]["duration"] = 0.5
+    r = evaluate_scene_clearance(REFERENCE_JSON, p, "S01", trusted=True)
+    assert r["objects"][0]["class"] == "separated"
+    assert r["objects"][0]["record_trust"] == "trusted-reference"
+
+
+def test_durationless_scene_distant_object_still_evaluates_full_span():
+    """Positive control: with the span corrected, a distant object in a durationless scene
+    measures separation over the full take rather than silently clearing it at t=0 only —
+    and the nonconservative loop-closure interval is containment-flagged, never a span claim."""
+    far = {"id": "far", "geometry": "box", "position": [4.0, 0.9, 0.0], "scale": [0.5, 1.8, 0.5],
+           "rotation": [0, 0, 0], "physics": {"dynamic": False, "bob_amplitude": 0}}
+    r = evaluate_scene_clearance(REFERENCE_JSON, _durationless_project(far), "S01", trusted=True)
+    assert r["objects"][0]["class"] == "undetermined-nonconservative-coverage"
+    # full-span coverage means the loop-closure interval is inside the evaluated span
+    assert r["containment"]["nonconservative_interval_count"] >= 1

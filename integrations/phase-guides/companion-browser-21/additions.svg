@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="234" viewBox="0 0 920 234" role="img" aria-labelledby="title desc">
+<title id="title">Companion Browser 21 export-state transitions</title>
+<desc id="desc">A native export matches the current project. Edit or change settings: the same link is labeled previous. Re-render to refresh. A project switch hides the prior link.</desc>
+<rect width="920" height="234" rx="14" fill="#111c2f"/><text x="28" y="45" fill="#f1f9ff" font-family="sans-serif" font-size="27">Companion Browser 21</text>
+<rect x="28" y="70" width="256" height="93" rx="9" fill="#234267"/><rect x="331" y="70" width="256" height="93" rx="9" fill="#4a3a26"/><rect x="634" y="70" width="256" height="93" rx="9" fill="#234267"/>
+<text x="46" y="106" fill="white" font-family="sans-serif" font-size="21">1 · Current export</text><text x="46" y="137" fill="#d6eaff" font-family="sans-serif" font-size="16">Native receipt matches revision</text>
+<text x="349" y="106" fill="white" font-family="sans-serif" font-size="21">2 · Previous export</text><text x="349" y="137" fill="#ffebd4" font-family="sans-serif" font-size="16">Edit/settings: URL stays intact</text>
+<text x="652" y="106" fill="white" font-family="sans-serif" font-size="21">3 · New native export</text><text x="652" y="137" fill="#d6eaff" font-family="sans-serif" font-size="16">Fresh receipt restores match</text>
+<path d="M294 115h26m-7-6 7 6-7 6m282-6h27m-7-6 7 6-7 6" stroke="#90dce8" fill="none" stroke-width="2"/>
+<text x="28" y="200" fill="#c3d8f1" font-family="sans-serif" font-size="15">Switch project: hide the old artifact · 320 / 390 / 1440 CSS px · explanatory diagram</text></svg>
