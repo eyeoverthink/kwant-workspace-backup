@@ -1,0 +1,71 @@
+{
+  "schema_version": "kwant/scene-clearance-clipspan-correction/1",
+  "status": "candidate-independent-review-pending",
+  "ticket": "PiSceneClearance17 r6",
+  "base_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111",
+  "defect_class": "renderer-state mismatch at a clip boundary \u2014 scene-duration default",
+  "falsification": {
+    "construction": "durationless scene (no duration key), authentic trusted reference payload, static non-bobbing box straddling the actor path at t=5.0",
+    "renderer_truth": "software_3d active-scene selection treats a missing duration as 10.0s \u2014 the movement plays the full reference take",
+    "pre_fix_behavior": {
+      "verifier_span_default_s": 0.0,
+      "reported_class": "separated",
+      "reported_min_separation_mm": 330.723,
+      "measured_intervals": "first key interval only",
+      "note": "values recorded by independent replay before correction; reproducible by reverting the one-token default"
+    },
+    "native_overlap_at_t5": {
+      "envelope_z_range_m": [
+        -0.640614,
+        0.032094
+      ],
+      "object_z_range_m": [
+        -0.6109,
+        -0.0109
+      ],
+      "aabbs_intersect": true,
+      "interpretation": "overlap of bounding records \u2014 UNDETERMINED contact, never a collision finding"
+    }
+  },
+  "correction": {
+    "change": "evaluate_scene_clearance scene-duration default 0.0 -> 10.0, matching the renderer exactly",
+    "tokens_changed": 1,
+    "post_fix_behavior": {
+      "durationless_class": "envelope-overlap",
+      "equivalence": "durationless scene evaluates object-for-object identical to explicit duration=10.0",
+      "truncation_preserved": "explicit duration=0.5 still reads separated 330.723mm \u2014 the scene really ends before the object"
+    }
+  },
+  "independent_replay_of_integration19_controls": {
+    "explicit_bobbing_abstains": true,
+    "underwater_default_bobbing_abstains": true,
+    "explicit_zero_amplitude_evaluates": true,
+    "negative_amplitude_renderer_inert_confirmed": "single distinct y over 200 native-sim samples",
+    "rounding_face_touch_reads_overlap": true,
+    "duplicate_ids_abstain_and_renderer_collapse_confirmed": true,
+    "trust_escalation_blocked": true,
+    "authentic_reference_positive_control": "separated, trusted-reference grading"
+  },
+  "differential_hunts": {
+    "physics_decision_surface": {
+      "cases": 416,
+      "evaluated_static": 236,
+      "counterexamples": 0,
+      "method": "every object the verifier evaluates as static must be constant in native simulate_world_at_time over 30 samples / 11s"
+    },
+    "geometry_enclosure_exactness": {
+      "trials": 3000,
+      "violations": 0,
+      "method": "object_enclosure_aabb vs renderer's own _box_faces vertices + monolith seam, randomized positions/scales/rotations/geometries"
+    },
+    "loop_boundary": "authentic final interval [9.983334,10] fails containment honestly \u2014 full-span reads undetermined-nonconservative-coverage; cut-consistent encoding never establishes clearance"
+  },
+  "scope": "recorded extraction-envelope evidence against static native renderer enclosures only; no continuous or physical collision claim, no skeletal playback, no graduation claim; overlap is always Undetermined",
+  "controls_added": [
+    "durationless overlap must read envelope-overlap (negative regression)",
+    "durationless exactly equals explicit-10 (binding exactness)",
+    "explicit short duration truncation preserved (positive)",
+    "durationless distant object full-span evaluation with containment flag (positive)"
+  ],
+  "mutation_check": "3 of 4 new controls fail with the pre-fix default restored (negative regression, binding exactness, full-span positive); the truncation control exercises explicit duration and is mutation-invariant by design"
+}
