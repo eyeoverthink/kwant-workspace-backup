@@ -1,0 +1,50 @@
+{
+  "schema": "opencinema/integrateatlas13-r6-evidence/1",
+  "base": "eba1ca4",
+  "status": "candidate-independent-review-pending",
+  "relay_ticket": "IntegrateAtlas13",
+  "relay_revision": 6,
+  "reviewed_patch_sha256": "3b9445cabdab9c304a635b501d87808760662ab87b756aea3355db4a71360ec2",
+  "python": {
+    "adversarial_passed": 32,
+    "adversarial_failed": 0,
+    "suite_passed": 182,
+    "suite_skipped": 4,
+    "suite_deselected": 1,
+    "suite_failed": 0,
+    "skip_reason": "optional fresh-commercial replay fixtures; live Ollama deselected"
+  },
+  "noise_floor": {
+    "frames_in_range": 33,
+    "small_320x180": {"crop": [48, 47], "worst_px_over_45": 0, "worst_px_over_35": 1, "worst_crop_mean": 7.11},
+    "prod_1280x720": {"crop": [193, 189], "worst_px_over_45": 0, "worst_px_over_35": 3, "worst_crop_mean": 6.32}
+  },
+  "post_implementation_margins": {
+    "first_party_max_count": 1,
+    "generation_loss_reencode_max_count": 2,
+    "budget": 8,
+    "first_party_err_max": 7.86,
+    "reencode_err_max": 9.29
+  },
+  "detection_floor": "any region of 8+ pixels exceeding 45/255 mean amplitude, any position, any single frame",
+  "honest_exclusions": [
+    "sub-threshold alteration (test-enforced documented scope)",
+    "renderer consistency not renderer independence",
+    "scale-specificity to measured resolutions",
+    "not live scene state, exam scoring, or delivery verification"
+  ],
+  "encode_level_tests": {
+    "tamper_8x8_center_magenta": "refused-localized-layer",
+    "tamper_12x12_corner": "refused-wholesale-layer",
+    "tamper_8x8_subtle_40pct": "refused-localized-layer",
+    "clean_reencode_control": "verifies-complete",
+    "subthreshold_boundary": "passes-documented"
+  },
+  "graduation_controller": "untouched",
+  "files_changed": [
+    "opencinema/backend/opencinema/cypher_evidence.py",
+    "opencinema/tests/test_atlas_adversarial.py",
+    "integrations/IntegrateAtlas13-r6.md",
+    "integrations/IntegrateAtlas13-r6-evidence.json"
+  ]
+}
