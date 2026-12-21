@@ -89,3 +89,7 @@ From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179
 
 ![Pi introducing Juniper & Rail Coffee](deliverables/pi-director/commercial-poster.jpg)
 
+
+### Pi director graduation
+
+The [director examination](integrations/PiDirectorGraduation03.md) separates student-selected direction from factory replay. Frozen decision, first cut, independent score, feedback and one revision are preserved separately. Live Apex readback and independent graduation acceptance remain open.
