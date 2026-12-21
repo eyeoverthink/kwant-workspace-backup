@@ -22,7 +22,8 @@ function safePath(p) {
     p.split("/").every(s=>/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(s) && ![".",".."].includes(s)) &&
     !/(?:^|\/)(?:data|exports|examiner|student|private|secrets?|credentials?|node_modules|__pycache__)(?:\/|$)/i.test(p) &&
     !/(?:^|[\/_.-])(?:answer-key|rubric|packet|raw-plan|transcript|token|credential|secret)(?:[\/_.-]|$)/i.test(p) &&
-    /\.(?:py|mjs|cjs|js|ts|tsx|css|html|json|md|txt|yml|yaml|sh|ps1)$/.test(p);
+    (/\.(?:py|mjs|cjs|js|ts|tsx|css|html|json|md|txt|yml|yaml|sh|ps1)$/.test(p) ||
+      /^integrations\/phase-guides\/[a-z0-9]+(?:-[a-z0-9]+)*\/additions\.svg$/.test(p));
 }
 export function classifyDelivery(lane, baseline, obs) {
   const result={lane,branch:LANES[lane]??null,publication:"not-observed",review:"pending",
@@ -56,6 +57,12 @@ export function classifyDelivery(lane, baseline, obs) {
     return fail("Missing, duplicate, stale or invalid exact-commit file readback");
   // Remote file SHAs are observed Git blobs, not local byte matching.
   result.files=reads.map(r=>({path:r.path,blob:r.blob})).sort((a,b)=>a.path.localeCompare(b.path));
+  // Observe exact README / SVG pairs; this does not parse or authenticate guide content.
+  const phaseGuides=paths.filter(p=>/^integrations\/phase-guides\/[a-z0-9]+(?:-[a-z0-9]+)*\/README\.md$/.test(p));
+  const completeGuides=phaseGuides.filter(p=>paths.includes(p.replace(/README\.md$/, "additions.svg")));
+  result.documentation={status:completeGuides.length?"readme-diagram-pair-observed":"pending-phase-guide",paths:completeGuides};
+  if (!completeGuides.length) result.warnings.push("No changed phase README and diagram pair observed; return incomplete future-phase handoff");
+  else result.warnings.push("Diagram path allowed only for phase guide; run verify-phase-guides.py and inspect contents before acceptance");
   result.publication="remote-source-observed";
   result.reasons.push("Exact branch and ancestor observed; each changed file read at the pinned commit");
   const declared=obs.reportedTests;

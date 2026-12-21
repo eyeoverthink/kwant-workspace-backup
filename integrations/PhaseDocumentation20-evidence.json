@@ -1,0 +1,26 @@
+{
+  "schema_version": "kwant/phase-documentation/1",
+  "status": "documentation-only; runtime unchanged",
+  "base_commit": "084450d9da1d7bec7168de5f0fa17e1a172252a2",
+  "illustrated_draft_commit": "b7d1080dc1d8ad03b6008e67021b10731ed7037a",
+  "phase_guides": 13,
+  "accessible_static_diagrams": 13,
+  "unique_pinned_guide_and_evidence_paths_verified": 24,
+  "test_file_paths_verified_at_each_pin": true,
+  "documentation_controls_passed": 12,
+  "delivery_gate_checks_passed": 27,
+  "previous_runtime_tests_rerun": false,
+  "live_browser_or_phone_acceptance": false,
+  "private_exam_material_accessed": false,
+  "scope": "local documentation structure, GitHub pinned links, static diagram XML and delivery receipt metadata; no actual screenshot or independent acceptance",
+  "reconciliation": {
+    "base_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111",
+    "runtime_changed_by_this_reconciliation": false,
+    "phase_guides": 15,
+    "accessible_static_diagrams": 15,
+    "documentation_controls_passed": 18,
+    "delivery_gate_checks_passed": 27,
+    "single_documentation_test_entry": "tools/test-phase-guides.py",
+    "concurrent_technical_test_result": "166 focused tests reported in PiPhaseHandoff20-evidence.json, not rerun here"
+  }
+}
