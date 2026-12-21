@@ -57,10 +57,23 @@ def render_project_mp4(
 ) -> dict[str, Any]:
     bound = has_reference_binding(project)
     movement = has_movement_tracks(project)
+    movement_evidence = {"status": "not-applicable"}
     if bound or movement:
         # Revalidate at the render boundary rather than trusting a saved badge.
         from ..schema import MovieProject
-        MovieProject.model_validate(project)
+        validated = MovieProject.model_validate(project)
+        if movement:
+            from ..gait import clearance_report
+            tracks = []
+            for scene in validated.scenes:
+                for actor_id, take in scene.movements.items():
+                    source = clearance_report(take.payload) if take.reference_binding else {
+                        "status": "unverified", "reference_id": None,
+                        "basis": "unbound movement; no reference acceptance carried"}
+                    tracks.append({"scene_id": scene.id, "actor_id": actor_id,
+                                   "source_reference_clearance": source})
+            movement_evidence = {"status": "root-motion-proxy-only", "scene_clearance": "unverified",
+                                 "skeletal_playback": "unsupported", "tracks": tracks}
     ffmpeg = find_ffmpeg()
     if not ffmpeg:
         raise RuntimeError("FFmpeg not found on PATH.")
@@ -215,7 +228,7 @@ def render_project_mp4(
         "download_url": f"/exports/{out_path.name}",
         "ground_truth_url": f"/exports/{truth_path.name}" if truth_path else None,
         "reference_evidence": reference_evidence,
-        "movement_evidence": {"status": "root-motion-proxy-only", "scene_clearance": "unverified", "skeletal_playback": "unsupported"} if movement else {"status": "not-applicable"},
+        "movement_evidence": movement_evidence,
         "requested_duration_s": requested_duration,
         "reference_frame_policy": "ceil-sample-coverage" if bound else "legacy-round",
         "container_rounding_s": dur_s - requested_duration,

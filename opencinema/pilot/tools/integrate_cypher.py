@@ -107,11 +107,15 @@ def main():
             exact += 1
             visible += pi["visible_pixels"] > 0
         assert exact > 0 and visible == exact
-        report["render"] = {"movie": movie.name, "truth": truth_path.name, "frames":len(frames),
+        report["render"] = {"movie": movie.name, "truth": truth_path.name,
+                            "truth_sha256": sha256(truth_path.read_bytes()).hexdigest(),
+                            "project": "native-project.json",
+                            "project_sha256": sha256((out / "native-project.json").read_bytes()).hexdigest(),
+                            "frames":len(frames),
                             "frame_pts": "exact at native fps", "duration_s": stream["duration"],
                             "reference_sample_checks":exact, "reference_visible":visible,
                             "movie_sha256":sha256(movie.read_bytes()).hexdigest(),
-                            "scope": "native sampled expression selection and timing; no source-actor or phoneme claim", "reference_evidence": evidence}
+                            "scope": "native sampled expression selection, timing and bounded decoded pixel verification; no source-actor or phoneme claim", "reference_evidence": evidence}
     (out / "integration-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report,indent=2))
 

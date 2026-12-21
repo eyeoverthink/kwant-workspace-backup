@@ -158,6 +158,7 @@ def verify_reference_render(project, mp4_path, truth_path, actor_id="pi",
     require(header.get("width") == width and header.get("height") == height, "Truth dimensions differ from video")
     require(0 < width <= 3840 and 0 < height <= 2160, "Pixel verification requires at most UHD dimensions")
     stride = width * height * 3
+    require(count * stride <= 2 * 1024**3, "Decoded reference exceeds the 2 GiB review budget; use a smaller complete rehearsal")
     ids = tuple(f"{row}{col}" for row in "ABCD" for col in range(1,5))
     used = sorted({c["cellId"] for c in cues})
     doctored = {cell: _doctored(project, bound_scene["id"], actor_id, cell, dur_ms) for cell in ids}

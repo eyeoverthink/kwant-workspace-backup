@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
@@ -29,9 +30,35 @@ def prepare(report_path):
         raise ValueError("Movie does not match the local integration report.")
     if report["timing"]["speech_alignment"] != "unverified" or report["timing"]["source_atlas"] != "not-carried":
         raise ValueError("Expected a reference-only rehearsal report.")
+    pixel_scope = "legacy report; independent reference-pixel receipt not carried"
+    proof = render.get("reference_evidence", render.get("reference_pixel_evidence"))
+    # Older integration-16 reports carried a status but no bound project/truth.
+    # They remain explicitly legacy/unverified, never substitute for a replay.
+    if any(k in render for k in ("project_sha256", "truth_sha256", "reference_pixel_evidence")):
+        if not isinstance(proof, dict) or proof.get("status") != "complete-reference-pixel-coverage":
+            raise ValueError("A complete native reference receipt is required.")
+        # New strict reports bind the actual sibling project and truth bytes.
+        # Re-run the verifier; a self-declared receipt cannot qualify.
+        paths = {}
+        for field, suffix in (("project", ".json"), ("truth", ".jsonl")):
+            member = render.get(field, "")
+            if not re.fullmatch(r"[a-zA-Z0-9_.-]+" + re.escape(suffix), member):
+                raise ValueError("Reference project/truth must be sibling files.")
+            sibling = path.parent / member
+            if not sibling.is_file() or sibling.stat().st_size > 64_000_000:
+                raise ValueError("Reference project/truth missing or oversized.")
+            if hashlib.sha256(sibling.read_bytes()).hexdigest() != render.get(field + "_sha256"):
+                raise ValueError("Reference project/truth hash mismatch.")
+            paths[field] = sibling
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
+        from opencinema.cypher_evidence import verify_reference_render
+        measured = verify_reference_render(json.loads(paths["project"].read_bytes()), movie, paths["truth"])
+        if measured != proof:
+            raise ValueError("Reference pixel receipt differs from independent replay.")
+        pixel_scope = "local full reference pixel and timing replay passed"
     return {"kind": "video", "surface": "opencinema", "ext": "mp4",
             "prompt": "Pi reference rehearsal / review candidate",
-            "provenance": "OpenCinema local candidate; sha256=" + digest + "; source atlas/audio not carried; speech alignment unverified; independent acceptance pending",
+            "provenance": "OpenCinema local candidate; sha256=" + digest + "; " + pixel_scope + "; source atlas/audio not carried; speech alignment unverified; independent acceptance pending",
             "dataBase64": base64.b64encode(data).decode("ascii")}, digest
 
 

@@ -7,6 +7,7 @@ carries forward to an edited track. Negative controls are real attacks, not taut
 """
 
 import copy
+import hashlib
 import json
 import math
 import os
@@ -28,9 +29,9 @@ from backend.opencinema.gait import (
 from backend.opencinema.render.software_3d import render_frame_pil
 from backend.opencinema.schema import normalize_scene_language
 
-ASSET = Path(os.environ.get("PI_GAIT_REFERENCE", str(Path(__file__).parent.parent / "data" / "pi-gait-v2-reference.json")))
-if not ASSET.is_file():
-    pytest.skip("Authorized fixed-take gait reference is local-only; set PI_GAIT_REFERENCE to the pinned payload.", allow_module_level=True)
+ASSET = Path(os.environ.get("PI_GAIT_REFERENCE", str(Path(__file__).parent.parent / "pilot" / "assets" / "pi-gait-v2-reference.json")))
+assert ASSET.is_file(), "Pinned gait fixture missing; restore the tracked fixture or set PI_GAIT_REFERENCE."
+assert hashlib.sha256(ASSET.read_bytes()).hexdigest() == "8bd6aeee928026d274a3ae1fdc4ba0222075a0621f5d6fbd87c09414b9f47942", "Pinned gait fixture bytes differ"
 REFERENCE = json.loads(ASSET.read_text(encoding="utf-8"))
 REFERENCE_JSON = ASSET.read_text(encoding="utf-8")
 TAKE_SHA = REFERENCE["source_take_sha256"]
