@@ -1,0 +1,75 @@
+{
+  "schema": "kwant.integration-convergence/1",
+  "scope": "independent technical convergence; not production certification or student graduation",
+  "main_parent": "7001ea88e6e5a8f2bcc80f157cbd048a6840bce5",
+  "retained_companion_ancestor": "bc0702c7859053d72d96ef0706fe0794c483a4fa",
+  "reviewed_candidates": {
+    "atlas": "eb576d3ca6afca12ce9edad3a727c43ecc120eed",
+    "scene_clearance": "38e3ffb97496b465cd8e7bbe2fb95f7427ebd543",
+    "coordinator": "96fcdfbd6d3a27b71f8c39e3e5af1a0317b0e197"
+  },
+  "independent_replays": {
+    "python": {
+      "passed": 138,
+      "failed": 0,
+      "files": [
+        "test_atlas_adversarial.py",
+        "test_director_graduation.py",
+        "test_graduation_replay.py",
+        "test_scene_clearance.py",
+        "test_convergence_safeguards.py",
+        "test_render_project_revision.py",
+        "test_gait_tracks.py",
+        "test_gait_portable.py",
+        "test_cypher_import.py",
+        "test_expression_tracks.py"
+      ]
+    },
+    "node": {
+      "passed": 28,
+      "failed": 0,
+      "files": [
+        "convergence_gate.test.cjs",
+        "commercial_voice.test.mjs",
+        "render_provenance.test.mjs",
+        "companion_markup.test.cjs"
+      ]
+    },
+    "delivery_gate": {
+      "passed": 23,
+      "failed": 0
+    },
+    "typecheck": "pass",
+    "vite_build": "pass; existing bundle-size advisory",
+    "negative_controls": [
+      {
+        "case": "inter-key anchor crossing",
+        "old_result": "separated 237.5 mm",
+        "new_result": "undetermined-nonconservative-coverage",
+        "passed": true
+      },
+      {
+        "case": "face-touching boxes",
+        "old_result": "separated -0.0 mm",
+        "new_result": "envelope-overlap",
+        "passed": true
+      }
+    ]
+  },
+  "source_changes_by_coordinator": [
+    "merge manifests preserving CRLF; add sanitised evidence and guide; update front-end API type for structured diagnostic scene evidence without altering preview status; extend counterexample harness to recognise explicit nonconservative coverage"
+  ],
+  "review_dispositions": {
+    "atlas": "inset crop and tested decoded-pixel thresholds only",
+    "clearance": "static-object vs extraction-record evidence only; unproven records never imply contact impossible; touching/overlap undetermined; loop closure remains undetermined; no continuous movement or skeleton guarantee",
+    "companion": "preserved source and replayed React markup and direct FFmpeg/SQLite revision tests; no live browser acceptance"
+  },
+  "open_gates": [
+    "actual blinded student attempt and assessment",
+    "independent examination including local forgery outside atlas crop",
+    "live Apex readback",
+    "mobile and assistive-technology live acceptance",
+    "physical continuous clearance/skeletal motion"
+  ],
+  "privacy": "No sealed packet, student plan, rubric, private media, runtime database, or secret read or published."
+}

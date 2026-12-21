@@ -1,0 +1,95 @@
+{
+  "schema_version": "kwant/scene-clearance-evidence/2",
+  "assignment": "PiSceneClearance17 \u2014 revised after independent coordinator replay",
+  "base_commit": "7001ea8",
+  "generated_by": "devin-b lane \u2014 measurement artifact, no private material",
+  "revision_reason": "coordinator replay found (1) structural bbox+rehash accepted as conservative envelope \u2014 contact-impossible claims on unproven records; (2) exact face-touch read as separated -0.0mm",
+  "corrections": [
+    "interval containment checked at minimum: anchor positions at interval endpoints must lie inside the recorded interval bbox; failing intervals yield no separation evidence and leave contact undetermined",
+    "trust grading: positive separation claims only for render-boundary-verified trusted-reference records; unproven records produce indications that never imply contact impossible",
+    "zero/touch is overlap: strictly positive Euclidean gap required for any separation class",
+    "overlap measured even on nonconservative intervals: an intersecting under-sized record still proves intersection"
+  ],
+  "fixtures": {
+    "reference_doorway_full_span": {
+      "status": "evaluated",
+      "record_trust": "trusted-reference",
+      "containment": {
+        "check": "anchor positions at interval endpoints must lie inside the recorded interval bbox",
+        "nonconservative_interval_count": 1,
+        "failures": [
+          {
+            "interval_index": 887,
+            "t0": 9.983334,
+            "t1": 10,
+            "reason": "anchor path escapes recorded interval bbox \u2014 record does not conservatively cover the sweep",
+            "violations": [
+              {
+                "t": 10,
+                "axis": 2,
+                "pos": -1.3,
+                "bbox_range": [
+                  0.971475,
+                  1.637994
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "objects": {
+        "jamb_l": {
+          "class": "undetermined-nonconservative-coverage",
+          "informational_mm": 42.602
+        },
+        "jamb_r": {
+          "class": "undetermined-nonconservative-coverage",
+          "informational_mm": 44.79
+        }
+      }
+    },
+    "reference_doorway_clean_coverage_9_5s": {
+      "status": "evaluated",
+      "objects": {
+        "jamb_l": {
+          "class": "separated",
+          "min_separation_mm": 42.602,
+          "at_t": 5.425
+        },
+        "jamb_r": {
+          "class": "separated",
+          "min_separation_mm": 44.79,
+          "at_t": 5.116667
+        }
+      }
+    },
+    "same_scene_unproven_record": {
+      "status": "evaluated",
+      "objects": {
+        "jamb_l": {
+          "class": "indicated-separated-unproven",
+          "min_separation_mm": 42.602
+        },
+        "jamb_r": {
+          "class": "indicated-separated-unproven",
+          "min_separation_mm": 44.79
+        }
+      },
+      "note": "identical numbers, downgraded claims \u2014 measurement is content, claims need provenance"
+    },
+    "narrowed_doorway": {
+      "objects": {
+        "jamb_l": {
+          "class": "envelope-overlap",
+          "overlap_interval_count": 112
+        },
+        "jamb_r": {
+          "class": "envelope-overlap",
+          "overlap_interval_count": 111
+        }
+      }
+    }
+  },
+  "loop_closure_artifact_finding": "the authentic reference payload loop-closes at t=10 (pos resets to start); the final inter-key interval [9.983334,10] record does not cover that transition \u2014 honestly nonconservative. Whether the transition is a production CUT (no sweep) or a playback-medium sweep is a coordinator decision; this layer reports the record truth: scenes spanning it cannot certify full-span separation.",
+  "honesty_boundary": "measurement only: no physics simulation, no collision determination, no graduation claim; overlap and touch are contact-undetermined forever in this layer; unproven records never imply contact impossible; dynamic objects, ring geometry, nonzero z-rotation and missing data abstain"
+}

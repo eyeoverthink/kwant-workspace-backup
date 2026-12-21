@@ -97,14 +97,31 @@ def _doctored(project, scene_id, actor_id, cell, dur_ms):
     return mod
 
 
-def _crop_diff(actual_arr, expected_arr, inset=0.08):
-    """Mean abs diff between decoded crop and re-rendered crop, inset to
-    dodge H.264 edge bleed at the mask boundary."""
+def _crop_error_map(actual_arr, expected_arr, inset=0.08):
+    """Per-pixel mean-abs error map between decoded crop and re-rendered crop,
+    inset to dodge H.264 edge bleed at the mask boundary."""
     h, w = actual_arr.shape[:2]
     x0, y0 = int(w * inset), int(h * inset)
     a = actual_arr[y0:h - y0, x0:w - x0].astype(np.int16)
     e = expected_arr[y0:h - y0, x0:w - x0].astype(np.int16)
-    return float(np.abs(a - e).mean())
+    return np.abs(a - e).mean(axis=2)
+
+
+def _crop_diff(actual_arr, expected_arr, inset=0.08):
+    """Mean abs diff between decoded crop and re-rendered crop, inset to
+    dodge H.264 edge bleed at the mask boundary."""
+    return float(_crop_error_map(actual_arr, expected_arr, inset).mean())
+
+
+# Localized-tamper layer, pinned from the measured noise floor of the native
+# pipeline (320x180 and 1280x720, every in-range frame: at most one pixel per
+# frame ever exceeds 45 mean-abs error in a clean encode, and none exceed 60).
+# A mean-only crop statistic dilutes small forgeries into the noise budget;
+# the pixel count is translation-invariant, so unlike a fixed grid it hands
+# the attacker no alignment to straddle. Not parameterizable: nothing
+# legitimate weakens it.
+LOCALIZED_PIXEL_ERROR_THRESHOLD = 45.0
+LOCALIZED_PIXEL_COUNT_BUDGET = 8
 
 
 def verify_reference_render(project, mp4_path, truth_path, actor_id="pi",
@@ -113,9 +130,11 @@ def verify_reference_render(project, mp4_path, truth_path, actor_id="pi",
 
     Source bindings demonstrate internal consistency with the pinned Pi atlas, not
     independent source capture. The pixel test is a bounded comparison against a
-    maximally different challenger, not a proof that all 16 cells are discriminable.
-    Multiple bound scenes, unsampled cues, tiny/occluded sprites and custom weaker
-    tolerances are refused rather than given a complete-verification receipt.
+    maximally different challenger plus a pinned localized-alteration pixel count,
+    not a proof that all 16 cells are discriminable or that every sub-threshold
+    alteration is detected. Multiple bound scenes, unsampled cues, tiny/occluded
+    sprites and custom weaker tolerances are refused rather than given a
+    complete-verification receipt.
     """
     from .render.software_3d import render_frame_pil
 
@@ -166,7 +185,7 @@ def verify_reference_render(project, mp4_path, truth_path, actor_id="pi",
     flags = dict(width=width,height=height,show_hud=not has_titles,show_subtitles=not has_titles)
     challenger_of = {}
     exact, pixel_ok = 0, 0
-    errors, separations = [], []
+    errors, separations, localized_counts = [], [], []
     # Decode to a temporary file rather than allocating the entire movie in RAM.
     with tempfile.TemporaryFile() as raw:
         subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4_path), "-map", "0:v:0",
@@ -211,14 +230,21 @@ def verify_reference_render(project, mp4_path, truth_path, actor_id="pi",
             challenger_frame=np.asarray(render_frame_pil(doctored[challenger],gt,**flags),dtype=np.uint8)[y0:y1,x0:x1]
             challenger_err=_crop_diff(actual,challenger_frame)
             separation=challenger_err/max(expected_err,1e-9)
+            localized=int((_crop_error_map(actual,expected_frame)>LOCALIZED_PIXEL_ERROR_THRESHOLD).sum())
             require(expected_err<=max_expected_error and separation>=min_separation,
                     f"pixel verification failed: frame {i}, cell {expected}, error {expected_err:.3f}, separation {separation:.3f}")
+            require(localized<LOCALIZED_PIXEL_COUNT_BUDGET,
+                    f"localized pixel alteration at frame {i}: {localized} pixels diverge beyond "
+                    f"{LOCALIZED_PIXEL_ERROR_THRESHOLD:.0f} mean-abs error inside the inset sprite crop")
             exact+=1;pixel_ok+=1
             errors.append(round(expected_err,3));separations.append(round(separation,3))
+            localized_counts.append(localized)
     scheduled=ceil(Fraction(scene_start_ms+dur_ms,1000)*fps)-ceil(Fraction(scene_start_ms,1000)*fps)
     require(exact==pixel_ok==scheduled and exact>0,"Complete reference pixel coverage not established")
-    return {"scope":"complete single Pi reference rehearsal; bounded comparison against a maximally different challenger; no source identity, unique-cell discrimination, speech or capture proof",
+    return {"scope":"complete single Pi reference rehearsal; bounded comparison against a maximally different challenger plus localized-alteration inset-crop pixel count (threshold 45, budget 8); no source identity, unique-cell discrimination, sub-threshold alteration exclusion, speech or capture proof",
             "status":"complete-reference-pixel-coverage", "container":container,"timing":timing,
             "reference_sample_checks":exact,"reference_visible":exact,"pixel_checked_frames":exact,
             "pixel_verified_frames":pixel_ok,"pixel_error_max":max(errors),
-            "pixel_error_median":sorted(errors)[len(errors)//2],"pixel_separation_min":min(separations),"used_cells":used}
+            "pixel_error_median":sorted(errors)[len(errors)//2],"pixel_separation_min":min(separations),
+            "pixel_localized_max_count":max(localized_counts),
+            "pixel_localized_budget":LOCALIZED_PIXEL_COUNT_BUDGET,"used_cells":used}

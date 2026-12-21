@@ -14,6 +14,7 @@ import subprocess
 from fractions import Fraction
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image
 
@@ -437,3 +438,111 @@ def test_provenance_is_content_derived_for_preexisting_binding(movie):
     parsed = validate_source(binding.source_json)
     assert parsed["trusted_reference"] == CANONICAL_ID
     assert parsed["duration_ms"] == 3660
+
+# ---------- localized-tamper spatial gate (r5 return) ----------
+
+
+def _pi_bbox(rendered):
+    records = [json.loads(l) for l in rendered["truth"].read_text().splitlines() if "entities" in l]
+    for rec in records:
+        pi = next((e for e in rec["entities"] if e["id"] == "pi"), None)
+        if pi and pi.get("bbox_px"):
+            return pi["bbox_px"]
+    raise AssertionError("no bbox found in truth")
+
+
+def _repaint(rendered, paint, name):
+    """Decode every frame, apply paint(frame, bbox) to each, re-encode lossily.
+    This is the realistic forgery path: the tamper itself survives compression."""
+    import numpy as np
+    W, H = 320, 180
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-y", "-i", str(rendered["mp4"]),
+                                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+    frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, H, W, 3).copy()
+    bbox = _pi_bbox(rendered)
+    for i in range(len(frames)):
+        paint(frames[i], bbox)
+    evil = rendered["out"] / name
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", f"{W}x{H}", "-r", "25", "-i", "-", "-c:v", "libx264",
+                           "-pix_fmt", "yuv420p", str(evil)], input=frames.tobytes())
+    assert proc.returncode == 0, proc.stderr
+    return evil
+
+
+def _patch(x0, y0, size, color):
+    def paint(frame, bbox):
+        bx0, by0, bx1, by1 = bbox
+        px = max(0, min(bx1 - size, x0(bx0, by0, bx1, by1)))
+        py = max(0, min(by1 - size, y0(bx0, by0, bx1, by1)))
+        frame[py:py + size, px:px + size] = color
+    return paint
+
+
+CENTER = (lambda x0, y0, x1, y1: (x0 + x1) // 2 - 4, lambda x0, y0, x1, y1: (y0 + y1) // 2 - 4)
+CORNER = (lambda x0, y0, x1, y1: x0 + 2, lambda x0, y0, x1, y1: y0 + 2)
+
+
+def test_localized_tamper_8x8_center_refused(rendered):
+    """The r3 hole, closed: an 8x8 solid patch dead center of the sprite — invisible
+    to the crop mean — must now die at the localized layer."""
+    evil = _repaint(rendered, _patch(*CENTER, 8, (255, 0, 255)), "evil-8x8-center.mp4")
+    n_records = sum(1 for l in rendered["truth"].read_text().splitlines() if "entities" in l)
+    verify_container(evil, 25, n_records)
+    with pytest.raises(ValueError, match="localized pixel alteration"):
+        verify_reference_render(rendered["project"], evil, rendered["truth"])
+
+
+def test_localized_tamper_12x12_corner_refused(rendered):
+    evil = _repaint(rendered, _patch(*CORNER, 12, (255, 0, 255)), "evil-12x12-corner.mp4")
+    with pytest.raises(ValueError, match="localized pixel alteration|pixel verification failed"):
+        verify_reference_render(rendered["project"], evil, rendered["truth"])
+
+
+def test_localized_tamper_subtle_amplitude_refused(rendered):
+    """40% magenta blend — divergence amplitude well below full repaint — still
+    carries ~60+ mean error per tampered pixel and must be caught."""
+    def paint(frame, bbox):
+        bx0, by0, bx1, by1 = bbox
+        px, py = (bx0 + bx1) // 2 - 4, (by0 + by1) // 2 - 4
+        region = frame[py:py + 8, px:px + 8].astype(np.int16)
+        blended = (region * 0.6 + np.array([255, 0, 255]) * 0.4).astype(np.uint8)
+        frame[py:py + 8, px:px + 8] = blended
+    import numpy as np  # noqa — paint closure uses it at call time
+    evil = _repaint(rendered, paint, "evil-subtle.mp4")
+    with pytest.raises(ValueError, match="localized pixel alteration"):
+        verify_reference_render(rendered["project"], evil, rendered["truth"])
+
+
+def test_clean_reencode_false_reject_control(rendered):
+    """Decode and re-encode WITHOUT any tamper: the gate must tolerate generation-loss
+    re-encoding noise. This is the false-reject measurement for the pinned budget."""
+    import numpy as np
+    W, H = 320, 180
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-y", "-i", str(rendered["mp4"]),
+                                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+    frames = np.frombuffer(raw, dtype=np.uint8).copy()
+    clean = rendered["out"] / "clean-reencode.mp4"
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", f"{W}x{H}", "-r", "25", "-i", "-", "-c:v", "libx264",
+                           "-pix_fmt", "yuv420p", str(clean)], input=frames.tobytes())
+    assert proc.returncode == 0, proc.stderr
+    receipt = verify_reference_render(rendered["project"], clean, rendered["truth"])
+    assert receipt["status"] == "complete-reference-pixel-coverage"
+    assert receipt["pixel_localized_max_count"] < receipt["pixel_localized_budget"]
+
+
+def test_subthreshold_tamper_boundary_is_documented(rendered):
+    """Honesty boundary, test-enforced: a 4x4 patch at 20% blend diverges below the
+    pinned 45 threshold and currently passes. The receipt scope must say so — if a
+    future hardening catches this class, this test flips deliberately."""
+    def paint(frame, bbox):
+        bx0, by0, bx1, by1 = bbox
+        px, py = (bx0 + bx1) // 2 - 2, (by0 + by1) // 2 - 2
+        region = frame[py:py + 4, px:px + 4].astype(np.int16)
+        blended = (region * 0.8 + np.array([255, 0, 255]) * 0.2).astype(np.uint8)
+        frame[py:py + 4, px:px + 4] = blended
+    import numpy as np
+    evil = _repaint(rendered, paint, "evil-subthreshold.mp4")
+    receipt = verify_reference_render(rendered["project"], evil, rendered["truth"])
+    assert "sub-threshold alteration exclusion" in receipt["scope"]

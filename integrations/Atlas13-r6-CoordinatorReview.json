@@ -1,0 +1,37 @@
+{
+  "schema": "kwant.independent-candidate-review/v1",
+  "ticket": "IntegrateAtlas13",
+  "offer_revision": 6,
+  "scope": "isolated exact remote source replay; not a merged release or independent visual truth",
+  "candidate": {
+    "branch": "devin-a/atlas-graduation-17",
+    "head": "3ab158f815c88ba46cbb65aad586c0c118f55ac7",
+    "base": "eba1ca46fe738de8638d83435f6032c8fb9d7800",
+    "ahead": 2,
+    "behind": 0,
+    "blobs": {
+      "integrations/IntegrateAtlas13-r6-evidence.json": "9833a8e2d46055aaf1b15942563c60a0b32979de",
+      "integrations/IntegrateAtlas13-r6.md": "fc60fb1267e6f3a02e47a3582c2fc488f438fa77",
+      "opencinema/backend/opencinema/cypher_evidence.py": "d74d8bbc50012afbf7da499775154bc422d3769f",
+      "opencinema/tests/test_atlas_adversarial.py": "e252caf3f7e23fdbd09f2882a6dcf9736ac46749"
+    }
+  },
+  "independent_replay": {
+    "cwd": "opencinema",
+    "command": "python -m pytest -q tests/test_atlas_adversarial.py tests/test_director_graduation.py --basetemp data/review-tmp",
+    "passed": 49,
+    "atlas_adversarial": 32,
+    "director_regression": 17,
+    "elapsed_seconds": 11.35,
+    "all_four_remote_blobs_verified_against_local_git_hash_object": true
+  },
+  "observed_main": "7001ea88e6e5a8f2bcc80f157cbd048a6840bce5",
+  "limits": [
+    "Localized gate inspects the inset comparison crop, not arbitrary positions across the full image. Its threshold is on decoded mean absolute pixel error.",
+    "Subthreshold changes, outside-crop changes, renderer-correlated defects, new resolutions and arbitrary production scenes are not proven detectable.",
+    "Candidate replay against the prior base is not a combined test on the newer main.",
+    "Manifest must be refreshed when integrating inventoried files.",
+    "No sealed brief or answer key, graduation verdict, live Apex readback, or merge is represented by this record."
+  ],
+  "disposition": "candidate scope independently reproduced; integrate only after checking latest main, resolving overlaps and refreshing manifest"
+}

@@ -42,7 +42,7 @@ export const api = {
       body: JSON.stringify({ scene_id: sceneId, auto_correct: autoCorrect }),
     }),
   renderBackendMp4: (projectId: string, width: number, height: number, maxDurationS: number, enableTts: boolean, groundTruth = false, expectedProjectSha256?: string) =>
-    jsonFetch<{ render: { filename: string; download_url: string; srt_url?: string; ground_truth_url?: string; project_sha256?: string; project_sha256_scope?: string; size_bytes: number; duration_s: number; tts_lines: number; reference_evidence?: {status: string; reason?: string; timing?: {trusted_reference?: string | null; recipe_provenance?: string}}; movement_evidence?: {status: string; scene_clearance?: string} } }>(
+    jsonFetch<{ render: { filename: string; download_url: string; srt_url?: string; ground_truth_url?: string; project_sha256?: string; project_sha256_scope?: string; size_bytes: number; duration_s: number; tts_lines: number; reference_evidence?: {status: string; reason?: string; timing?: {trusted_reference?: string | null; recipe_provenance?: string}}; movement_evidence?: {status: string; scene_clearance?: 'unverified' | Record<string, unknown>} } }>(
       `/api/projects/${projectId}/render/mp4`,
       { method: 'POST', body: JSON.stringify({ width, height, max_duration_s: maxDurationS, enable_tts: enableTts, ground_truth: groundTruth, expected_project_sha256: expectedProjectSha256 }) }
     ),

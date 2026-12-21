@@ -93,3 +93,7 @@ From **apex-studio**, run `node server.mjs` and visit [Voice cypher on port 5179
 ### Pi director graduation
 
 The [director examination](integrations/PiDirectorGraduation03.md) separates student-selected direction from factory replay. Frozen decision, first cut, independent score, feedback and one revision are preserved separately. The [complete native replay and co-visibility follow-up](integrations/PiDirectorGraduation03-replay-evidence.json) adds all-frame consistency and archived skill evidence to that same controller, preserving earlier sealed runs at their original pins. Live Apex readback and independent graduation acceptance remain open.
+
+### Pi convergence 18
+
+The [integrated atlas, movement and companion technical review](integrations/PiConvergence18.md) preserves the sealed graduation examination and its separate acceptance gates. [Independent replay evidence](integrations/PiConvergence18-evidence.json) records exact pins, counterexamples and scope.

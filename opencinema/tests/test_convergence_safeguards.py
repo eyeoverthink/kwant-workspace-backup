@@ -38,8 +38,46 @@ def test_render_distinguishes_source_clearance_from_new_simulation(gait_movie, t
     movement = result["movement_evidence"]
     entry = movement["tracks"][0]
     assert entry["source_reference_clearance"]["status"] == ("verified" if bound else "unverified")
-    assert movement["scene_clearance"] == "unverified"
+    # PiSceneClearance17 revised: scene evidence is measured per-scene, trust-graded by
+    # render-boundary revalidation. Over the full 10s span the loop-closure artifact
+    # interval fails containment — jambs honestly read undetermined-nonconservative,
+    # with conservative-coverage numbers carried as information only.
+    scene_ev = movement["scene_clearance"]
+    assert isinstance(scene_ev, dict) and "S01:pi" in scene_ev
+    evaluation = scene_ev["S01:pi"]
+    assert evaluation["schema_version"] == "opencinema/scene-clearance/2"
+    assert evaluation["units"] == "millimeters"
+    jambs = {o["object_id"]: o for o in evaluation["objects"]}
+    for oid in ("jamb_l", "jamb_r"):
+        assert jambs[oid]["class"] in ("undetermined-nonconservative-coverage", "envelope-overlap",
+                                       "separated", "indicated-separated-unproven")
+    # measured scene evidence is a distinct number class from the source reference
+    # clearance — never the registry's fixed-take values
+    assert "distinct from the trusted fixed-take source proof" in evaluation["scope"]
     assert movement["skeletal_playback"] == "unsupported"
+
+
+@pytest.mark.parametrize("bound", [True, False])
+def test_scene_measurement_numbers_independent_but_claims_need_provenance(gait_movie, tmp_path, bound):
+    """Measurement is content; claims need provenance. The schema pins scene duration to the
+    movement record, so a full-span render always includes the loop-closure artifact interval
+    — jambs honestly read undetermined-nonconservative with identical informational numbers
+    regardless of binding, while the trust grade follows render-boundary revalidation only.
+    Clean-coverage trust grading is unit-pinned in test_scene_clearance.py."""
+    data = normalize_scene_language(gait_movie).model_dump()
+    if not bound:
+        data["scenes"][0]["movements"]["pi"]["reference_binding"] = None
+    result = render_project_mp4(data, width=160, height=90, fps=25, max_duration_s=.08,
+                               exports_dir=tmp_path, renders_dir=tmp_path / "renders", enable_tts=False)
+    evaluation = result["movement_evidence"]["scene_clearance"]["S01:pi"]
+    jambs = {o["object_id"]: o for o in evaluation["objects"]}
+    expected = {"jamb_l": 42.602, "jamb_r": 44.79}
+    for oid, sep in expected.items():
+        assert jambs[oid]["class"] == "undetermined-nonconservative-coverage"
+        assert jambs[oid]["informational_separation_over_conservative_coverage_mm"] == pytest.approx(sep, abs=0.01)
+        assert "NOT a scene-span separation claim" in jambs[oid]["informational_scope"]
+    expected_trust = "trusted-reference" if bound else "unproven-record"
+    assert evaluation["record_trust"] == expected_trust
 
 
 def test_blender_cannot_silently_ignore_gait(gait_movie, tmp_path):
