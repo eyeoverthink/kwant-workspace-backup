@@ -36,6 +36,10 @@ export function runTests() {
   t("claim only",()=>invalid(o=>{delete o.compare;o.reportedTests={passed:999};}));
   t("test counts do not certify",()=>{const o=good();o.reportedTests={passed:195,failed:3,grade:100};const r=classifyDelivery("devin-a",BASE,o);check(r.reportedTests.failed===3&&!Object.hasOwn(r.reportedTests,"grade")&&r.integration==="hold","Failed reports and unrelated claims cannot promote");});
   t("overlap",()=>{const r=classifyFleet(BASE,{"devin-a":good(),"devin-b":good("devin-b")});check(r.overlaps.length===1&&r.publicationCount===2&&r.disposition==="hold-for-independent-review","Overlapping modifications must be visible and held");});
+  t("phase guide missing",()=>check(classifyDelivery("devin-a",BASE,good()).documentation.status==="pending-phase-guide","No guide proof without pair"));
+  t("phase guide pair",()=>{const o=good();for (const p of ["integrations/phase-guides/new-phase/README.md","integrations/phase-guides/new-phase/additions.svg"]) {o.compare.files.push({filename:p,status:"added",previous_filename:null});o.readbacks.push({path:p,blob:BLOB,commit:HEAD});}const r=classifyDelivery("devin-a",BASE,o);check(r.publication==="remote-source-observed"&&r.documentation.status==="readme-diagram-pair-observed"&&r.integration==="hold","Guide pair is observed, never promoted");});
+  t("unrelated SVG denied",()=>invalid(o=>{o.compare.files[0].filename="integrations/other.svg";o.readbacks[0].path="integrations/other.svg";}));
+  t("unpaired diagram not sufficient",()=>{const o=good(), p="integrations/phase-guides/new-phase/additions.svg";o.compare.files.push({filename:p,status:"added",previous_filename:null});o.readbacks.push({path:p,blob:BLOB,commit:HEAD});check(classifyDelivery("devin-a",BASE,o).documentation.status==="pending-phase-guide","Diagram alone cannot establish guide pair");});
   t("unobserved",()=>check(classifyFleet(BASE,{}).publicationCount===0,"No fictitious progress"));
   return n;
 }

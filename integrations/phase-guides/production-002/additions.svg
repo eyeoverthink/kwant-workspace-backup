@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="403" viewBox="0 0 1200 403" role="img" aria-labelledby="title desc">
+<title id="title">Production 002 · Reusable commercial factory</title><desc id="desc">The coffee-only commercial builder could replay one fixed product recipe, not accept an unfamiliar bounded geometry and composition. Bounded product recipe; Native production; Portable factory again. 362 frames · 14.48 s · 8/8 automated. Diagram from recorded phase evidence, not a screenshot.</desc>
+<rect x="0" y="0" width="1200" height="403" rx="22" fill="#101c2d"/>
+<text x="36" y="43" fill="#f3f7ff" font-family="system-ui,sans-serif" font-size="27" font-weight="700">Production 002 · Reusable commercial factory</text>
+<text x="36" y="66" fill="#8bdce4" font-family="system-ui,sans-serif" font-size="12" font-weight="700">BEFORE</text>
+<text x="36" y="87" fill="#d2deef" font-family="system-ui,sans-serif" font-size="15" font-weight="400">The coffee-only commercial builder could replay one fixed product recipe, not accept an</text>
+<text x="36" y="106" fill="#d2deef" font-family="system-ui,sans-serif" font-size="15" font-weight="400">unfamiliar bounded geometry and composition.</text>
+<text x="36" y="122" fill="#8bdce4" font-family="system-ui,sans-serif" font-size="12" font-weight="700">ADDITIONS</text>
+<rect x="36" y="143" width="354" height="124" rx="14" fill="#203652" stroke="#76d8e6" stroke-width="1.5"/>
+<text x="56" y="188" fill="#f3f7ff" font-family="system-ui,sans-serif" font-size="20" font-weight="600">Bounded product recipe</text>
+<text x="56" y="244" fill="#a4c8de" font-family="system-ui,sans-serif" font-size="12" font-weight="700">INPUT / CHECK</text>
+<path d="M397 206h22l-7-6m7 6l-7 6" fill="none" stroke="#76d8e6" stroke-width="2"/>
+<rect x="423" y="143" width="354" height="124" rx="14" fill="#203652" stroke="#76d8e6" stroke-width="1.5"/>
+<text x="443" y="188" fill="#f3f7ff" font-family="system-ui,sans-serif" font-size="20" font-weight="600">Native production</text>
+<text x="443" y="244" fill="#a4c8de" font-family="system-ui,sans-serif" font-size="12" font-weight="700">NEW CAPABILITY</text>
+<path d="M784 206h22l-7-6m7 6l-7 6" fill="none" stroke="#76d8e6" stroke-width="2"/>
+<rect x="810" y="143" width="354" height="124" rx="14" fill="#203652" stroke="#76d8e6" stroke-width="1.5"/>
+<text x="830" y="188" fill="#f3f7ff" font-family="system-ui,sans-serif" font-size="20" font-weight="600">Portable factory again</text>
+<text x="830" y="244" fill="#a4c8de" font-family="system-ui,sans-serif" font-size="12" font-weight="700">RECEIPT / OUTPUT</text>
+<rect x="36" y="301" width="1128" height="66" rx="13" fill="#163d45" stroke="#5daeb8"/>
+<text x="54" y="323" fill="#9be8d5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">RECORDED EVIDENCE</text>
+<text x="54" y="347" fill="#e7fff7" font-family="system-ui,sans-serif" font-size="19" font-weight="600">362 frames · 14.48 s · 8/8 automated</text>
+<text x="36" y="392" fill="#b9c9db" font-family="system-ui,sans-serif" font-size="13" font-weight="500">SOURCE 9c24a01  |  PUBLISHED TECHNICAL CONTROL</text>
+</svg>

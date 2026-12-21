@@ -2,6 +2,10 @@
 
 This workspace brings the talking-avatar engine, the cinematic editor, and Pi’s commercial-director pilot into one project.
 
+## Illustrated phase archive
+
+Follow the [detailed phase READMEs, diagrams and pinned evidence](integrations/phase-guides/README.md). Each new phase must include its own README and accessible visual, exact GitHub revision, reproduction checks and explicit remaining gates. Run `python tools/verify-phase-guides.py` before offering a phase for review.
+
 ## Start here
 
 | Deliverable | Open |
