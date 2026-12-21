@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from opencinema.cypher_contract import validate_source
+from opencinema.cypher_evidence import verify_reference_render
 
 
 def main():
@@ -104,7 +105,8 @@ def main():
             exact += 1
             visible += pi["visible_pixels"] > 0
         assert exact > 0 and visible == exact
-        report["render"] = {"movie": movie.name, "truth": truth_path.name, "frames":len(frames),
+        pixel_evidence = verify_reference_render(new, movie, truth_path)
+        report["render"] = {"decoded_pixel_evidence": pixel_evidence, "movie": movie.name, "truth": truth_path.name, "frames":len(frames),
                             "frame_pts": "exact at native fps", "duration_s": stream["duration"],
                             "reference_sample_checks":exact, "reference_visible":visible,
                             "movie_sha256":sha256(movie.read_bytes()).hexdigest(),

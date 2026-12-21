@@ -66,7 +66,7 @@ from opencinema.render.compositor import (
 )
 from opencinema.render.software_3d import render_frame_pil
 from opencinema.cypher_import import append_cypher_scene
-from opencinema.cypher_contract import has_reference_binding
+from opencinema.cypher_contract import has_reference_rehearsal
 from opencinema.sandbox import CodeSandbox, PathSandbox, SandboxViolationError
 from opencinema.schema import (
     ENVIRONMENT_DEFAULTS,
@@ -283,7 +283,7 @@ def api_get_project(project_id: str) -> dict[str, Any]:
     data = db.get_project(project_id)
     if not data:
         raise HTTPException(status_code=404, detail=f"Project not found: {project_id}")
-    if has_reference_binding(data):
+    if has_reference_rehearsal(data):
         MovieProject.model_validate(data)
     return {"ok": True, "project": data}
 

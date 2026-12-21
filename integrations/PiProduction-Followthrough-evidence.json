@@ -1,0 +1,64 @@
+{
+  "base_commit": "76379fdb01ac185caea5a08deb492eba910281d3",
+  "commercial": {
+    "mode": "simulated review candidate",
+    "voice": "re-analysis of approved stock-voice recordings",
+    "video_sha256": "1b80807f2527aa2d28c67d9dd42d31bca075bf2b2453554ef971adba6b4eda5d",
+    "matches_published_movie": true,
+    "timing": {
+      "frames": 401,
+      "frame_pts_exact": true,
+      "fps": 25,
+      "video_seconds": "16.040000",
+      "audio_seconds": "16.040000",
+      "both_start_at_zero": true
+    },
+    "exam_passes": 8,
+    "exam_total": 8,
+    "apex": {
+      "http_transport": "live loopback on isolated companion",
+      "library_readback": "exact byte match"
+    }
+  },
+  "reference_rehearsal": {
+    "container": {
+      "fps": "25",
+      "frames": 493,
+      "duration_s": "493/25",
+      "pts": "exact"
+    },
+    "timing": {
+      "scene_id": "cypher_d737b63a9e7b",
+      "fps": 25,
+      "scene_start_ms": 16040,
+      "cue_count": 17,
+      "duration_ms": 3660,
+      "off_grid_boundaries_ms": [
+        500,
+        650,
+        710,
+        970,
+        1130,
+        1370,
+        1730,
+        1910,
+        2170,
+        2430,
+        2730,
+        2870,
+        3020,
+        3660
+      ],
+      "unsampled_cue_indices": [],
+      "exact_frame_boundaries": false,
+      "zero_vision": "missing",
+      "source_atlas": "not-carried",
+      "source_audio": "not-carried",
+      "speech_alignment": "unverified"
+    },
+    "pixel_verified_frames": 92,
+    "pixel_error_max": 6.25,
+    "pixel_separation_min": 2.165
+  },
+  "release": "hold pending independent review"
+}

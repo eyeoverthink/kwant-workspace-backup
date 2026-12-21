@@ -11,6 +11,7 @@ from PIL import Image
 
 from backend.opencinema.cypher_contract import IDS, LABELS, OPS, validate_source, timing_report
 from backend.opencinema.cypher_import import append_cypher_scene
+from backend.opencinema.render.compositor import render_project_mp4
 from backend.opencinema.render.software_3d import render_frame_pil
 from backend.opencinema.schema import normalize_scene_language
 
@@ -158,6 +159,35 @@ def test_native_renderer_uses_imported_cells(movie):
         out.append(actor["expression"])
         assert actor["visible_pixels"] > 0
     assert out == ["A1", "A1", "A1", "A3", "A3", "D2"]
+
+
+@pytest.mark.parametrize("clear_track", [False, True])
+def test_reference_import_requires_its_source_binding(movie, clear_track):
+    project, _ = import_bundle(movie)
+    raw = project.model_dump()
+    scene = raw["scenes"][-1]
+    if clear_track:
+        scene["expressions"].clear()
+    else:
+        scene["expressions"]["pi"].pop("reference_binding")
+    with pytest.raises(ValueError, match="requires its Pi source binding"):
+        normalize_scene_language(raw)
+
+
+def test_native_render_reports_unsampled_cues_before_encoding(movie, tmp_path):
+    project, _ = import_bundle(movie)
+    output = tmp_path / "exports"
+    with pytest.raises(ValueError, match="unsampled cues at 25 fps"):
+        render_project_mp4(project.model_dump(), exports_dir=output, renders_dir=tmp_path / "renders")
+    assert not output.exists()
+
+
+def test_native_render_requires_the_complete_rehearsal(movie, tmp_path):
+    movie["fps"] = 50
+    project, _ = import_bundle(movie)
+    with pytest.raises(ValueError, match="through the end"):
+        render_project_mp4(project.model_dump(), max_duration_s=1.08,
+                           exports_dir=tmp_path / "exports", renders_dir=tmp_path / "renders")
 
 
 def test_rational_grid_and_same_cell_boundary():

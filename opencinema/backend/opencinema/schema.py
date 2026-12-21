@@ -22,7 +22,8 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .expression import ExpressionAtlas, ExpressionTake, compile_cypher, voice_duration, MAX_EMBEDDED, decode_embedded
-from .cypher_contract import verify_binding
+from .gait import MovementTake, validate_payload, verify_gait_binding
+from .cypher_contract import is_reference_rehearsal, verify_binding
 from .asset_sheets import generate_asset_sheet
 from .camera_vault import (
     bake_camera_keyframes,
@@ -158,6 +159,7 @@ class SceneSpec(BaseModel):
     scene_description: str = ""
     combined_prompt: str = ""
     expressions: dict[str, ExpressionTake] = Field(default_factory=dict, max_length=24)
+    movements: dict[str, MovementTake] = Field(default_factory=dict, max_length=24)
     voice_wav: str | None = Field(default=None, max_length=MAX_EMBEDDED)
     screen_title: ScreenTitle | None = None
 
@@ -200,6 +202,10 @@ class MovieProject(BaseModel):
         if any(scene.expressions or scene.voice_wav for scene in self.scenes) and len(actors) != len(self.characters):
             raise ValueError("Use unique actor IDs for expression tracks.")
         for scene in self.scenes:
+            if is_reference_rehearsal(scene.id, scene.scene):
+                pi_take = scene.expressions.get("pi")
+                if pi_take is None or pi_take.reference_binding is None:
+                    raise ValueError("A Cypher reference rehearsal requires its Pi source binding. Re-import the original bundle.")
             duration_ms = round(scene.duration * 1000)
             for actor_id, take in scene.expressions.items():
                 if actor_id not in actors or actors[actor_id].expression_atlas is None:
@@ -218,6 +224,19 @@ class MovieProject(BaseModel):
                 duration = voice_duration(scene.voice_wav)
                 if not 0 < duration <= min(scene.duration + .001, 60.0):
                     raise ValueError("Embedded voice must fit in its scene and last at most 60 seconds.")
+        if any(scene.movements for scene in self.scenes) and len(actors) != len(self.characters):
+            raise ValueError("Use unique actor IDs for movement tracks.")
+        for scene in self.scenes:
+            for actor_id, take in scene.movements.items():
+                if actor_id not in actors:
+                    raise ValueError(f"Movement track has no actor {actor_id!r}.")
+                parsed = validate_payload(take.payload)
+                if take.reference_binding is not None:
+                    verify_gait_binding(take.reference_binding, take.payload, actor_id, scene.id)
+                    if abs(parsed["duration_s"] - scene.duration) > 1e-6:
+                        raise ValueError("Reference gait rehearsal must preserve its source duration.")
+                if parsed["keys"][-1]["t"] > scene.duration + 1e-6:
+                    raise ValueError("Movement keys extend beyond the scene.")
         return self
 
 

@@ -156,9 +156,42 @@ def verify_binding(binding, code, atlas_bytes, actor_id, scene_id):
     return parsed
 
 
+def is_reference_rehearsal(scene_id, scene_name):
+    """Recognize the reserved ID and name used by current and older imports."""
+    return (isinstance(scene_id, str) and re.fullmatch(r"cypher_[0-9a-f]{12}", scene_id) is not None
+            or scene_name == "Cypher reference rehearsal")
+
+
+def has_reference_rehearsal(project):
+    return has_reference_binding(project) or any(
+        is_reference_rehearsal(scene.get("id"), scene.get("scene")) for scene in project.get("scenes", [])
+    )
+
+
 def has_reference_binding(project):
     return any(take.get("reference_binding") is not None
                for scene in project.get("scenes", []) for take in (scene.get("expressions") or {}).values())
+
+
+def reference_render_timing(project, fps, render_end_ms):
+    """Keep reference rehearsals whole and give every cue a native frame sample."""
+    require(fps == project.fps, "Set the project frame rate before rendering a reference rehearsal.")
+    reports = []
+    for scene in project.scenes:
+        for take in scene.expressions.values():
+            if take.reference_binding is None:
+                continue
+            cues = validate_source(take.reference_binding.source_json)
+            start_ms = round(scene.start_s * 1000)
+            require(render_end_ms >= start_ms + cues["duration_ms"],
+                    f"Render through the end of reference rehearsal {scene.id}.")
+            report = timing_report(cues, fps, start_ms)
+            skipped = report["unsampled_cue_indices"]
+            require(not skipped, f"Reference rehearsal {scene.id} has unsampled cues at {fps} fps "
+                    f"(positions {', '.join(str(index + 1) for index in skipped[:12])}). "
+                    "Increase the project frame rate before exporting.")
+            reports.append({"scene_id": scene.id, **report})
+    return reports
 
 
 def timing_report(parsed, fps, start_ms):
