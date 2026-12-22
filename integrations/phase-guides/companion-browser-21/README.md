@@ -1,7 +1,9 @@
 # Companion Browser 21 - Native export and revision acceptance replay
 
-**Status:** candidate branch; not canonical; controlled browser verified.  
+**Status:** integrated corrected browser harness; installed-device acceptance pending.  
 **Source:** [Original evidence and harness commit](https://github.com/eyeoverthink/kwant-workspace-backup/commit/a204ec92f1322cca6e3d296ad35a9059b4c3af8e) · [Base-to-evidence comparison](https://github.com/eyeoverthink/kwant-workspace-backup/compare/5ff035fff0df55255225edefd07f2ebce8f4001d...a204ec92f1322cca6e3d296ad35a9059b4c3af8e) · [Original reproduction guide](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a204ec92f1322cca6e3d296ad35a9059b4c3af8e/integrations/CompanionBrowser21.md) · [Original evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a204ec92f1322cca6e3d296ad35a9059b4c3af8e/integrations/CompanionBrowser21-evidence.json)
+
+**Integrated:** [Canonical integration commit](https://github.com/eyeoverthink/kwant-workspace-backup/commit/8fc925710358fd875e10e1fd6bcbe8f35cfb476b).
 
 ![A native current export becomes previous after edits, and a fresh encode restores current; switching projects hides the original artifact.](additions.svg)
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">Pi's existing face atlas becomes an Orca status-aware pet</title>
+<desc id="desc">Pinned original Pi art is compiled offline into a nine-row lossless sprite sheet and manifest, packaged for Orca import. Orca's existing source selector maps idle, working, blocked or waiting, and unacknowledged completed states to distinct art rows. The separate sealed graduation path is not changed. Installed host acceptance remains pending.</desc>
+<rect width="960" height="460" rx="16" fill="#101c30"/>
+<text x="32" y="47" font-family="sans-serif" font-size="26" font-weight="bold" fill="#eef5ff">Pi Orca Pet 22 - one original character, nine animation rows</text>
+<rect x="32" y="81" width="255" height="108" rx="13" fill="#243958" stroke="#6e9ec5"/>
+<text x="51" y="115" font-family="sans-serif" font-size="20" fill="#ffffff">Existing Pi atlas</text>
+<text x="51" y="143" font-family="sans-serif" font-size="15" fill="#bdd7ef">16 transparent 256px faces</text>
+<text x="51" y="165" font-family="sans-serif" font-size="15" fill="#bdd7ef">SHA-256 pinned, unchanged</text>
+<path d="M294 135h29m-8-7 8 7-8 7" stroke="#81c9f0" stroke-width="3" fill="none"/>
+<rect x="331" y="81" width="267" height="108" rx="13" fill="#243958" stroke="#6e9ec5"/>
+<text x="350" y="115" font-family="sans-serif" font-size="20" fill="#ffffff">Offline compiler</text>
+<text x="350" y="143" font-family="sans-serif" font-size="15" fill="#bdd7ef">57 active cells, timed rows</text>
+<text x="350" y="165" font-family="sans-serif" font-size="15" fill="#bdd7ef">Lossless WebP + pet.json</text>
+<path d="M605 135h26m-8-7 8 7-8 7" stroke="#81c9f0" stroke-width="3" fill="none"/>
+<rect x="640" y="81" width="288" height="108" rx="13" fill="#243958" stroke="#6e9ec5"/>
+<text x="660" y="115" font-family="sans-serif" font-size="20" fill="#ffffff">Pi.codex-pet</text>
+<text x="660" y="143" font-family="sans-serif" font-size="15" fill="#bdd7ef">Portable ZIP, extract to import</text>
+<text x="660" y="165" font-family="sans-serif" font-size="15" fill="#bdd7ef">No model / network service</text>
+<text x="32" y="224" font-family="sans-serif" font-size="18" fill="#d9eaff">Verified Orca source selector chooses a row from fresh host state:</text>
+<rect x="32" y="244" width="211" height="90" rx="10" fill="#28374f"/>
+<rect x="260" y="244" width="211" height="90" rx="10" fill="#28374f"/>
+<rect x="488" y="244" width="211" height="90" rx="10" fill="#28374f"/>
+<rect x="716" y="244" width="212" height="90" rx="10" fill="#28374f"/>
+<text x="50" y="273" font-family="sans-serif" font-size="18" fill="#e5edf8">Idle</text><text x="50" y="304" font-family="sans-serif" font-size="15" fill="#bdd7ef">Blink / settle</text>
+<text x="278" y="273" font-family="sans-serif" font-size="18" fill="#7ad5ff">Working</text><text x="278" y="304" font-family="sans-serif" font-size="15" fill="#bdd7ef">Cyan moving dots</text>
+<text x="506" y="273" font-family="sans-serif" font-size="18" fill="#ffca63">Needs input</text><text x="506" y="304" font-family="sans-serif" font-size="15" fill="#bdd7ef">Amber question mark</text>
+<text x="734" y="273" font-family="sans-serif" font-size="18" fill="#84ecaf">Ready to review</text><text x="734" y="304" font-family="sans-serif" font-size="15" fill="#bdd7ef">Green check mark</text>
+<line x1="32" y1="358" x2="928" y2="358" stroke="#557095" stroke-width="1"/>
+<text x="32" y="391" font-family="sans-serif" font-size="17" fill="#d9eaff">8 offline checks + native helper and selector replay; actual installed app review pending.</text>
+<text x="32" y="421" font-family="sans-serif" font-size="16" fill="#ffda94">Sealed student examination and independent score remain separate and unchanged.</text>
+</svg>

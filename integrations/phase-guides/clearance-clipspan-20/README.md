@@ -1,8 +1,10 @@
 # Clearance Clipspan 20 · Clip-boundary span correction
 
-**Status:** candidate branch; not canonical; independent review pending.  
+**Status:** integrated clipspan correction; scoped geometric evidence.  
 **Source:** [Exact source commit `a2f8a0d`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/a2f8a0d73da4cc44a9bb527e458e9ea9789846f1) · [Technical guide](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a2f8a0d73da4cc44a9bb527e458e9ea9789846f1/integrations/PiClearanceClipspan20.md) · [Recorded evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a2f8a0d73da4cc44a9bb527e458e9ea9789846f1/integrations/PiClearanceClipspan20-evidence.json)
 **Candidate branch:** [`devin-b/clearance-duration-20`](https://github.com/eyeoverthink/kwant-workspace-backup/tree/devin-b/clearance-duration-20) · [Exact base-to-head comparison](https://github.com/eyeoverthink/kwant-workspace-backup/compare/1454dd37b20677ec8b9224a430785b4a0c45f111...a2f8a0d73da4cc44a9bb527e458e9ea9789846f1)
+
+**Integrated:** [Canonical integration commit](https://github.com/eyeoverthink/kwant-workspace-backup/commit/1d569278305938f6895ba0488019501242758321).
 
 ![Durationless scene → Renderer 10s, verifier 0s → Span bound to renderer truth](additions.svg)
 

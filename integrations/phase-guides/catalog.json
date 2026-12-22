@@ -133,9 +133,10 @@
       "source_commit": "c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe",
       "source_guide": "integrations/AtlasMultisceneCalibration19.md",
       "evidence": "integrations/AtlasMultisceneCalibration19-evidence.json",
-      "status": "candidate branch; not canonical",
+      "status": "integrated technical calibration; synthetic scope only",
       "branch": "devin-a/multiscene-calibration-19",
-      "base_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111"
+      "base_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111",
+      "integration_commit": "1d569278305938f6895ba0488019501242758321"
     },
     {
       "slug": "clearance-clipspan-20",
@@ -143,9 +144,10 @@
       "source_commit": "a2f8a0d73da4cc44a9bb527e458e9ea9789846f1",
       "source_guide": "integrations/PiClearanceClipspan20.md",
       "evidence": "integrations/PiClearanceClipspan20-evidence.json",
-      "status": "candidate branch; not canonical; independent review pending",
+      "status": "integrated clipspan correction; scoped geometric evidence",
       "branch": "devin-b/clearance-duration-20",
-      "base_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111"
+      "base_commit": "1454dd37b20677ec8b9224a430785b4a0c45f111",
+      "integration_commit": "1d569278305938f6895ba0488019501242758321"
     },
     {
       "slug": "companion-browser-21",
@@ -153,9 +155,18 @@
       "source_commit": "a204ec92f1322cca6e3d296ad35a9059b4c3af8e",
       "source_guide": "integrations/CompanionBrowser21.md",
       "evidence": "integrations/CompanionBrowser21-evidence.json",
-      "status": "candidate branch; not canonical; controlled browser verified",
+      "status": "integrated corrected browser harness; installed-device acceptance pending",
       "branch": "chill-b/companion-browser-21",
-      "base_commit": "5ff035fff0df55255225edefd07f2ebce8f4001d"
+      "base_commit": "5ff035fff0df55255225edefd07f2ebce8f4001d",
+      "integration_commit": "8fc925710358fd875e10e1fd6bcbe8f35cfb476b"
+    },
+    {
+      "slug": "pi-orca-pet-22",
+      "title": "Pi Orca Pet 22 - Portable status-aware character",
+      "source_commit": "8fc925710358fd875e10e1fd6bcbe8f35cfb476b",
+      "source_guide": "pets/pi-orca/README.md",
+      "evidence": "pets/pi-orca/evidence.json",
+      "status": "published pet bundle; installed-host acceptance pending"
     }
   ]
 }

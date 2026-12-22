@@ -1,8 +1,10 @@
 # Atlas Calibration 21 · Multi-scene synthetic noise floor
 
-**Status:** candidate branch; not canonical.  
+**Status:** integrated technical calibration; synthetic scope only.  
 **Source:** [Exact source commit `c8ddf9e`](https://github.com/eyeoverthink/kwant-workspace-backup/commit/c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe) · [Technical guide](https://github.com/eyeoverthink/kwant-workspace-backup/blob/c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe/integrations/AtlasMultisceneCalibration19.md) · [Recorded evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe/integrations/AtlasMultisceneCalibration19-evidence.json)
 **Candidate branch:** [`devin-a/multiscene-calibration-19`](https://github.com/eyeoverthink/kwant-workspace-backup/tree/devin-a/multiscene-calibration-19) · [Exact base-to-head comparison](https://github.com/eyeoverthink/kwant-workspace-backup/compare/1454dd37b20677ec8b9224a430785b4a0c45f111...c8ddf9ed2f0a111cc0aeeb4f2c413323baf0d0fe)
+
+**Integrated:** [Canonical integration commit](https://github.com/eyeoverthink/kwant-workspace-backup/commit/1d569278305938f6895ba0488019501242758321).
 
 ![Three scenes with hard cuts, decode 75 frames, exact every-offset window scan, noise 5 against budget 12](additions.svg)
 
