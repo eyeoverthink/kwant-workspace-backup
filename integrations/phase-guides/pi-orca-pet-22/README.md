@@ -43,3 +43,9 @@ No live installed-app import, real-agent event viewing, Mac/Neo execution, reduc
 Chill-B can import the public pet ZIP to a disposable or explicitly approved installed profile, check status transitions, size and reduced-motion settings, and document genuine host screenshots only after permission. The sealed student and independent examiner lanes continue on their original assignments; movement and pet research are not graduation prerequisites.
 
 [Return to phase index](../README.md)
+
+## Independent follow-up
+
+The [canonical original bundle](../../../pets/pi-orca/Pi-Orca-Pet.zip) was retained byte-for-byte when a parallel development lane detected the existing release. A stronger full-import harness now invokes Orca's actual importer through scratch-only native boundaries, verifies the staged bytes, rejects six bad manifest cases, and checks eleven real selector inputs plus all nine timed CSS rows. Eight original asset tests also reran successfully. The [offline preview](../../../pets/pi-orca/preview.html) uses the canonical sheet and ran through all nine state controls, animation, pause, and a 320px mobile-width layout. See [independent replay report](../../../pets/pi-orca/verification-followup.json) and the revised [install and reproduction guide](../../../pets/pi-orca/README.md). No alternate bundle was added, and native installed-host acceptance remains pending.
+
+![Actual local preview in the Ready state](../../../pets/pi-orca/browser-preview.png)

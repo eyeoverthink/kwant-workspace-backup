@@ -67,3 +67,19 @@ For macOS/Linux, substitute the existing checkout path. No dependency installs o
 - Human acceptance: import into the real installed application, observe idle and state transitions on real work, confirm sizing and reduced motion behavior; test on Windows and the Neo/Mac. This release is a technically validated candidate, not proof of live delivery, cross-platform acceptance, autonomous direction, or examination graduation.
 
 For the first consumer pilot, invite five opt-in users to keep the pet enabled for one week. Measure voluntary continued use with consent, not hidden tracking; leave any marketplace decision until the pilot.
+
+## Independent full-import replay and interactive preview
+
+The original bundle and atlas are preserved unchanged. A separate reviewer rebuilt canonical [1aec1d0](https://github.com/eyeoverthink/kwant-workspace-backup/commit/1aec1d06419d09c4a79efdccc8c2035899c85bfb) and reproduced the manifest, sheet, ZIP and original preview by exact byte hashes. All eight existing Python tests passed again. The extended native-source harness runs the actual Orca `importPetBundle` function end to end (only the native dialog, window and user-data location are mocked). Its 22 checks include complete staged file copy and byte readback, distinct UUID on repeated import, cancel without a write, six malformed-import negative controls, eleven actual selector inputs and nine CSS timing rows. No owner's existing application profile is touched.
+
+![Actual Chromium capture of the offline animated preview using the canonical Pi sprite sheet](browser-preview.png)
+
+Open [preview.html](preview.html) locally after cloning/downloading. Click any of the nine state buttons, or pause motion; reduced-motion preference is honored by default. This explicitly simulates the host state and uses the exact original bundle, not a second pet. The browser test blocked HTTP requests and exercised all nine accessible buttons, visible timed playback, pause, and 320px CSS viewport without overflow.
+
+```sh
+python pets/pi-orca/build_preview.py
+node pets/pi-orca/test_orca_import.cjs /path/to/orca-fork
+node pets/pi-orca/test_preview.cjs /path/to/orca-fork /path/to/chromium pets/pi-orca/browser-preview.png
+```
+
+The reproducible preview and [independent verification evidence](verification-followup.json) supplement the original phase; the installed desktop overlay and live user state still require a genuine native smoke test. Neither this preview nor the full-import test conveys a graduation result.

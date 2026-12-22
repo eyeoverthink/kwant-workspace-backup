@@ -1,0 +1,18 @@
+{
+  "schema": "fraymus/pi-orca-pet-followup/1",
+  "reviewed_canonical_commit": "1aec1d06419d09c4a79efdccc8c2035899c85bfb",
+  "original_pet_source_commit": "8fc925710358fd875e10e1fd6bcbe8f35cfb476b",
+  "orca_source_commit": "c6336ca3e6df2e0962af04b5f25077b5e2ccb755",
+  "canonical_bundle_preserved": true,
+  "image_sha256": "48ba04e059e277596d7178cfcf5d94e3e67d96aa479d83fe37addc0ae955cd9e",
+  "zip_sha256": "1e5b0074415afdafec891d73f038c008d2a5da234542cd609583887b6ec1da92",
+  "rebuild_verified": {"all_four_original_outputs_exact":true,"prior_manifest_hashes":515,"asset_tests_passed":8,"asset_tests_failed":0},
+  "full_orca_source_import": {"checks_passed":22,"checks_failed":0,"native_importer_code":true,"manifest_schema":true,"actual_file_copy_readback":true,"repeat_import_unique_id":true,"cancel_no_import":true,"invalid_manifest_controls":6,"actual_host_selector_cases":11,"all_nine_css_row_timings":true,"mocked_native_dialog_window_and_user_data_root":true},
+  "preview": {"browser":"Chromium (Microsoft Edge)","real_local_file":true,"external_requests_blocked":true,"all_nine_selectors":true,"timed_sprite_playback":true,"pause":true,"css_viewport_no_overflow":320,"screenshot":"browser-preview.png"},
+  "installed_gui_import": "not run",
+  "live_agent_event_display": "not observed",
+  "mac_linux_native_acceptance": "pending",
+  "model_calls": 0,
+  "graduation_material_accessed": false,
+  "note": "The concurrent main delivery was preserved rather than publishing a competing Pi atlas build. This replay uses the exact canonical ZIP and sheet, not an alternate sprite design."
+}
