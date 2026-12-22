@@ -17,15 +17,23 @@ const notes=[];
 for(const width of [320,390,1440]){
  await page.setViewportSize({width,height:width===1440?1000:844});
  const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+ assert.equal(dims.width,width,'Viewport must match the requested CSS width');
+ assert.equal(dims.scroll,width,'Scene / Cam must not overflow at '+width+'px');
  await renderTab.focus();
+ assert.equal(await renderTab.evaluate(el=>el===document.activeElement),true,'Render tab must have keyboard focus');
  await page.keyboard.press('Enter');
  const max=page.getByLabel('Max Seconds');
  await max.waitFor({state:'visible'});
  await max.focus();
  const focus=await max.evaluate(el=>el===document.activeElement);
  const clickable=await page.getByRole('button',{name:'Render Native MP4'}).isEnabled();
- notes.push({...dims, keyboardEnterOnRenderTab:true, keyboardMaxSecondsFocus:focus, renderEnabled:clickable,renderScroll:await page.evaluate(()=>document.documentElement.scrollWidth)});
+ const renderScroll=await page.evaluate(()=>document.documentElement.scrollWidth);
+ assert.equal(renderScroll,width,'Render panel must not overflow at '+width+'px');
+ assert.equal(focus,true,'Max Seconds must accept focus at '+width+'px');
+ assert.equal(clickable,true,'Native export must be enabled at '+width+'px');
+ notes.push({...dims, keyboardEnterOnRenderTab:true, keyboardMaxSecondsFocus:focus, renderEnabled:clickable,renderScroll});
  await page.getByRole('button',{name:'Scene / Cam'}).click();
+ await page.getByText('Gait not played here',{exact:true}).waitFor();
 }
 console.log('VIEWPORTS '+JSON.stringify(notes));
 await renderTab.click();
