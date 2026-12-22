@@ -14,6 +14,7 @@ This workspace brings the talking-avatar engine, the cinematic editor, and Pi’
 | Reusable commercial production tools | [Pilot guide](opencinema/pilot/README.md) · [Brief](opencinema/pilot/brief.json) |
 | Rendered Academy exercise | [Learner materials](deliverables/pi-director/academy/learner/) · [Examiner labels](deliverables/pi-director/academy/examiner/answers.json) |
 | Evidence and portable releases | [Commercial examination](deliverables/pi-director/exam-r3.json) · [Pi pilot ZIP](deliverables/Pi-Commercial-Studio.zip) · [Character Studio ZIP](character-studio/engine/Fraymus%20Character%20Studio%20-%20Complete.zip) |
+| Pi - FRAYMUS Nano Pet for Orca | [Download pet ZIP](pets/pi-orca/Pi-Orca-Pet.zip) - [Setup, preview and evidence](pets/pi-orca/README.md) |
 | Original Google Flow references | [Shared Flow tool](https://flow.google.com/shared/tool/dd51aaf3-4665-4dd8-a3c0-454d56aa8c49) · [Attached exports](flow/README.md) |
 
 GitHub shows source for HTML files. Clone or download the repository to open the storefront and the standalone studios in a browser.

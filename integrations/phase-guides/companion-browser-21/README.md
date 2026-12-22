@@ -1,7 +1,7 @@
 # Companion Browser 21 - Native export and revision acceptance replay
 
 **Status:** candidate branch; not canonical; controlled browser verified.  
-**Source:** [Exact evidence and harness commit](https://github.com/eyeoverthink/kwant-workspace-backup/commit/a204ec92f1322cca6e3d296ad35a9059b4c3af8e) · [Base-to-evidence comparison](https://github.com/eyeoverthink/kwant-workspace-backup/compare/5ff035fff0df55255225edefd07f2ebce8f4001d...a204ec92f1322cca6e3d296ad35a9059b4c3af8e) · [Reproduction guide](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a204ec92f1322cca6e3d296ad35a9059b4c3af8e/integrations/CompanionBrowser21.md) · [Recorded evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a204ec92f1322cca6e3d296ad35a9059b4c3af8e/integrations/CompanionBrowser21-evidence.json)
+**Source:** [Original evidence and harness commit](https://github.com/eyeoverthink/kwant-workspace-backup/commit/a204ec92f1322cca6e3d296ad35a9059b4c3af8e) · [Base-to-evidence comparison](https://github.com/eyeoverthink/kwant-workspace-backup/compare/5ff035fff0df55255225edefd07f2ebce8f4001d...a204ec92f1322cca6e3d296ad35a9059b4c3af8e) · [Original reproduction guide](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a204ec92f1322cca6e3d296ad35a9059b4c3af8e/integrations/CompanionBrowser21.md) · [Original evidence](https://github.com/eyeoverthink/kwant-workspace-backup/blob/a204ec92f1322cca6e3d296ad35a9059b4c3af8e/integrations/CompanionBrowser21-evidence.json)
 
 ![A native current export becomes previous after edits, and a fresh encode restores current; switching projects hides the original artifact.](additions.svg)
 
@@ -24,7 +24,7 @@ node tests/companion_browser_extended.cjs
 
 ## Evidence at this pin
 
-The existing browser test passed a real native MP4 and same-ID lens change. The extension passed the settings, link, re-render and project-switch assertions. At 320, 390 and 1440 CSS pixels, document width matched the viewport in both Scene and Render; Enter activated the focused Render tab and the Max Seconds input could take focus. This was live Windows Chromium with emulated phone widths, no runtime model callbacks and a synthetic gait fixture. The diagram is process documentation, not a screenshot or frame inspection.
+The existing browser test passed a real native MP4 and same-ID lens change. The extension passed the settings, link, re-render and project-switch assertions. At 320, 390 and 1440 CSS pixels, document width matched the viewport in both Scene and Render; Enter activated the focused Render tab and the Max Seconds input could take focus. This was live Windows Chromium with emulated phone widths, no runtime model callbacks and a synthetic gait fixture. These checks now fail the harness on actual overflow, failed focus, or a disabled Native MP4 control. Both clean harnesses passed again; a deliberately widened document failed the 320-pixel Scene / Cam assertion. The diagram is process documentation, not a screenshot or frame inspection.
 
 ## What this does not prove
 

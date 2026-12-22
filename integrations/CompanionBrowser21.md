@@ -24,4 +24,6 @@ node tests/companion_browser_check.mjs
 node tests/companion_browser_extended.cjs
 ```
 
+The extended harness fails at 320, 390 or 1440 CSS pixels if Scene / Cam or Render overflows, the focused Render tab does not open on Enter, Max Seconds cannot take focus, or Native MP4 is disabled. On the correction replay the two clean harnesses passed; a scratch-only document minimum width of 500 pixels was rejected at the 320-pixel Scene check.
+
 Stop the isolated server when done. A pre-render technical export and viewport checks are not Pi's student cut. On the eventual authorized first cut, view the entire film on a real phone and record whether Pi’s eyes/face, product silhouette/details, required words, CTA and audio are legible at the moments they matter. Give timestamps for failures. No score renders, no private brief/rubric, no Apex write, and no grading from this audit.

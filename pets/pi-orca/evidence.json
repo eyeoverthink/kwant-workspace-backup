@@ -1,0 +1,56 @@
+{
+  "schema": "fraymus/pi-orca-pet-evidence/1",
+  "base_commit": "1d569278305938f6895ba0488019501242758321",
+  "orca_source_commit": "c6336ca3e6df2e0962af04b5f25077b5e2ccb755",
+  "atlas": {
+    "path": "opencinema/pilot/assets/pi-256.png",
+    "git_blob": "198f7fc3e5d4aee97c34f5d154c4608ba6817c75",
+    "sha256": "204fe775bce553d5c4608750bb8feb8d58106070aafaa05d3c0925fb077350d5"
+  },
+  "bundle": {
+    "frame": [
+      192,
+      208
+    ],
+    "sheet": [
+      1536,
+      1872
+    ],
+    "rows": 9,
+    "columns": 8,
+    "active_frames": 57,
+    "unused_transparent_cells": 15,
+    "bytes": {
+      "Pi.codex-pet/pet.json": 1958,
+      "Pi.codex-pet/spritesheet.webp": 248838,
+      "Pi-Orca-Pet.zip": 251070,
+      "preview.png": 58187
+    },
+    "sha256": {
+      "Pi.codex-pet/pet.json": "dc39801a5d2a6e53dd1dbc8aeaa06c2a3e811a4c4efb5f297c983a92349d8c90",
+      "Pi.codex-pet/spritesheet.webp": "48ba04e059e277596d7178cfcf5d94e3e67d96aa479d83fe37addc0ae955cd9e",
+      "Pi-Orca-Pet.zip": "1e5b0074415afdafec891d73f038c008d2a5da234542cd609583887b6ec1da92",
+      "preview.png": "d2c299810b062b1418acf87132aecb368050529065313788916f9b246001c7da"
+    }
+  },
+  "verification": {
+    "python_passed": 8,
+    "native_importer_helper_probe": "passed",
+    "negative_controls_rejected": 4,
+    "actual_orca_selector_cases": 10,
+    "exact_rebuild": "passed",
+    "build_environment": "Python 3.12; Pillow 13.0.0; Windows",
+    "actual_gui_import": "not run",
+    "live_agent_events": "not run",
+    "macos_neo": "not run"
+  },
+  "companion_followup": {
+    "candidate": "2d9a37c5b2c59e5e606d3ce9a89fb745cc3e3bdd",
+    "scope": "exact four source/evidence files; syntax and fail-closed assertions reviewed; live browser results are the author's recorded replay, not fresh coordinator execution"
+  },
+  "boundaries": [
+    "Visual art bundle only; no model calls or additional runtime service",
+    "Pet state comes from compatible host's aggregate events, not Pi-specific graduation evidence",
+    "No sealed student packet or rubric opened; no first-cut, score, Apex readback, independent release or real-phone acceptance claimed"
+  ]
+}

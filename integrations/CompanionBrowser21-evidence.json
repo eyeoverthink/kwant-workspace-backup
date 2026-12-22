@@ -11,26 +11,35 @@
       "document_scroll_width": 320,
       "render_scroll_width": 320,
       "enter_opens_focused_render_tab": true,
-      "max_seconds_focus": true
+      "max_seconds_focus": true,
+      "render_native_mp4_enabled": true
     },
     {
       "width": 390,
       "document_scroll_width": 390,
       "render_scroll_width": 390,
       "enter_opens_focused_render_tab": true,
-      "max_seconds_focus": true
+      "max_seconds_focus": true,
+      "render_native_mp4_enabled": true
     },
     {
       "width": 1440,
       "document_scroll_width": 1440,
       "render_scroll_width": 1440,
       "enter_opens_focused_render_tab": true,
-      "max_seconds_focus": true
+      "max_seconds_focus": true,
+      "render_native_mp4_enabled": true
     }
   ],
   "limits": [
     "Desktop Chromium viewport emulation, not real phone or screen-reader acceptance",
     "Synthetic fixture; not Pi's student film or examiner score",
     "Scene clearance, live delivery and promotion unverified"
-  ]
+  ],
+  "viewport_regression": {
+    "assertions_active": true,
+    "negative_control": "A scratch-only document min-width of 500px failed the Scene / Cam overflow assertion at viewport 320px.",
+    "clean_baseline_and_extension": "passed",
+    "real_phone_tested": false
+  }
 }
