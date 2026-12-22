@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "name": "seed persisted import state",
+      "pass": true,
+      "detail": {
+        "experimentalPet": true,
+        "petId": "461412d3-27d6-4e2c-aead-90bab78f3222",
+        "petVisible": true,
+        "petSize": 180,
+        "customPets": 1,
+        "petReadBytes": 248838
+      }
+    },
+    {
+      "name": "main-process pet:read returns exact sheet bytes",
+      "pass": true,
+      "detail": {
+        "expected": 248838,
+        "got": 248838
+      }
+    },
+    {
+      "name": "overlay renders after hydration at petSize 180",
+      "pass": true,
+      "detail": {
+        "w": 166.14,
+        "h": 180,
+        "x": 916.9,
+        "y": 707.4,
+        "pos": "0px 0px",
+        "anim": "pet-_r_4n_-0-6-0",
+        "play": "running",
+        "row": 0,
+        "frames": 6
+      }
+    },
+    {
+      "name": "settled state is idle row 0",
+      "pass": true,
+      "detail": {
+        "row": 0
+      }
+    },
+    {
+      "name": "idle spritesheet animation advances",
+      "pass": true,
+      "detail": {
+        "distinct": 3,
+        "samples": [
+          "-830.769px 0px",
+          "-830.769px 0px",
+          "0px 0px",
+          "-664.615px 0px",
+          "0px 0px",
+          "0px 0px",
+          "-830.769px 0px",
+          "-830.769px 0px"
+        ]
+      }
+    },
+    {
+      "name": "hover selects jumping row 4",
+      "pass": true,
+      "detail": {
+        "row": 4
+      }
+    },
+    {
+      "name": "mouse-away returns to idle row 0",
+      "pass": true,
+      "detail": {
+        "row": 0
+      }
+    },
+    {
+      "name": "prefers-reduced-motion pauses animation statically",
+      "pass": true,
+      "detail": {
+        "play": "paused",
+        "samples": [
+          "-498.462px 0px",
+          "-498.462px 0px",
+          "-498.462px 0px",
+          "-498.462px 0px"
+        ]
+      }
+    },
+    {
+      "name": "petSize 90 renders exactly half scale",
+      "pass": true,
+      "detail": {
+        "w": 83.06,
+        "h": 90,
+        "x": 910,
+        "y": 710.5,
+        "pos": "0px 0px",
+        "anim": "pet-_r_4d_-0-6-0",
+        "play": "running",
+        "row": 0,
+        "frames": 6
+      }
+    },
+    {
+      "name": "petVisible false removes overlay",
+      "pass": true,
+      "detail": {
+        "present": false
+      }
+    },
+    {
+      "name": "restore returns overlay at full size",
+      "pass": true,
+      "detail": {
+        "w": 166.14,
+        "h": 180,
+        "x": 916.9,
+        "y": 710.5,
+        "pos": "0px 0px",
+        "anim": "pet-_r_60_-0-6-0",
+        "play": "running",
+        "row": 0,
+        "frames": 6
+      }
+    }
+  ],
+  "startedAt": "2026-12-22T02:09:33.990Z",
+  "staged": {
+    "id": "461412d3-27d6-4e2c-aead-90bab78f3222",
+    "sheetBytes": 248838
+  },
+  "idleAnimSamples": [
+    "-830.769px 0px",
+    "-830.769px 0px",
+    "0px 0px",
+    "-664.615px 0px",
+    "0px 0px",
+    "0px 0px",
+    "-830.769px 0px",
+    "-830.769px 0px"
+  ],
+  "finishedAt": "2026-12-22T02:11:39.499Z"
+}

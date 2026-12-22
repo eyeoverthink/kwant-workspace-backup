@@ -11,7 +11,7 @@ Pi is the first portable FRAYMUS pet: the same stylized Pi face used in OpenCine
 3. In Orca, open the Pet menu in the status bar, select **Import your own** / bundle import, and choose the extracted **Pi.codex-pet** directory or its **pet.json**. On hosts that ask for it, fully quit/reopen Orca after import. Choose **Pi - FRAYMUS Nano Pet**. The original built-in pet can still be selected.
 4. Use the existing show/hide and sizing controls. No server, API credential, Python, or npm install is necessary to use the prebuilt pet.
 
-The importer source from the existing Orca fork revision [c6336ca](https://github.com/eyeoverthink/orca-fork/commit/c6336ca3e6df2e0962af04b5f25077b5e2ccb755) was exercised with this actual bundle. Desktop UI import and selection in the user's installed build still require a smoke test.
+The importer source from the existing Orca fork revision [c6336ca](https://github.com/eyeoverthink/orca-fork/commit/c6336ca3e6df2e0962af04b5f25077b5e2ccb755) was exercised with this actual bundle. The overlay was additionally verified live in an unmodified Orca dev renderer — rendering, animation, idle/hover rows, drag, sizing, show/hide and reduced motion, 11/11 checks in [live-verification-22.md](live-verification-22.md). Still open: the native import dialog click-through (CDP cannot drive it; the harness seeds the post-import state), live agent-event rows (working/waiting/review), the user's installed release build, and macOS/Linux hosts.
 
 ## How Pi communicates state
 
@@ -82,4 +82,4 @@ node pets/pi-orca/test_orca_import.cjs /path/to/orca-fork
 node pets/pi-orca/test_preview.cjs /path/to/orca-fork /path/to/chromium pets/pi-orca/browser-preview.png
 ```
 
-The reproducible preview and [independent verification evidence](verification-followup.json) supplement the original phase; the installed desktop overlay and live user state still require a genuine native smoke test. Neither this preview nor the full-import test conveys a graduation result.
+The reproducible preview and [independent verification evidence](verification-followup.json) supplement the original phase, and the [live-host overlay verification](live-verification-22.md) exercised the real Orca dev renderer end-to-end (11/11: hydration render, idle/hover rows, animation, sizing, show/hide, reduced motion). Still genuinely open: native-dialog import click-through, working/waiting/review rows driven by real agent events, the installed release build, and non-Windows hosts. Neither this preview nor the import or overlay tests convey a graduation result.
