@@ -63,6 +63,15 @@ async function main(){
   const {buildSpriteAnimationCss}=await load('renderer/src/components/pet/sprite-animation-css.ts');
   for(const [name,a] of Object.entries(result.sprite.animations)) {const style=buildSpriteAnimationCss({keyframesId:'pi-'+name,frames:a.frames,fps:8,frameWidth:192,scale:.375,rowOffsetY:-a.row*78,frameDurationsMs:a.frameDurationsMs});assert.match(style.animationCss,/step-end infinite/);assert.equal((style.keyframesCss.match(/background-position:/g)||[]).length,a.frames);assert.ok(style.animationCss.includes((a.frameDurationsMs.reduce((n,x)=>n+x)/1000)+'s'));}
   pass('Orca CSS renderer retains all 9 rows and explicit timing');
+  if(process.argv[3]==='--overlay'){
+    await invalid('reject flat indices in place of row and frame count',m=>{
+      for(const a of Object.values(m.animations)){
+        a.frames=Array.from({length:a.frames},(_,i)=>a.row*8+i);
+        delete a.row;
+      }
+    },'manifestParseFailed');
+    await require('./test_orca_overlay.cjs')(root,result,installed,process.argv[4],process.argv[5]);
+  }
   console.log(JSON.stringify({checks,scope:'Real installed Orca source import and state/CSS functions; mocked native dialog/window/storage root; not a live installed UI',result:{label:result.label,frameCount:Object.values(original.animations).reduce((n,a)=>n+a.frames,0),sheet:[result.sprite.sheetWidth,result.sprite.sheetHeight]}}));
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{delete globalThis.__PI_IMPORT_TEST; // Scratch only; never alter real Orca profile.

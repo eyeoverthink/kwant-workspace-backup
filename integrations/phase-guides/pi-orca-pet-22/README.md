@@ -49,3 +49,9 @@ Chill-B can import the public pet ZIP to a disposable or explicitly approved ins
 The [canonical original bundle](../../../pets/pi-orca/Pi-Orca-Pet.zip) was retained byte-for-byte when a parallel development lane detected the existing release. A stronger full-import harness now invokes Orca's actual importer through scratch-only native boundaries, verifies the staged bytes, rejects six bad manifest cases, and checks eleven real selector inputs plus all nine timed CSS rows. Eight original asset tests also reran successfully. The [offline preview](../../../pets/pi-orca/preview.html) uses the canonical sheet and ran through all nine state controls, animation, pause, and a 320px mobile-width layout. See [independent replay report](../../../pets/pi-orca/verification-followup.json) and the revised [install and reproduction guide](../../../pets/pi-orca/README.md). No alternate bundle was added, and native installed-host acceptance remains pending.
 
 ![Actual local preview in the Ready state](../../../pets/pi-orca/browser-preview.png)
+
+## React overlay follow-up
+
+![Four Pi status captures from the headless component check with simulated events](../../../pets/pi-orca/orca-overlay.png)
+
+The [overlay replay](../../../pets/pi-orca/README.md#replay-the-component-check) exercises Orca’s React component with the imported sprite and simulated task events. It checks nine state selections, timed animation, hover, directional drag and the reduced-motion pause. The importer also rejects a manifest that substitutes frame-index arrays for row numbers and frame counts. Two Windows runs passed. The [component evidence](overlay-evidence.json) records the browser and test boundaries. Desktop installation, live task activity and macOS remain open.

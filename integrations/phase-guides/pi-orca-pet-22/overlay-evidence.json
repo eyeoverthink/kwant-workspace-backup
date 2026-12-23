@@ -1,0 +1,41 @@
+{
+  "schema": "fraymus/pi-orca-overlay/1",
+  "bundleCommit": "6186f25c9b16904bc821d0a09bf7c51cfdb0b9b5",
+  "orcaSource": "c6336ca3e6df2e0962af04b5f25077b5e2ccb755",
+  "platform": "Windows",
+  "browser": "Edge 159.0.4402.72",
+  "playwright": "1.66.0",
+  "scope": "React component in a headless browser, simulated store events, file picker, profile, IPC and translation boundary. Fixture uses a minimal layout stylesheet.",
+  "assetTests": 8,
+  "overlayRuns": 2,
+  "importAndSourceChecksPerRun": 23,
+  "expectedRows": [
+    "idle",
+    "running",
+    "waiting",
+    "review",
+    "idle",
+    "jumping",
+    "running-right",
+    "running-left",
+    "idle"
+  ],
+  "rowsVerified": true,
+  "workingFrameAdvanced": true,
+  "reducedMotionClockUnchangedMs": 320,
+  "fixturePageErrors": 0,
+  "nativeDesktop": {
+    "verified": false,
+    "reason": "Local Playwright connection denied. Windows blocked the Electron sandbox from reading its runtime directory."
+  },
+  "realAgentSessionVerified": false,
+  "macOSVerified": false,
+  "graduationEvidence": false,
+  "sha256": {
+    "Pi-Orca-Pet.zip": "1e5b0074415afdafec891d73f038c008d2a5da234542cd609583887b6ec1da92",
+    "Pi.codex-pet/spritesheet.webp": "48ba04e059e277596d7178cfcf5d94e3e67d96aa479d83fe37addc0ae955cd9e",
+    "test_orca_import.cjs": "faf3b2a33baa011c07138caef673a085e994e930d42d248d9b1b337d79c1e7c3",
+    "test_orca_overlay.cjs": "453eecdfc6acba992a853db4c58e1363cbd3f61b73a9925c142d27b9f7af3b01",
+    "orca-overlay.png": "4d8b4bcf13ff821c9a5cc5f6eb3c9b0800238e87d280ecc36545b1cbafb7abaf"
+  }
+}

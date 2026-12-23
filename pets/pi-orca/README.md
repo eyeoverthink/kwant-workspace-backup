@@ -83,3 +83,37 @@ node pets/pi-orca/test_preview.cjs /path/to/orca-fork /path/to/chromium pets/pi-
 ```
 
 The reproducible preview and [independent verification evidence](verification-followup.json) supplement the original phase; the installed desktop overlay and live user state still require a genuine native smoke test. Neither this preview nor the full-import test conveys a graduation result.
+
+## How Pi reacts inside Orca’s React overlay
+
+![Four captures of Pi wearing his black hat, with working dots, a question mark and a review check](orca-overlay.png)
+
+The four panels show the real `PetOverlay.tsx` component in a browser fixture. The fixture supplies an isolated store and simulated activity. Orca selects the row, loads the imported WebP through its blob cache, applies timing and handles the pointer. The picture combines four cropped browser captures, each paused on the first frame for comparison.
+
+| Fixture event | What to look for |
+| --- | --- |
+| No pending work | Pi blinks without a badge |
+| Working | Blue dots advance |
+| Blocked | Amber question mark |
+| Done, unacknowledged | Green check invites review |
+| Completion acknowledged | Pi returns to idle |
+
+Hover triggers the jump. Dragging left and right switches the running direction. The green check means a task is ready to review. It conveys no approval or exam score.
+
+### Replay the component check
+
+Use the existing dependencies of an Orca checkout at `c6336ca3e6df2e0962af04b5f25077b5e2ccb755` and a Chromium browser. Run from the root of this repository. Replace the two local paths with the locations of your checkout and browser.
+
+```sh
+node pets/pi-orca/test_orca_import.cjs /path/to/orca-fork --overlay /path/to/chromium pi-check.png
+```
+
+The last argument is an optional output PNG. Without the browser argument Playwright uses its installed Chromium. The fixture serves its page through an intercepted request and blocks other requests from the component page. No user profile or agent session is needed.
+
+Two Windows runs passed 23 source checks each and the [overlay checks](test_orca_overlay.cjs). The fixture asserts nine successive row selections, verifies timing, checks that the working animation advances, and requests reduced motion while the component is running. It checks for a paused sprite with an unchanged animation clock after 320 ms. See [the recorded results](../../integrations/phase-guides/pi-orca-pet-22/overlay-evidence.json).
+
+**Bundle authoring tip.** Each animation needs a zero-based `row` and an integer `frames` count. For instance, use `{"row":0,"frames":6}` for six frames on the first row. Flat lists of atlas indices fail this Orca parser. The overlay run adds that rejection to the original 22 checks.
+
+### Remaining desktop acceptance
+
+The installed app’s picker, persistent selection after restart, real-agent activity and macOS still need a desktop pass. On a disposable profile, import the extracted bundle, restart Orca and confirm Pi stays selected. Observe an authorized task working, requesting input and completing. Acknowledge it and confirm the badge clears. Check reduced motion on the device and record the Orca version.
